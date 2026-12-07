@@ -9,7 +9,7 @@ A WoW Forever stat calculator: what one point of a stat is worth for each class,
 - **Web page** `web/index.html`, published as a claude.ai artifact: https://claude.ai/artifact/VMdGAKxbPZALdsZHvdUWhU (slug `e5a11ad1-5f83-4a36-91e4-f5b21781fad7`). It is **public**; every publish needs `shared_live: "public"` and `artifact_title: "WoW Forever stat cheat sheet"`. It declares the capability `{sample:{images:true}}` (screenshot reading and "Ask Claude"); don't change the declaration unless asked.
 - **Addon** `addon/WoWForeverStats/` for WoW Forever (patch 1.60.1, interface 16001). Installs to `World of Warcraft/_forever_/Interface/AddOns/`.
 
-The owner plays a Tauren Protection Warrior main on a Bazzite (Linux) PC. The project name is being changed to a more playful Warcraft name (front-runner: "Zug Zug, Need Before Greed", `/zug`, NEED / GREED / PASS tooltip verdicts, peon-voice chat messages). Don't rename until the owner confirms.
+The owner plays a Tauren Protection Warrior main on a Bazzite (Linux) PC. The repo is `j-boatman/zugzugmath` (public). The page and addon still use the old names ("WoW Forever stat cheat sheet", WoWForeverStats, `/wfs`); the planned rename is Zug Zug Math, possibly with "Need Before Greed" flavour (`/zug`, NEED / GREED / PASS tooltip verdicts, peon-voice chat messages). Don't rename the page or addon until the owner confirms the exact name.
 
 ## Layout
 
