@@ -29,7 +29,7 @@ CHANGELOG.md         newest first; mirror entries in the page's #changes section
 2. `python3 tools/build.py --package`, then `python3 tools/build.py --check`.
 3. Add a CHANGELOG.md entry and the matching `<li>` at the top of the page's `#changes` list.
 4. Check the page script parses (extract the last `<script>` and `node --check` it). If Playwright is available, load the page at 390px and 1200px and confirm no page errors and no horizontal overflow.
-5. Commit with a clear message, tag `vX.Y` for releases, push.
+5. Commit with a clear message and push to main. (Tag pushes are blocked from Claude Code sessions; the owner tags releases on GitHub.)
 6. Republish the page with the artifact tools (publish_files, mode "patch", `as: index.html`).
 
 ## Rules for the numbers
@@ -52,4 +52,4 @@ Untested in game. First tests should confirm the tooltip line appears and that c
 
 ## Weekly updates
 
-A scheduled task runs Wednesdays 6:52 AM Central to check patch notes and guides. It currently edits the live page directly; once this repo is on GitHub it should commit here instead, then republish.
+A scheduled task runs Wednesdays 6:52 AM Central. It attaches this repo, checks Blizzard patch notes and the guides, and when a change is confirmed it follows the workflow above: edit data, build, commit and push to main, republish the page, check CI, then send the owner a short report. Tags can't be pushed from Claude Code sessions; the owner creates release tags on GitHub.
