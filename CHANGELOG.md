@@ -1,0 +1,24 @@
+# Changelog
+
+Newest first. A change before the dot means the project grew a lot; after the dot means fixes and small additions.
+
+## 3.0 · December 6, 2026
+- "Your character" calculator: pick class, spec and race, enter your DPS, Health and Mana, and see what each stat and racial is worth for you.
+- Item comparison, with screenshot reading by Claude.
+- Filter the page to your class and race; shareable build links.
+- Moved into a repository: shared data in `data/stats.json`, a build script, and a starter addon (untested in game).
+
+## 2.1 · December 6, 2026
+- Added the version number, change log and "How it's worked out" section.
+
+## 2.0 · December 6, 2026
+- Expanded to all 9 classes and 27 specs.
+- Added tank stats with priorities for Prot Warrior, Prot Paladin and Bear.
+- Added all 10 races with stat-related racials priced in stat points.
+
+## 1.1 · December 6, 2026
+- Added the damage section for Ret Paladin and Feral Druid.
+- Fix: Strength beats Agility for Ret until about 285 DPS (an earlier answer said 140; that's Feral's number).
+
+## 1.0 · December 6, 2026
+- First version: Holy Priest, Ret Paladin and Feral Druid primary stats.
