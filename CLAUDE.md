@@ -1,0 +1,55 @@
+# CLAUDE.md
+
+Project guide for Claude Code sessions. Read this first.
+
+## What this is
+
+A WoW Forever stat calculator: what one point of a stat is worth for each class, spec and race. Two outputs share one data file:
+
+- **Web page** `web/index.html`, published as a claude.ai artifact: https://claude.ai/artifact/VMdGAKxbPZALdsZHvdUWhU (slug `e5a11ad1-5f83-4a36-91e4-f5b21781fad7`). It is **public**; every publish needs `shared_live: "public"` and `artifact_title: "WoW Forever stat cheat sheet"`. It declares the capability `{sample:{images:true}}` (screenshot reading and "Ask Claude"); don't change the declaration unless asked.
+- **Addon** `addon/WoWForeverStats/` for WoW Forever (patch 1.60.1, interface 16001). Installs to `World of Warcraft/_forever_/Interface/AddOns/`.
+
+The owner plays a Tauren Protection Warrior main on a Bazzite (Linux) PC. The project name is being changed to a more playful Warcraft name (front-runner: "Zug Zug, Need Before Greed", `/zug`, NEED / GREED / PASS tooltip verdicts, peon-voice chat messages). Don't rename until the owner confirms.
+
+## Layout
+
+```
+data/stats.json      single source of truth: rules, classes, specs, races, version, game patch
+web/index.html       page; the block between BEGIN/END GENERATED DATA is written by the build
+addon/WoWForeverStats/Data.lua   generated, never edit by hand
+addon/WoWForeverStats/*.toc      Interface and Version lines are generated
+addon/WoWForeverStats/Core.lua   tooltip comparison, /wfs command, patch warning
+tools/build.py       python3 tools/build.py [--check] [--package]
+CHANGELOG.md         newest first; mirror entries in the page's #changes section
+```
+
+## Workflow for any change
+
+1. Numbers go in `data/stats.json`. Bump `version` (+0.1 fixes, +1.0 big additions) and `updated` (America/Chicago date).
+2. `python3 tools/build.py --package`, then `python3 tools/build.py --check`.
+3. Add a CHANGELOG.md entry and the matching `<li>` at the top of the page's `#changes` list.
+4. Check the page script parses (extract the last `<script>` and `node --check` it). If Playwright is available, load the page at 390px and 1200px and confirm no page errors and no horizontal overflow.
+5. Commit with a clear message, tag `vX.Y` for releases, push.
+6. Republish the page with the artifact tools (publish_files, mode "patch", `as: index.html`).
+
+## Rules for the numbers
+
+- Sources: Warcraft Tavern Forever stats guide, Icy Veins, Method, wow.gg, Blizzard patch notes. Change a number only if Blizzard says so or two independent guides agree; otherwise note it as unconfirmed.
+- Where sources disagree, show the range with "(sources differ)".
+- Core rules: 14 AP = 1 DPS; 1% melee crit ≈ +1% damage; 1% spell crit ≈ +0.5%; Defense 440 vs level 63 bosses; armor reduction = A / (A + 400 + 85 × 63), cap 75%.
+- Strength vs Agility crossover DPS = (strAP − agiAP) / 14 × agiCrit × 100. Check arithmetic by running it.
+- Talents and buffs are intentionally left out.
+
+## Page conventions
+
+- Keep the existing look: night-blue ground, class colours, Cinzel headings, Inter body, works in light and dark, stacks on phones (`.stack` tables).
+- Text from users, screenshots or Claude's answers is set with `textContent` or escaped, never raw HTML.
+- Writing on the page: plain, short, sentence case.
+
+## Addon status
+
+Untested in game. First tests should confirm the tooltip line appears and that crit, hit and dodge on items are read as percentages. Lua syntax is checked in CI (`luac5.1 -p`).
+
+## Weekly updates
+
+A scheduled task runs Wednesdays 6:52 AM Central to check patch notes and guides. It currently edits the live page directly; once this repo is on GitHub it should commit here instead, then republish.
