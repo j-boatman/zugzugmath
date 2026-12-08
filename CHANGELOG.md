@@ -2,6 +2,19 @@
 
 Newest first. A change before the dot means the project grew a lot; after the dot means fixes and small additions.
 
+## 4.3 · December 8, 2026
+- Key stats checked for all 27 specs against Method (patch 1.60.1, updated Dec 1–2, 2026) and Warcraft Tavern. Where both agree the page follows them; where they disagree it says "(sources differ)".
+  - Feral Bear: Stamina, then Strength or Agility (was Agility, Stamina).
+  - Protection Warrior: Stamina, then Strength or Agility. Protection Paladin: Stamina, then Strength or Intellect.
+  - Retribution and Enhancement: Intellect now above Agility.
+  - Elemental, Shadow, Fire, Frost: Spirit now above Stamina.
+  - Hunters: Agility, Intellect (Stamina dropped; neither guide lists it).
+  - Holy Priest, Restoration Shaman, Restoration Druid: Intellect or Spirit (sources differ).
+  - Unchanged: Arms, Fury, Holy Paladin, Rogues, Discipline, Arcane, Warlocks, Balance, Feral Cat.
+- Tank orders: Protection Paladin now Method's (Defense to 440, Stamina, Hit, Expertise, Spell Power; was wow.gg's). Bear now Defense, Stamina, Armor, Dodge with the disagreement noted (was Icy Veins', which can't be checked automatically).
+- Health per Stamina: Warcraft Tavern says 15, Method says 10. Page and addon show 10–15; new rule `healthPerStaminaMin`.
+- Wowhead and Icy Veins block automated reads, so they weren't checked.
+
 ## 4.2 · December 8, 2026
 - "Your damage" section: 22 buffs (party and raid, world buffs, elixirs, food, juju) in `data/stats.json` under `buffs`, applied to the armory stats: flat stats, then % all stats on the total, then AP and crit via the class rates, haste as a multiplier. Each buff shows what removing it would cost. Classic values, unconfirmed for Forever.
 - Checked on Oro Shieldwall: Blizzard's main-hand DPS (43.9) = weapon 20.4 + 329 AP / 14, confirming 14 AP = 1 DPS. The API types the Reliquary Mantle's "+4 Hit" as `HIT_RATING`, so item hit is a rating.

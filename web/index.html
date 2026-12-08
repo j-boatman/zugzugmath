@@ -49,7 +49,7 @@ html{scroll-padding-top:16px}
   <h1>What one stat point does</h1>
   <p class="sub">Every class, spec and race in WoW Forever: what each point of a stat gives, what it's worth in damage, what tanks need, and which racials change the math.</p>
   <div class="all">
-    <span><b>Stamina</b> 15 Health, every class</span>
+    <span><b>Stamina</b> 10–15 Health, every class (sources differ)</span>
     <span><b>Intellect</b> 15 Mana, every class</span>
     <span><b>Agility</b> 2 Armor, every class</span>
     <span><b>Spirit</b> out-of-combat regen</span>
@@ -57,7 +57,7 @@ html{scroll-padding-top:16px}
   <nav class="nav" aria-label="Sections">
     <a href="#tool">Your character</a><a href="#damage">Your damage</a><a href="#compare">Compare items</a><a href="#classes">By class</a><a href="#specs">Specs</a><a href="#dps">Damage</a><a href="#tanks">Tanks</a><a href="#racials">Racials</a><a href="#method">How it's worked out</a><a href="#changes">Changes</a>
   </nav>
-  <p class="ver"><span class="key">Version 4.2</span> Updated December 8, 2026 · <a href="#changes">See what changed</a></p>
+  <p class="ver"><span class="key">Version 4.3</span> Updated December 8, 2026 · <a href="#changes">See what changed</a></p>
 </header>
 
 <style>
@@ -253,7 +253,7 @@ td div{line-height:1.5}
     <table class="stack">
       <thead><tr><th>Stat</th><th>Per point</th><th>Goal</th></tr></thead>
       <tbody>
-        <tr><td class="name" style="--c:var(--gold)">Stamina</td><td><div>15 Health</div></td><td><div>As much as you can</div></td></tr>
+        <tr><td class="name" style="--c:var(--gold)">Stamina</td><td><div>10–15 Health (sources differ)</div></td><td><div>As much as you can</div></td></tr>
         <tr><td class="name" style="--c:var(--gold)">Defense</td><td><div>0.04% less chance to be hit and crit</div><div>0.04% more Dodge (and Parry, Block for shield tanks)</div></td><td><div>440 total vs level 63 raid bosses (300 at level 60 + 140 from gear)</div><div class="dim">About 425 is enough for level 60 dungeon mobs</div></td></tr>
         <tr><td class="name" style="--c:var(--gold)">Armor</td><td><div>Damage cut = Armor ÷ (Armor + 400 + 85 × enemy level)</div></td><td><div>Caps at 75%, about 17,265 Armor vs raid bosses</div></td></tr>
         <tr><td class="name" style="--c:var(--gold)">Agility</td><td><div>2 Armor, 0.05% Dodge, 0.05% Crit</div></td><td><div>Strong survival and threat in one stat</div></td></tr>
@@ -263,9 +263,9 @@ td div{line-height:1.5}
     </table>
   </div>
   <div class="tgrid">
-    <div class="tank" data-class="Warrior" style="--c:var(--war)"><h3>Protection Warrior</h3><ol><li>Stamina</li><li>Expertise to 6.5%</li><li>Hit to 8%</li><li>Defense to 440</li><li>Armor</li><li>Crit</li><li>Agility</li><li>Strength</li></ol><p>Method's balanced order. Shield Block also stops crits, so Warriors lean on Defense a little less.</p></div>
-    <div class="tank" data-class="Paladin" style="--c:var(--pal)"><h3>Protection Paladin</h3><ol><li>Stamina</li><li>Defense</li><li>Spell Power</li><li>Intellect</li><li>Strength</li></ol><p>wow.gg's order. Holy damage drives threat, so Spell Power and Intellect matter.</p></div>
-    <div class="tank" data-class="Druid" style="--c:var(--dru)"><h3>Feral (Bear) Druid</h3><ol><li>Armor</li><li>Defense to 440</li><li>Stamina</li><li>Agility</li><li>Dodge</li></ol><p>Icy Veins' order. Bear forms add a lot of Armor; no shield, so no block.</p></div>
+    <div class="tank" data-class="Warrior" style="--c:var(--war)"><h3>Protection Warrior</h3><ol><li>Stamina</li><li>Expertise to 6.5%</li><li>Hit to 8%</li><li>Defense to 440</li><li>Armor</li><li>Crit</li><li>Agility</li><li>Strength</li></ol><p>Method's balanced order. Warcraft Tavern puts Hit first and Strength above Agility (sources differ). Shield Block also stops crits, so Warriors lean on Defense a little less.</p></div>
+    <div class="tank" data-class="Paladin" style="--c:var(--pal)"><h3>Protection Paladin</h3><ol><li>Defense to 440</li><li>Stamina</li><li>Hit to 8%</li><li>Expertise</li><li>Spell Power</li></ol><p>Method's order. Warcraft Tavern puts Hit and Spell Power first (sources differ). Holy damage drives threat, so Spell Power matters.</p></div>
+    <div class="tank" data-class="Druid" style="--c:var(--dru)"><h3>Feral (Bear) Druid</h3><ol><li>Defense to 440</li><li>Stamina</li><li>Armor</li><li>Dodge</li></ol><p>Warcraft Tavern lists Defense, Dodge, Armor, Stamina; Method's weights put Stamina, Hit and Expertise first and give Dodge almost no value (sources differ). Dire Bear Form multiplies Armor from gear by 4.6; no shield, so no block.</p></div>
   </div>
   <p class="cap">No one has tested level 60 raid bosses in Forever yet, so the 440 Defense target comes from original Classic math.</p>
 </section>
@@ -327,6 +327,7 @@ td div{line-height:1.5}
   <h2>Changes</h2>
   <p class="sub">Newest first. A bigger number before the dot means the page grew a lot; after the dot means fixes and additions.</p>
   <ol class="log">
+    <li><div><b>4.3</b><div class="dt">Dec 8, 2026</div></div><ul><li>Key stats checked for all 27 specs against Method and Warcraft Tavern. Changed: Feral Bear (Stamina first), Protection Warrior and Paladin, Retribution, Enhancement, Elemental, Shadow, Fire, Frost, Hunters, and Holy Priest, Restoration Shaman and Druid (Intellect or Spirit).</li><li>Tank orders for Protection Paladin and Bear now follow Method and Warcraft Tavern.</li><li>Stamina now shows 10–15 Health: the guides disagree.</li></ul></li>
     <li><div><b>4.2</b><div class="dt">Dec 8, 2026</div></div><ul><li>New "Your damage" section: tick party, world and consumable buffs and see what each adds to your auto-attack DPS after an armory lookup. Buff values are Classic's, unconfirmed for Forever.</li></ul></li>
     <li><div><b>4.1</b><div class="dt">Dec 8, 2026</div></div><ul><li>Armory lookup now estimates your auto-attack DPS from weapon DPS, Attack Power, crit and hit, and fills in Your DPS unless you typed your own.</li></ul></li>
     <li><div><b>4.0</b><div class="dt">Dec 7, 2026</div></div><ul><li>Armory lookup: enter a character name and surname to fill in class, spec, race, Health, Armor and Defense from Blizzard's armory.</li><li>The page now also lives on GitHub, where the lookup works: j-boatman.github.io/zugzugmath.</li></ul></li>
@@ -369,15 +370,15 @@ const cls=[
 $('classRows').innerHTML=cls.map(([n,s,a,i])=>`<tr data-class="${n}"><td class="name" style="--c:var(${C[n]})">${n}</td><td>${d(s)}</td><td>${d(a)}</td><td>${d(i)}</td></tr>`).join('');
 
 const specs={
-Warrior:[['Arms','DPS','Strength, Agility, Stamina'],['Fury','DPS','Strength, Agility, Stamina'],['Protection','Tank','Stamina, Agility, Strength']],
-Paladin:[['Holy','Healer','Intellect, Spirit, Stamina'],['Protection','Tank','Stamina, Intellect, Strength'],['Retribution','DPS','Strength, Agility, Intellect']],
-Hunter:[['Beast Mastery','DPS','Agility, Intellect, Stamina'],['Marksmanship','DPS','Agility, Intellect, Stamina'],['Survival','DPS','Agility, Intellect, Stamina']],
+Warrior:[['Arms','DPS','Strength, Agility, Stamina'],['Fury','DPS','Strength, Agility, Stamina'],['Protection','Tank','Stamina, then Strength or Agility (sources differ)']],
+Paladin:[['Holy','Healer','Intellect, Spirit, Stamina'],['Protection','Tank','Stamina, then Strength or Intellect (sources differ)'],['Retribution','DPS','Strength, Intellect, Agility']],
+Hunter:[['Beast Mastery','DPS','Agility, Intellect'],['Marksmanship','DPS','Agility, Intellect'],['Survival','DPS','Agility, Intellect']],
 Rogue:[['Assassination','DPS','Agility, Strength, Stamina'],['Combat','DPS','Agility, Strength, Stamina'],['Subtlety','DPS','Agility, Strength, Stamina']],
-Priest:[['Discipline','Healer','Intellect, Spirit, Stamina'],['Holy','Healer','Intellect, Spirit, Stamina'],['Shadow','DPS','Intellect, Stamina, Spirit']],
-Shaman:[['Elemental','DPS','Intellect, Stamina, Spirit'],['Enhancement','DPS','Strength, Agility, Intellect'],['Restoration','Healer','Intellect, Spirit, Stamina']],
-Mage:[['Arcane','DPS','Intellect, Spirit, Stamina'],['Fire','DPS','Intellect, Stamina, Spirit'],['Frost','DPS','Intellect, Stamina, Spirit']],
+Priest:[['Discipline','Healer','Intellect, Spirit, Stamina'],['Holy','Healer','Intellect or Spirit (sources differ), Stamina'],['Shadow','DPS','Intellect, Spirit, Stamina']],
+Shaman:[['Elemental','DPS','Intellect, Spirit, Stamina'],['Enhancement','DPS','Strength, Intellect, Agility'],['Restoration','Healer','Intellect or Spirit (sources differ), Stamina']],
+Mage:[['Arcane','DPS','Intellect, Spirit, Stamina'],['Fire','DPS','Intellect, Spirit, Stamina'],['Frost','DPS','Intellect, Spirit, Stamina']],
 Warlock:[['Affliction','DPS','Intellect, Stamina, Spirit'],['Demonology','DPS','Intellect, Stamina, Spirit'],['Destruction','DPS','Intellect, Stamina, Spirit']],
-Druid:[['Balance','DPS','Intellect, Spirit, Stamina'],['Feral','DPS / Tank','Cat: Agility, Strength · Bear: Agility, Stamina'],['Restoration','Healer','Intellect, Spirit, Stamina']]};
+Druid:[['Balance','DPS','Intellect, Spirit, Stamina'],['Feral','DPS / Tank','Cat: Agility, Strength · Bear: Stamina, then Strength or Agility (sources differ)'],['Restoration','Healer','Intellect or Spirit (sources differ), Stamina']]};
 $('specGrid').innerHTML=Object.entries(specs).map(([c,l])=>`<div class="cls" data-class="${c}" style="--c:var(${C[c]})"><h3>${c}</h3>${l.map(([s,r,k])=>`<div class="sp"><div><b>${s}</b><span class="role">${r}</span></div><span class="k">${k}</span></div>`).join('')}</div>`).join('');
 
 const dps=[
@@ -466,7 +467,7 @@ function calc(){
   $('lblD').firstChild.textContent=sp.role==='h'?'Your HPS':sp.role==='t'?'Your DPS (threat)':'Your DPS';
   document.querySelectorAll('.tankOnly').forEach(e=>e.hidden=sp.role!=='t');
   let v=[],cross='';
-  const staH=15*tau;
+  const staH=15*tau,staL=10*tau,staTxt=`${r(staL,2)}–${r(staH,2)} Health`,staX=`Sources differ: 10 or 15 per point${tau>1?'; includes Tauren +5%':''}`;
   if(sp.role==='p'){
     const str=sp.str/14,agi=sp.agiAP/14+(sp.agiCrit?D*0.01/sp.agiCrit:0),int=sp.intCrit?D*0.01/sp.intCrit:0;
     v.push(card('1 Strength',r(str,3)+' DPS',sp.str?`${sp.str} Attack Power`:'No ranged damage'));
@@ -475,7 +476,7 @@ function calc(){
     v.push(card('1 Attack Power',r(1/14,3)+' DPS','14 AP = 1 DPS'));
     v.push(card('1% crit',r(D*0.01)+' DPS','1% of your damage'));
     v.push(card('1% hit',r(D*0.01)+' DPS','Until the 8–9% boss cap'));
-    v.push(card('1 Stamina',r(staH,2)+' Health',tau>1?'Includes Tauren +5%':''));
+    v.push(card('1 Stamina',staTxt,staX));
     if(sp.agiCrit&&sp.str>sp.agiAP){const x=(sp.str-sp.agiAP)/14*sp.agiCrit*100;const best=D>x?'Agility':'Strength';cross=`At ${r(D,0)} DPS, ${best} is your better stat. Agility overtakes Strength at about ${r(x,0)} DPS.`}
     else if(sp.agiAP>=sp.str)cross='Agility is always your best primary stat: it gives at least as much Attack Power as Strength, plus crit.';
   }else if(sp.role==='c'||sp.role==='h'){
@@ -484,12 +485,12 @@ function calc(){
     v.push(card('1% spell crit',r(D*0.005,2)+' '+u,'Spell crits add 50%'));
     if(sp.role==='c')v.push(card('1% spell hit',r(D*0.01,2)+' DPS','Until the 16–17% boss cap'));
     v.push(card('1 Spirit','Regen','More with in-combat regen talents'+(S.race==='Human'?'; +10% from Human':'')));
-    v.push(card('1 Stamina',r(staH,2)+' Health',tau>1?'Includes Tauren +5%':''));
+    v.push(card('1 Stamina',staTxt,staX));
     v.push(card('Spell or Healing Power','Biggest gain','Scales most spells 15–100%'));
     cross=sp.role==='h'?'Healing Power on gear does most of your healing. Intellect and Spirit keep your mana up for long fights.':'Spell Power and hit come first. Each point of Intellect is mostly mana; its crit adds about half as much as melee crit would.';
   }else{
     const r0=red(A),dA=K/((A+K)**2)*100;
-    v.push(card('1 Stamina',r(staH,2)+' Health',tau>1?'Includes Tauren +5%':''));
+    v.push(card('1 Stamina',staTxt,staX));
     v.push(card('1 Agility','2 Armor',`+ ${r(1/sp.agiDodge,3)}% Dodge, ${sp.agiCrit?r(1/sp.agiCrit,3)+'% crit':''}`));
     v.push(card('1 Defense','0.04%','Less hit and crit taken, more Dodge'));
     v.push(card('100 Armor',r(dA*100,3)+'%','Less physical damage at your Armor'));
@@ -587,6 +588,7 @@ function compare(){
   if(!any){res.innerHTML='<h3>Result</h3><p class="dim" style="margin:0">Enter stats for both items, or drop in screenshots, to see the difference for your build.</p>';return}
   const tau=S.race==='Tauren'?1.05:1,gno=S.race==='Gnome'?1.05:1;
   const L=[];const li=(l,x,dp,u='',goodUp=true)=>{if(Math.abs(x)<1e-9)return;L.push(`<li><span>${l}</span><span class="${(x>0)===goodUp?'up':'down'}">${sg(x,dp)}${u}</span></li>`)};
+  const liR=(l,lo,hi)=>{if(Math.abs(hi)<1e-9)return;L.push(`<li><span>${l}</span><span class="${hi>0?'up':'down'}">${sg(lo,0)} to ${sg(hi,0)}</span></li>`)}; // sources differ on Health per Stamina
   let verdict='';
   const critD=dd.crit+(sp.intCrit?dd.int/sp.intCrit:0);
   if(sp.role==='p'){
@@ -594,7 +596,7 @@ function compare(){
     const crit=critD+(sp.agiCrit?dd.agi/sp.agiCrit:0);
     const dps=apD/14+dd.wdps+D*0.01*crit+D*0.01*dd.hit;
     verdict=Math.abs(dps)<0.05?`About the same damage as your ${nameA}.`:`${dps>0?'Upgrade':'Downgrade'}: ${sg(dps)} DPS (${sg(D?dps/D*100:0,1)}%)`;
-    li('Attack Power',apD,1);li('Weapon DPS',dd.wdps,1);li('Crit',crit,2,'%');li('Hit',dd.hit,2,'%');li('Health',dd.sta*15*tau,0);li('Armor',dd.armor+2*dd.agi,0);
+    li('Attack Power',apD,1);li('Weapon DPS',dd.wdps,1);li('Crit',crit,2,'%');li('Hit',dd.hit,2,'%');liR('Health',dd.sta*10*tau,dd.sta*15*tau);li('Armor',dd.armor+2*dd.agi,0);
     if(dd.sp||dd.hp||dd.mp5)L.push(`<li><span>Spell stats</span><span class="dim">not counted</span></li>`);
   }else if(sp.role==='c'||sp.role==='h'){
     const u=sp.role==='h'?'HPS':'DPS';
@@ -602,14 +604,14 @@ function compare(){
     li(sp.role==='h'?'Healing Power':'Spell Power',sp.role==='h'?dd.hp:dd.sp,0);
     if(sp.role==='h'&&dd.sp)li('Spell Power',dd.sp,0);
     li('Spell crit',critD,2,'%');if(sp.role==='c')li('Spell hit',dd.hit,2,'%');
-    li('Mana',dd.int*15*gno,0);li('Mana per 5',dd.mp5,0);li('Spirit',dd.spi*(S.race==='Human'?1.1:1),0);li('Health',dd.sta*15*tau,0);
+    li('Mana',dd.int*15*gno,0);li('Mana per 5',dd.mp5,0);li('Spirit',dd.spi*(S.race==='Human'?1.1:1),0);liR('Health',dd.sta*10*tau,dd.sta*15*tau);
     li(`${u} from crit${sp.role==='c'?' and hit':''}`,fromCrit,2);
     const pw=sp.role==='h'?dd.hp:dd.sp;
     verdict=pw>0&&fromCrit>=0?`Likely upgrade: more ${sp.role==='h'?'Healing':'Spell'} Power`:pw<0&&fromCrit<=0?`Likely downgrade: less ${sp.role==='h'?'Healing':'Spell'} Power`:'Mixed: see the changes below, or ask Claude to weigh them';
   }else{
     const arm=dd.armor+2*dd.agi,dr=(red(A+arm)-red(A))*100;
     const dodge=dd.dodge+dd.agi/sp.agiDodge+dd.def*0.04;
-    li('Health',dd.sta*15*tau,0);li('Armor',arm,0);li('Physical damage cut',dr,2,' pts');li('Dodge',dodge,2,'%');li('Defense',dd.def,0);li('Chance to be crit',-dd.def*0.04,2,'%',false);
+    liR('Health',dd.sta*10*tau,dd.sta*15*tau);li('Armor',arm,0);li('Physical damage cut',dr,2,' pts');li('Dodge',dodge,2,'%');li('Defense',dd.def,0);li('Chance to be crit',-dd.def*0.04,2,'%',false);
     li('Block Value',dd.block+(sp.block?dd.str/20:0),1);li('Attack Power (threat)',dd.str*sp.str+dd.ap,0);li('Hit',dd.hit,2,'%');
     const surv=[dd.sta>0||dr>0||dodge>0,dd.sta<0||dr<0||dodge<0];
     verdict=surv[0]&&!surv[1]?'Upgrade for survival':surv[1]&&!surv[0]?'Downgrade for survival':'Mixed: see the changes below, or ask Claude to weigh them';

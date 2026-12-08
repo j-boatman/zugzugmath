@@ -1,5 +1,5 @@
 {
-  "version": "4.2",
+  "version": "4.3",
   "updated": "2026-12-08",
   "game": {
     "patch": "1.60.1",
@@ -14,6 +14,7 @@
     "defensePerPointPct": 0.04,
     "armorCapPct": 75,
     "healthPerStamina": 15,
+    "healthPerStaminaMin": 10,
     "manaPerIntellect": 15,
     "armorPerAgility": 2
   },
@@ -377,7 +378,8 @@
     "intCrit": "Intellect per 1% spell crit (null = none); approx=true means the guide gives a 54-60 range and 57 is used",
     "roles": "p physical damage, c caster damage, h healer, t tank",
     "agiAP": "melee Attack Power per Agility (Hunter specs: ranged AP)",
-    "buffs": "Classic level 60 max-rank values, unconfirmed for Forever. eff keys: str agi sta armor (flat), ap (melee AP), rap (ranged AP), crit (melee and ranged %), statPct (% to all stats), haste (% attack speed). Buffs in the same group do not stack."
+    "buffs": "Classic level 60 max-rank values, unconfirmed for Forever. eff keys: str agi sta armor (flat), ap (melee AP), rap (ranged AP), crit (melee and ranged %), statPct (% to all stats), haste (% attack speed). Buffs in the same group do not stack.",
+    "healthPerStamina": "Sources differ: Warcraft Tavern says 15 Health per Stamina, Method says 10 (healthPerStaminaMin). Shown as a range until checked in game."
   },
   "buffs": [
     {

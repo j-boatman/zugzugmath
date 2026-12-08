@@ -151,10 +151,11 @@ local function describe(sp, d)
     return colored(x, signed(x) .. " DPS") .. string.format(" (%s%%) for you", signed(x / myDps * 100, 1))
   elseif sp.role == "t" then
     local hp = d.sta * R.healthPerStamina * tauren
+    local hpLo = d.sta * (R.healthPerStaminaMin or R.healthPerStamina) * tauren -- sources differ: 10 or 15
     local arm = d.armor + R.armorPerAgility * d.agi
     local dodge = d.dodge + d.agi / sp.agiDodge + d.def * R.defensePerPointPct
     local parts = {}
-    if math.abs(hp) >= 1 then parts[#parts + 1] = colored(hp, signed(hp, 0) .. " Health") end
+    if math.abs(hp) >= 1 then parts[#parts + 1] = colored(hp, signed(hpLo, 0) .. " to " .. signed(hp, 0) .. " Health") end
     if math.abs(arm) >= 1 then parts[#parts + 1] = colored(arm, signed(arm, 0) .. " Armor") end
     if math.abs(dodge) >= 0.01 then parts[#parts + 1] = colored(dodge, signed(dodge, 2) .. "% Dodge") end
     if d.def ~= 0 then parts[#parts + 1] = colored(d.def, signed(d.def, 0) .. " Defense") end
@@ -226,6 +227,7 @@ local function showValues()
   local myDps = DB.dps or 150
   say(string.format("%s %s %s (data v%s, game %s)", race, sp.name, sp.class, D.version, D.game.patch))
   local hpPer = R.healthPerStamina * (1 + raceBonus("healthPct") / 100)
+  local hpLoPer = (R.healthPerStaminaMin or R.healthPerStamina) * (1 + raceBonus("healthPct") / 100)
   if sp.role == "p" then
     local str = sp.str / R.apPerDps
     local agi = (sp.agiAP or 0) / R.apPerDps + (sp.agiCrit and myDps * 0.01 / sp.agiCrit or 0)
@@ -240,7 +242,7 @@ local function showValues()
     end
   elseif sp.role == "t" then
     local def = myDefense()
-    say(string.format("1 Stamina = %s Health. 1 Agility = 2 Armor + %s%% Dodge. 1 Defense = 0.04%%.", fmt(hpPer, 2), fmt(1 / sp.agiDodge, 3)))
+    say(string.format("1 Stamina = %s to %s Health (sources differ). 1 Agility = 2 Armor + %s%% Dodge. 1 Defense = 0.04%%.", fmt(hpLoPer, 2), fmt(hpPer, 2), fmt(1 / sp.agiDodge, 3)))
     local arm = myArmor()
     local k = 400 + 85 * R.bossLevel
     say(string.format("Your Armor %s cuts %s%% physical damage vs level %d.", fmt(arm, 0), fmt(arm / (arm + k) * 100, 1), R.bossLevel))
