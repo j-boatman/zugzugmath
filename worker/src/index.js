@@ -2,12 +2,15 @@
 // GET /character?name=Oro%20Shieldwall&region=us
 // GET /api/{blizzard path}?namespace=...  read-only passthrough for Claude sessions and tools
 //   without the key: only /data/wow/... and Forever character paths, GET only, cached.
+// GET /data?path=/data/wow/talent/index&region=us   (Blizzard's public game data, read-only)
 // Asks Blizzard's API (profile-forever-{region}, community-found, not documented by Blizzard)
 // and returns only the fields the page uses. The Blizzard key lives in Worker secrets.
 
 const REGIONS = new Set(["us", "eu", "kr", "tw"]);
 const CACHE_SECONDS = 600;
 const DEFAULT_ORIGINS = ["https://j-boatman.github.io"];
+const STATIC_NAMESPACE = "static-1.60.1_70399-forever"; // + "-{region}"; patch-specific, update with the game patch
+const DATA_CACHE_SECONDS = 86400;
 
 // Blizzard's Forever talent tree names that differ from the page's spec names.
 // "Feral" matches the page's "Feral (Cat)" or "Feral (Bear)"; the page keeps whichever the visitor chose.
@@ -23,12 +26,13 @@ export default {
     if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405, cors);
 
     const url = new URL(request.url);
-    if (url.pathname === "/") return json({ ok: true, usage: ["/character?name=Name%20Surname&region=us", "/api/data/wow/talent/index?namespace=static-1.60.1_70399-forever-us"] }, 200, cors);
+    if (url.pathname === "/") return json({ ok: true, usage: ["/character?name=Name%20Surname&region=us", "/data?path=/data/wow/talent/index&region=us", "/api/data/wow/talent/index?namespace=static-1.60.1_70399-forever-us"] }, 200, cors);
     if (url.pathname.startsWith("/api/")) return passthrough(url, env, ctx, cors);
-    if (url.pathname !== "/character") return json({ error: "not_found" }, 404, cors);
+    if (url.pathname !== "/character" && url.pathname !== "/data") return json({ error: "not_found" }, 404, cors);
 
     const region = (url.searchParams.get("region") || "us").toLowerCase();
     if (!REGIONS.has(region)) return json({ error: "bad_region", message: "Region must be us, eu, kr or tw." }, 400, cors);
+    if (url.pathname === "/data") return staticData(env, ctx, region, url.searchParams, cors);
     const slug = toSlug(url.searchParams.get("name") || "");
     if (!slug) return json({ error: "bad_name", message: "Enter a first name and surname, like Oro Shieldwall." }, 400, cors);
 
@@ -71,9 +75,36 @@ async function getToken(env) {
   return token.value;
 }
 
-async function api(env, region, path) {
+// Read-only pass-through for Blizzard's static game data (talents, spells, items), so tools need no key.
+// Only /data/wow/... paths and Forever static namespaces; responses cached for a day.
+async function staticData(env, ctx, region, params, cors) {
+  const path = params.get("path") || "";
+  if (!/^\/data\/wow\/[a-z0-9\-\/]{1,120}$/.test(path) || path.includes("//")) {
+    return json({ error: "bad_path", message: "path must look like /data/wow/talent/index" }, 400, cors);
+  }
+  const ns = params.get("namespace") || `${STATIC_NAMESPACE}-${region}`;
+  if (!/^static-[0-9._]+-forever-(us|eu|kr|tw)$/.test(ns)) {
+    return json({ error: "bad_namespace", message: "namespace must be a Forever static namespace" }, 400, cors);
+  }
+  const cache = caches.default;
+  const cacheKey = new Request(`https://cache.zugzugmath/data/v1/${region}/${ns}${path}`);
+  const hit = await cache.match(cacheKey);
+  if (hit) return withHeaders(hit, cors);
+  let body;
+  try {
+    body = await api(env, region, path, ns);
+  } catch (e) {
+    return json({ error: "upstream", message: "Blizzard's API did not answer. Try again in a minute." }, 502, cors);
+  }
+  if (!body) return json({ error: "not_found" }, 404, { ...cors, "Cache-Control": "public, max-age=300" });
+  const res = json(body, 200, { "Cache-Control": `public, max-age=${DATA_CACHE_SECONDS}` });
+  ctx.waitUntil(cache.put(cacheKey, res.clone()));
+  return withHeaders(res, cors);
+}
+
+async function api(env, region, path, namespace = `profile-forever-${region}`) {
   const tok = await getToken(env);
-  const u = `https://${region}.api.blizzard.com${path}?namespace=profile-forever-${region}&locale=en_US`;
+  const u = `https://${region}.api.blizzard.com${path}?namespace=${namespace}&locale=en_US`;
   const res = await fetch(u, { headers: { Authorization: `Bearer ${tok}` } });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`${path} ${res.status}`);
@@ -154,9 +185,35 @@ function shape(region, p, s, e, sp) {
       spellPower: s.spell_power ?? null,
       healing: s.spell_healing ?? null,
       manaRegen: round(s.mana_regen),
+      rangedHit: round(eff(s.ranged_hit)),
+      offHandHit: round(eff(s.off_hand_hit)),
+      meleeHaste: round(eff(s.melee_haste)),
+      rangedHaste: round(eff(s.ranged_haste)),
+      spellHaste: round(eff(s.spell_haste)),
+      expertise: round(s.expertise),
+      offHandExpertise: round(s.off_hand_expertise),
+      armorPenetration: round(s.armor_penetration),
+      spellPenetration: s.spell_penetration ?? null,
+      manaRegenCombat: round(s.mana_regen_combat),
+      // Blizzard's own weapon numbers, AP included
+      mainHand: { min: round(s.main_hand_damage_min, 1), max: round(s.main_hand_damage_max, 1), speed: round(s.main_hand_speed), dps: round(s.main_hand_dps, 1) },
+      offHand: { min: round(s.off_hand_damage_min, 1), max: round(s.off_hand_damage_max, 1), speed: round(s.off_hand_speed), dps: round(s.off_hand_dps, 1) },
+      ranged: { min: round(s.ranged_damage_min, 1), max: round(s.ranged_damage_max, 1) },
       mainHandDps: round(s.main_hand_dps, 1),
     };
   }
+  // Talents taken in every tree, with Blizzard's text for the rank taken
+  out.talents = (active?.specializations ?? []).flatMap((t) => {
+    const tree = name(t.specialization) ?? t.specialization_name;
+    return (t.talents ?? []).map((x) => ({
+      tree: SPEC_NAMES[tree] ?? tree,
+      name: name(x.talent) ?? name(x.spell_tooltip?.spell),
+      id: x.talent?.id ?? null,
+      spellId: x.spell_tooltip?.spell?.id ?? null,
+      rank: x.talent_rank ?? null,
+      text: x.spell_tooltip?.description ?? null,
+    }));
+  });
   for (const it of e?.equipped_items ?? []) {
     out.gear.push({
       slot: it.slot?.type ?? null,
@@ -165,6 +222,19 @@ function shape(region, p, s, e, sp) {
       quality: it.quality?.type ?? null,
       armor: it.armor?.value ?? 0,
       weaponDps: round(it.weapon?.dps?.value, 1),
+      weapon: it.weapon
+        ? {
+            min: it.weapon.damage?.min_value ?? null,
+            max: it.weapon.damage?.max_value ?? null,
+            speed: typeof it.weapon.attack_speed?.value === "number" ? it.weapon.attack_speed.value / 1000 : null,
+            school: it.weapon.damage?.damage_class?.type ?? null,
+          }
+        : null,
+      subclass: name(it.item_subclass),
+      inventoryType: it.inventory_type?.type ?? null,
+      shieldBlock: it.shield_block?.value ?? 0,
+      effects: (it.spells ?? []).map((x) => ({ id: x.spell?.id ?? null, name: name(x.spell), text: x.description ?? null })),
+      enchants: (it.enchantments ?? []).map((x) => x.display_string ?? null).filter(Boolean),
       stats: (it.stats ?? []).map((x) => ({ type: x.type?.type ?? null, value: x.value ?? 0 })),
     });
   }
