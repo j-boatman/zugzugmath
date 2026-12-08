@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZugZugMath</title>
-<meta name="claude:search" content="ZugZugMath is a WoW Forever stat calculator and cheat sheet. Pick a class, spec and race to see what one point of each stat is worth in damage, health, armor or mana, and compare two items. It covers all 9 classes, 27 specs and 10 races, with tank stat priorities and racials, on a dark night-blue page with class colours.">
+<meta name="claude:search" content="ZugZugMath is a WoW Forever stat calculator and cheat sheet. Pick a class, spec and race to see what one point of each stat is worth in damage, health, armor or mana, and compare two items. On the GitHub version you can look up a character on the armory to fill it in. It covers all 9 classes, 27 specs and 10 races, with tank stat priorities and racials, on a dark night-blue page with class colours.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -57,7 +57,7 @@ html{scroll-padding-top:16px}
   <nav class="nav" aria-label="Sections">
     <a href="#tool">Your character</a><a href="#compare">Compare items</a><a href="#classes">By class</a><a href="#specs">Specs</a><a href="#dps">Damage</a><a href="#tanks">Tanks</a><a href="#racials">Racials</a><a href="#method">How it's worked out</a><a href="#changes">Changes</a>
   </nav>
-  <p class="ver"><span class="key">Version 3.1</span> Updated December 7, 2026 · <a href="#changes">See what changed</a></p>
+  <p class="ver"><span class="key">Version 4.0</span> Updated December 7, 2026 · <a href="#changes">See what changed</a></p>
 </header>
 
 <style>
@@ -87,12 +87,22 @@ button:disabled{opacity:.55;cursor:default}
 .mr li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:15px}
 .mr b{font-weight:600}.mr .w{display:block;font-size:14px;color:var(--keyink)}
 h3.mini{font-size:16px;font-weight:600;margin:16px 0 0}
+.arm{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:8px 10px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.arm[hidden]{display:none}.arm .wide{grid-column:1/-1}.arm button{width:100%}
+.arm .note{margin:0}.arm .note.bad{color:light-dark(#b3261e,#ff8a80)}
 </style>
 <section class="band" id="tool" style="padding-top:16px">
   <h2>Your character</h2>
   <p class="sub">Pick your build and enter your current numbers from the character pane. Everything below updates for you, and your entries stay saved in this browser.</p>
   <div class="tool">
     <div class="card pad">
+      <form class="arm" id="arm" hidden>
+        <label class="f">Character name and surname<input type="text" id="armName" placeholder="Oro Shieldwall" autocomplete="off" spellcheck="false" maxlength="40"></label>
+        <label class="f">Region<select id="armReg"><option value="us">US</option><option value="eu">EU</option><option value="kr">KR</option><option value="tw">TW</option></select></label>
+        <button type="submit" class="pri wide" id="armGo">Look up on the armory</button>
+        <p class="note wide" id="armNote" aria-live="polite"></p>
+      </form>
+      <p class="note" id="armOff" hidden style="margin:0 0 12px">Armory lookup works on the <a href="https://j-boatman.github.io/zugzugmath/">GitHub version of this page</a>.</p>
       <div class="fields">
         <label class="f">Class<select id="selClass"></select></label>
         <label class="f">Spec<select id="selSpec"></select></label>
@@ -297,6 +307,7 @@ td div{line-height:1.5}
   <h2>Changes</h2>
   <p class="sub">Newest first. A bigger number before the dot means the page grew a lot; after the dot means fixes and additions.</p>
   <ol class="log">
+    <li><div><b>4.0</b><div class="dt">Dec 7, 2026</div></div><ul><li>Armory lookup: enter a character name and surname to fill in class, spec, race, Health, Armor and Defense from Blizzard's armory.</li><li>The page now also lives on GitHub, where the lookup works: j-boatman.github.io/zugzugmath.</li></ul></li>
     <li><div><b>3.1</b><div class="dt">Dec 7, 2026</div></div><ul><li>New name: ZugZugMath.</li></ul></li>
     <li><div><b>3.0</b><div class="dt">Dec 6, 2026</div></div><ul><li>New "Your character" calculator: pick class, spec and race, enter your DPS, Health and Mana, and see what each stat and racial is worth for you.</li><li>New item comparison, with screenshot reading by Claude.</li><li>Filter the page to your class and race, and share a link to your build.</li></ul></li>
     <li><div><b>2.1</b><div class="dt">Dec 6, 2026</div></div><ul><li>Added version number, this change log and the "How it's worked out" section.</li></ul></li>
@@ -598,6 +609,50 @@ In 3 to 5 short sentences, plain text, say which item is better for this charact
   catch(e){if(e&&e.name==='AbortError')return;out.textContent=e&&e.code==='rate_limited'?'Too many requests right now. Try again in a minute.':e&&e.code==='not_granted'?'Asking Claude was not allowed here.':'Claude couldn’t answer just now. Try again.'}
   finally{if(btn.isConnected)btn.disabled=false}
 }
+
+/* ---------- armory lookup ---------- */
+const ARMORY='https://zugzugmath-armory.zugzugmath.workers.dev';
+const canArmory=['j-boatman.github.io','localhost','127.0.0.1'].includes(location.hostname);
+$(canArmory?'arm':'armOff').hidden=false;
+$('armName').value=S.armName||'';$('armReg').value=S.armReg||'us';
+function armSay(t,bad){const el=$('armNote');el.textContent=t;el.classList.toggle('bad',!!bad)}
+function pickSpec(cls,apiSpec){
+  const l=SP[cls]||[];if(!apiSpec)return null;
+  const exact=l.find(x=>x[0].toLowerCase()===apiSpec.toLowerCase());if(exact)return exact[0];
+  const pre=l.filter(x=>x[0].toLowerCase().startsWith(apiSpec.toLowerCase()));
+  if(!pre.length)return null;
+  return (pre.find(x=>x[0]===S.spec)||pre[0])[0]; // Druid "Feral": keep Cat or Bear as chosen
+}
+$('arm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('armName').value.trim(),reg=$('armReg').value;
+  if(!/\S+\s+\S+/.test(name)){armSay('Enter a first name and surname, like Oro Shieldwall.',true);return}
+  S.armName=name;S.armReg=reg;save();
+  const btn=$('armGo');btn.disabled=true;armSay('Looking up '+name+'…');
+  try{
+    const res=await fetch(ARMORY+'/character?name='+encodeURIComponent(name)+'&region='+encodeURIComponent(reg));
+    const d=await res.json().catch(()=>({}));
+    if(!res.ok){armSay(d.message||'The armory lookup failed. Try again in a minute.',true);return}
+    const cls=Object.keys(CL).find(c=>c.toLowerCase()===String(d.class||'').toLowerCase());
+    if(!cls){armSay('Found '+d.name+', but this page doesn\u2019t know the class '+d.class+'.',true);return}
+    S.cls=cls;
+    const sp=pickSpec(cls,d.spec);if(sp)S.spec=sp;
+    const race=Object.keys(RACES).find(x=>x.toLowerCase()===String(d.race||'').toLowerCase());
+    if(race&&RACES[race].cls.includes(cls))S.race=race;
+    const st=d.stats||{};
+    if(st.health>0)S.H=st.health;
+    if(String(st.powerType).toLowerCase()==='mana'&&st.power>0)S.M=st.power;
+    if(st.armor>0)S.A=st.armor;
+    if(st.defense>0)S.Def=st.defense;
+    syncInputs();calc();save();
+    const who=[d.name,d.surname].filter(Boolean).join(' ');
+    const missing=[!sp&&'spec',!race&&'race'].filter(Boolean);
+    armSay('Filled in from the armory: '+who+', level '+d.level+' '+(race||d.race)+' '+(sp||d.spec||'')+' '+cls+'.'
+      +(missing.length?' Check your '+missing.join(' and ')+' by hand.':'')
+      +' Your DPS isn\u2019t on the armory, so enter it yourself.');
+  }catch(err){armSay('Couldn\u2019t reach the armory lookup. Check your connection and try again.',true)}
+  finally{btn.disabled=false}
+});
 
 /* ---------- start ---------- */
 fromHash();

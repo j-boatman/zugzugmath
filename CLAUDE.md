@@ -60,6 +60,6 @@ A scheduled task runs Wednesdays 6:52 AM Central. It attaches this repo, checks 
 
 - Blizzard's API covers Forever characters through the community-found namespace `profile-forever-{region}` (not documented by Blizzard). Characters are keyed by `{name}-{surname}` lowercase, not realm; level 10+ only. Confirmed working 2026-12-07 with Oro Shieldwall (profile, statistics, equipment, specializations).
 - `worker/` is deployed as `zugzugmath-armory` at https://zugzugmath-armory.zugzugmath.workers.dev (`GET /character?name=Oro%20Shieldwall&region=us`). Deploy with `cd worker && npx wrangler@4 deploy`. Secrets `BLIZZARD_CLIENT_ID` / `BLIZZARD_CLIENT_SECRET` are set in Cloudflare; the local copy lives in `~/.config/zugzugmath/blizzard.env`, never in the repo or a chat.
-- The claude.ai page cannot call it (artifact pages block outside requests). A GitHub Pages copy of the page is planned for the lookup; CORS allows `https://j-boatman.github.io` and localhost.
+- The claude.ai page cannot call it (artifact pages block outside requests), so it shows a link instead. The lookup runs on the GitHub Pages copy, https://j-boatman.github.io/zugzugmath/, deployed from `web/` by `.github/workflows/pages.yml` on every push to main. The page shows the lookup only on that host and localhost. CORS allows `https://j-boatman.github.io` and localhost.
 - Unconfirmed: item hit looks like a rating, not a percent (Reliquary Mantle "+4 Hit" with melee hit 0.4%). Check a second item before changing the page or addon.
 

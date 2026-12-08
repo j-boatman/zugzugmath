@@ -2,6 +2,10 @@
 
 Newest first. A change before the dot means the project grew a lot; after the dot means fixes and small additions.
 
+## 4.0 · December 7, 2026
+- Armory lookup: enter a character name and surname to fill in class, spec, race, Health, Armor and Defense from Blizzard's armory, through a Cloudflare Worker (`worker/`).
+- The page is also published on GitHub Pages (https://j-boatman.github.io/zugzugmath/), where the lookup works; the claude.ai copy links to it.
+
 ## 3.1 · December 7, 2026
 - New name: ZugZugMath (page title and heading). The addon keeps its old name for now.
 
