@@ -2,7 +2,7 @@
 
 A running log of work sessions: what was done, what's next. Newest first. CHANGELOG.md is for players; this is for us.
 
-## 2026-12-07 (Sunday)
+## 2026-12-07 (Monday)
 
 ### Done
 
