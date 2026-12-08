@@ -55,9 +55,9 @@ html{scroll-padding-top:16px}
     <span><b>Spirit</b> out-of-combat regen</span>
   </div>
   <nav class="nav" aria-label="Sections">
-    <a href="#tool">Your character</a><a href="#compare">Compare items</a><a href="#classes">By class</a><a href="#specs">Specs</a><a href="#dps">Damage</a><a href="#tanks">Tanks</a><a href="#racials">Racials</a><a href="#method">How it's worked out</a><a href="#changes">Changes</a>
+    <a href="#tool">Your character</a><a href="#damage">Your damage</a><a href="#compare">Compare items</a><a href="#classes">By class</a><a href="#specs">Specs</a><a href="#dps">Damage</a><a href="#tanks">Tanks</a><a href="#racials">Racials</a><a href="#method">How it's worked out</a><a href="#changes">Changes</a>
   </nav>
-  <p class="ver"><span class="key">Version 4.1</span> Updated December 8, 2026 · <a href="#changes">See what changed</a></p>
+  <p class="ver"><span class="key">Version 4.2</span> Updated December 8, 2026 · <a href="#changes">See what changed</a></p>
 </header>
 
 <style>
@@ -125,6 +125,26 @@ h3.mini{font-size:16px;font-weight:600;margin:16px 0 0}
       <h3 class="mini">Your racials</h3>
       <ul class="mr" id="myRacials"></ul>
     </div>
+  </div>
+</section>
+
+<style>
+.dmg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:820px){.dmg{grid-template-columns:minmax(0,1fr)}}
+.bf fieldset{border:0;padding:0;margin:0 0 12px}
+.bf legend{font-weight:600;font-size:15px;padding:0;margin:0 0 4px}
+.bf .chk{min-height:36px;font-size:14px;align-items:flex-start}
+.bf .chk input{margin-top:2px;flex:none}
+.bf .chk small{display:block;color:var(--muted);font-size:12px}
+.tot{font-size:clamp(22px,3vw,28px);font-weight:600;color:var(--gold);margin:0 0 8px}
+</style>
+<section class="band" id="damage" style="padding-top:0">
+  <h2>Your damage</h2>
+  <p class="sub">After an armory lookup: auto-attack from your gear, plus the buffs you tick. Buff values are Classic's, unconfirmed for Forever.</p>
+  <div class="dmg">
+    <div class="card pad bf"><h3 class="mini" style="margin-top:0">Buffs</h3><div id="buffList"></div>
+      <div class="btns"><button type="button" id="buffNone">Clear buffs</button></div></div>
+    <div class="card pad res"><h3>Breakdown</h3><p class="tot" id="dmgTot"></p><ul class="dl" id="dmgRows" style="grid-template-columns:minmax(0,1fr)"></ul><p class="note" id="dmgNote"></p></div>
   </div>
 </section>
 
@@ -307,6 +327,7 @@ td div{line-height:1.5}
   <h2>Changes</h2>
   <p class="sub">Newest first. A bigger number before the dot means the page grew a lot; after the dot means fixes and additions.</p>
   <ol class="log">
+    <li><div><b>4.2</b><div class="dt">Dec 8, 2026</div></div><ul><li>New "Your damage" section: tick party, world and consumable buffs and see what each adds to your auto-attack DPS after an armory lookup. Buff values are Classic's, unconfirmed for Forever.</li></ul></li>
     <li><div><b>4.1</b><div class="dt">Dec 8, 2026</div></div><ul><li>Armory lookup now estimates your auto-attack DPS from weapon DPS, Attack Power, crit and hit, and fills in Your DPS unless you typed your own.</li></ul></li>
     <li><div><b>4.0</b><div class="dt">Dec 7, 2026</div></div><ul><li>Armory lookup: enter a character name and surname to fill in class, spec, race, Health, Armor and Defense from Blizzard's armory.</li><li>The page now also lives on GitHub, where the lookup works: j-boatman.github.io/zugzugmath.</li></ul></li>
     <li><div><b>3.1</b><div class="dt">Dec 7, 2026</div></div><ul><li>New name: ZugZugMath.</li></ul></li>
@@ -387,6 +408,8 @@ const CL={"Warrior":{"str":2,"agiAP":0,"agiCrit":20,"agiDodge":20,"intCrit":null
 /* role: p = physical damage, c = caster damage, h = healer, t = tank */
 const SP={"Warrior":[["Arms","p"],["Fury","p"],["Protection","t",{"block":1}]],"Paladin":[["Holy","h"],["Protection","t",{"block":1}],["Retribution","p"]],"Hunter":[["Beast Mastery","p",{"str":0,"agiAP":2}],["Marksmanship","p",{"str":0,"agiAP":2}],["Survival","p",{"str":0,"agiAP":2}]],"Rogue":[["Assassination","p"],["Combat","p"],["Subtlety","p"]],"Priest":[["Discipline","h"],["Holy","h"],["Shadow","c"]],"Shaman":[["Elemental","c"],["Enhancement","p"],["Restoration","h"]],"Mage":[["Arcane","c"],["Fire","c"],["Frost","c"]],"Warlock":[["Affliction","c"],["Demonology","c"],["Destruction","c"]],"Druid":[["Balance","c"],["Feral (Cat)","p",{"agiAP":1}],["Feral (Bear)","t"],["Restoration","h"]]};
 const RACES={"Human":{"cls":["Warrior","Paladin","Hunter","Rogue","Priest","Mage","Warlock"]},"Dwarf":{"cls":["Warrior","Paladin","Hunter","Rogue","Priest","Shaman"]},"Night Elf":{"cls":["Warrior","Hunter","Rogue","Priest","Druid"]},"Gnome":{"cls":["Warrior","Rogue","Priest","Mage","Warlock"]},"High Order Skyborne":{"cls":["Warrior","Hunter","Rogue","Mage","Druid"]},"Orc":{"cls":["Warrior","Hunter","Rogue","Shaman","Mage","Warlock"]},"Undead":{"cls":["Warrior","Paladin","Rogue","Priest","Mage","Warlock"]},"Tauren":{"cls":["Warrior","Hunter","Shaman","Druid"]},"Troll":{"cls":["Warrior","Hunter","Rogue","Priest","Shaman","Mage","Warlock"]},"Windshaper Skyborne":{"cls":["Warrior","Hunter","Rogue","Shaman","Druid"]}};
+/* buffs: Classic values, unconfirmed for Forever; same group = don't stack */
+const BUFFS=[{"id":"bs","name":"Battle Shout","kind":"party","eff":{"ap":193},"who":"Warrior"},{"id":"bom","name":"Blessing of Might","kind":"party","eff":{"ap":185},"who":"Paladin"},{"id":"bok","name":"Blessing of Kings","kind":"party","eff":{"statPct":10},"who":"Paladin"},{"id":"motw","name":"Mark of the Wild","kind":"party","eff":{"str":12,"agi":12,"sta":12,"armor":285},"who":"Druid"},{"id":"lotp","name":"Leader of the Pack","kind":"party","eff":{"crit":3},"who":"Feral Druid"},{"id":"tsa","name":"Trueshot Aura","kind":"party","eff":{"ap":100,"rap":100},"who":"Marksmanship Hunter"},{"id":"soe","name":"Strength of Earth Totem","kind":"party","eff":{"str":77},"who":"Shaman"},{"id":"goa","name":"Grace of Air Totem","kind":"party","eff":{"agi":77},"who":"Shaman"},{"id":"rc","name":"Rallying Cry of the Dragonslayer","kind":"world","eff":{"ap":140,"rap":140,"crit":5}},{"id":"ss","name":"Songflower Serenade","kind":"world","eff":{"str":15,"agi":15,"sta":15,"crit":5}},{"id":"soz","name":"Spirit of Zandalar","kind":"world","eff":{"statPct":15}},{"id":"wcb","name":"Warchief’s Blessing","kind":"world","eff":{"haste":15}},{"id":"fengus","name":"Fengus’ Ferocity","kind":"world","eff":{"ap":200}},{"id":"mongoose","name":"Elixir of the Mongoose","kind":"consumable","eff":{"agi":25,"crit":2}},{"id":"giants","name":"Elixir of Giants","kind":"consumable","eff":{"str":25},"group":"str-elixir"},{"id":"jujupower","name":"Juju Power","kind":"consumable","eff":{"str":30},"group":"str-elixir"},{"id":"jujumight","name":"Juju Might","kind":"consumable","eff":{"ap":40,"rap":40},"group":"ap-food"},{"id":"firewater","name":"Winterfall Firewater","kind":"consumable","eff":{"ap":35},"group":"ap-food"},{"id":"roids","name":"R.O.I.D.S.","kind":"consumable","eff":{"str":25},"group":"blasted"},{"id":"scorpok","name":"Ground Scorpok Assay","kind":"consumable","eff":{"agi":25},"group":"blasted"},{"id":"dumplings","name":"Smoked Desert Dumplings","kind":"consumable","eff":{"str":20},"group":"food"},{"id":"squid","name":"Grilled Squid","kind":"consumable","eff":{"agi":10},"group":"food"}];
 /* END GENERATED DATA */
 const K=400+85*63;
 const red=a=>a/(a+K);
@@ -479,7 +502,7 @@ function calc(){
   $('cross').textContent=cross;
   const rl=racialLines(sp,D,H,M);
   $('myRacials').innerHTML=rl.length?rl.map(([a,b,c])=>`<li><b>${esc(a)}</b> · ${esc(b)}${c?`<span class="w">${esc(c)}</span>`:''}</li>`).join(''):'<li>No stat racials for this race.</li>';
-  applyFilter();compare();save();
+  applyFilter();compare();renderDamage();save();
 }
 
 function applyFilter(){
@@ -611,6 +634,54 @@ In 3 to 5 short sentences, plain text, say which item is better for this charact
   finally{if(btn.isConnected)btn.disabled=false}
 }
 
+/* ---------- buffs and damage breakdown ---------- */
+if(!S.buffs||typeof S.buffs!=='object')S.buffs={};
+const BK={party:'Party and raid',world:'World buffs',consumable:'Elixirs, food and juju'};
+const bfText=e=>[e.str&&e.str===e.agi?`+${e.str} all stats`:'',e.str&&e.str!==e.agi?`+${e.str} Strength`:'',e.agi&&e.agi!==e.str?`+${e.agi} Agility`:'',e.ap?`+${e.ap} AP${e.rap?'':' (melee)'}`:'',e.crit?`+${e.crit}% crit`:'',e.statPct?`+${e.statPct}% all stats`:'',e.haste?`+${e.haste}% attack speed`:''].filter(Boolean).join(', ');
+function renderBuffs(){
+  $('buffList').innerHTML=Object.entries(BK).map(([k,t])=>`<fieldset><legend>${t}</legend>`+BUFFS.filter(b=>b.kind===k).map(b=>
+    `<label class="chk"><input type="checkbox" data-b="${b.id}"${S.buffs[b.id]?' checked':''}><span>${esc(b.name)}<small>${esc(bfText(b.eff))}${b.who?' · '+esc(b.who):''}</small></span></label>`).join('')+'</fieldset>').join('');
+  $('buffList').querySelectorAll('input[data-b]').forEach(i=>i.addEventListener('change',()=>{
+    const b=BUFFS.find(x=>x.id===i.dataset.b);S.buffs[b.id]=i.checked;
+    if(i.checked&&b.group)BUFFS.forEach(o=>{if(o.group===b.group&&o.id!==b.id)S.buffs[o.id]=false}); // same group doesn't stack
+    renderBuffs();renderDamage();save()}));
+}
+$('buffNone').addEventListener('click',()=>{S.buffs={};renderBuffs();renderDamage();save()});
+/* Add buffs to armory stats: flat stats, then % to all stats (Kings, Zandalar) on the total, then AP and crit from them. */
+function buffed(d,sp,cls,ids){
+  const st=Object.assign({},d.stats||{}),c=CL[cls]||{};let fs=0,fa=0,m=1,ap=0,rap=0,crit=0,haste=1;
+  for(const b of BUFFS){if(!ids.includes(b.id))continue;const e=b.eff;fs+=e.str||0;fa+=e.agi||0;ap+=e.ap||0;rap+=e.rap||0;crit+=e.crit||0;if(e.statPct)m*=1+e.statPct/100;if(e.haste)haste*=1+e.haste/100}
+  const dStr=(n(st.strength)+fs)*m-n(st.strength),dAgi=(n(st.agility)+fa)*m-n(st.agility);
+  st.attackPower=n(st.attackPower)+dStr*(c.str||0)+dAgi*(c.agiAP||0)+ap;
+  st.rangedAttackPower=n(st.rangedAttackPower)+dAgi*(cls==='Hunter'?2:0)+rap;
+  const dc=(c.agiCrit?dAgi/c.agiCrit:0)+crit;st.meleeCrit=n(st.meleeCrit)+dc;st.rangedCrit=n(st.rangedCrit)+dc;
+  return {d:Object.assign({},d,{stats:st}),haste,dStr,dAgi};
+}
+function dmgModel(d,sp,cls,ids){
+  const base=armoryDps(d,sp,cls);if(!(base.dps>0))return {base};
+  const b=buffed(d,sp,cls,ids),all=armoryDps(b.d,sp,cls).dps*b.haste;
+  const each=ids.map(id=>{const o=buffed(d,sp,cls,ids.filter(x=>x!==id));return [id,all-armoryDps(o.d,sp,cls).dps*o.haste]});
+  return {base,total:all,each,b};
+}
+function renderDamage(){
+  const A=S.arm,rows=[];let tot='',note='';
+  if(!A){tot='—';note=canArmory?'Look up your character above to see your damage.':'Needs an armory lookup, which works on the GitHub version of this page.'}
+  else if(A.cls!==S.cls){tot='—';note=`The lookup was a ${A.cls}; switch back to ${A.cls} or look up again.`}
+  else{
+    const sp=specOf(),ids=BUFFS.filter(b=>S.buffs[b.id]).map(b=>b.id),M=dmgModel(A,sp,A.cls,ids);
+    if(!(M.base.dps>0)){tot='—';note=M.base.why}
+    else{
+      tot=r(M.total,1)+' DPS';
+      rows.push(['Auto-attack from gear',r(M.base.dps,1)]);
+      for(const [id,v] of M.each)rows.push([BUFFS.find(b=>b.id===id).name,sg(v,1)]);
+      if(ids.length)rows.push(['Buffs together',sg(M.total-M.base.dps,1)]);
+      note='Auto-attack only: abilities and talents come next. Each buff shows what removing it would cost, so the lines can add to a little less than the total.';
+    }
+  }
+  $('dmgTot').textContent=tot;$('dmgNote').textContent=note;
+  $('dmgRows').innerHTML=rows.map(([a,b])=>`<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('');
+}
+
 /* ---------- armory lookup ---------- */
 const ARMORY='https://zugzugmath-armory.zugzugmath.workers.dev';
 const canArmory=['j-boatman.github.io','localhost','127.0.0.1'].includes(location.hostname);
@@ -667,6 +738,7 @@ $('arm').addEventListener('submit',async e=>{
     if(String(st.powerType).toLowerCase()==='mana'&&st.power>0)S.M=st.power;
     if(st.armor>0)S.A=st.armor;
     if(st.defense>0)S.Def=st.defense;
+    S.arm={cls,stats:d.stats||{},gear:(d.gear||[]).filter(g=>g.weaponDps>0).map(g=>({slot:g.slot,weaponDps:g.weaponDps}))};
     const est=armoryDps(d,specOf(),cls);let dpsMsg;
     if(est.dps>0){
       const v=Math.round(est.dps),own=S.Dsrc==='you'&&n(S.D)>0;
@@ -687,7 +759,7 @@ $('arm').addEventListener('submit',async e=>{
 
 /* ---------- start ---------- */
 fromHash();
-syncInputs();renderItems();calc();
+syncInputs();renderItems();renderBuffs();calc();
 (async()=>{try{sample=window.claude&&typeof window.claude.use==='function'?await window.claude.use('sample'):null}catch(e){sample=null}
   if(sample){try{const l=await sample.limits();canImg=!!(l&&l.images)}catch(e){canImg=false}}
   shotState=sample&&canImg?'ok':'none';renderItems();compare();})();

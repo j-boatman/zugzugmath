@@ -2,6 +2,10 @@
 
 Newest first. A change before the dot means the project grew a lot; after the dot means fixes and small additions.
 
+## 4.2 · December 8, 2026
+- "Your damage" section: 22 buffs (party and raid, world buffs, elixirs, food, juju) in `data/stats.json` under `buffs`, applied to the armory stats: flat stats, then % all stats on the total, then AP and crit via the class rates, haste as a multiplier. Each buff shows what removing it would cost. Classic values, unconfirmed for Forever.
+- Checked on Oro Shieldwall: Blizzard's main-hand DPS (43.9) = weapon 20.4 + 329 AP / 14, confirming 14 AP = 1 DPS. The API types the Reliquary Mantle's "+4 Hit" as `HIT_RATING`, so item hit is a rating.
+
 ## 4.1 · December 8, 2026
 - Armory lookup estimates auto-attack DPS: (weapon DPS + AP/14) × (1 + crit) × (1 − miss), 8% base miss vs level 63 less hit, +19% when dual wielding, off hand at half damage. Fills in Your DPS unless you typed your own. Casters, healers and Druid forms are not estimated.
 
