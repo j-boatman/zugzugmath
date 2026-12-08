@@ -32,7 +32,7 @@ A running log of work sessions: what was done, what's next. Newest first. CHANGE
 **Tooling on the owner's PC**
 - VS Code Live Preview extension installed for editing the page.
 - `gh` logged in, so pushes work. Wrangler logged in to Cloudflare via OAuth.
-- Claude in Chrome can't connect: Chrome is a Flatpak and can't start the native helper.
+- Claude in Chrome works with the owner's Flatpak Chrome: allowed it to start host programs (`flatpak override --talk-name=org.freedesktop.Flatpak`) and added a wrapper that runs `claude --chrome-native-host` through `flatpak-spawn --host`, plus its manifest under `~/.var/app/com.google.Chrome/`. If it stops connecting, check those, fully quit Chrome, then `/chrome` → Reconnect.
 
 ### To do next
 
