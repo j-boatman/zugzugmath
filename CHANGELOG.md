@@ -2,6 +2,9 @@
 
 Newest first. A change before the dot means the project grew a lot; after the dot means fixes and small additions.
 
+## 4.1 · December 8, 2026
+- Armory lookup estimates auto-attack DPS: (weapon DPS + AP/14) × (1 + crit) × (1 − miss), 8% base miss vs level 63 less hit, +19% when dual wielding, off hand at half damage. Fills in Your DPS unless you typed your own. Casters, healers and Druid forms are not estimated.
+
 ## 4.0 · December 7, 2026
 - Armory lookup: enter a character name and surname to fill in class, spec, race, Health, Armor and Defense from Blizzard's armory, through a Cloudflare Worker (`worker/`).
 - The page is also published on GitHub Pages (https://j-boatman.github.io/zugzugmath/), where the lookup works; the claude.ai copy links to it.

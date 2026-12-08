@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: WoW Forever Stats
 ## Notes: What one stat point is worth for your build, and upgrade checks on item tooltips.
-## Version: 4.0
+## Version: 4.1
 ## SavedVariablesPerCharacter: WoWForeverStatsDB
 
 Data.lua

@@ -2,6 +2,18 @@
 
 A running log of work sessions: what was done, what's next. Newest first. CHANGELOG.md is for players; this is for us.
 
+## 2026-12-08 (Tuesday)
+
+### Done
+- **DPS from the armory (4.1):** `armoryDps()` in `web/index.html` estimates auto-attack DPS after a lookup: (weapon DPS + AP/14) × (1 + crit) × (1 − miss). Miss is 8% vs level 63 less hit, +19% when dual wielding; off hand at half damage. Hunters use the ranged weapon, ranged AP and ranged crit. It fills Your DPS unless the visitor typed their own number. Casters, healers and Druids (forms ignore the weapon) get a short reason instead.
+- Tested with mocked armory responses (Fury dual wield, Prot with shield, MM Hunter, Fire Mage) at 390px and 1200px. Not yet tried against a real character: this session's network couldn't reach the Worker.
+- Pushed to branch `claude/lucid-fermi-9si8jl`, not main; page not republished yet.
+
+### To do next
+- Try a real lookup (Oro Shieldwall) on the GitHub Pages copy once merged and compare the estimate with the character sheet's damage.
+- Unconfirmed for Forever: the 19% dual-wield miss is the Classic value. Glancing blows and boss dodge are left out.
+- The earlier list below still stands.
+
 ## 2026-12-07 (Monday)
 
 ### Done

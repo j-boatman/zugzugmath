@@ -57,7 +57,7 @@ html{scroll-padding-top:16px}
   <nav class="nav" aria-label="Sections">
     <a href="#tool">Your character</a><a href="#compare">Compare items</a><a href="#classes">By class</a><a href="#specs">Specs</a><a href="#dps">Damage</a><a href="#tanks">Tanks</a><a href="#racials">Racials</a><a href="#method">How it's worked out</a><a href="#changes">Changes</a>
   </nav>
-  <p class="ver"><span class="key">Version 4.0</span> Updated December 7, 2026 · <a href="#changes">See what changed</a></p>
+  <p class="ver"><span class="key">Version 4.1</span> Updated December 8, 2026 · <a href="#changes">See what changed</a></p>
 </header>
 
 <style>
@@ -290,7 +290,7 @@ td div{line-height:1.5}
       <div class="math">+1% crit ÷ (1% per 20 Agility) = 20 Agility<br>+1% Dodge ÷ 0.04% per Defense = 25 Defense<br>Tauren +5% of 5,000 Health = 250 ÷ 15 = about 17 Stamina</div>
       <p>The 5,000 Health and Mana figures are examples; plug in your own totals.</p></div>
     <div class="step"><h3>5. Choosing key stats per spec</h3><p>For each spec: which stat feeds its damage or healing (Strength for 2-AP melee, Agility for Rogues and Hunters, Intellect for casters and healers), then Spirit for healers and Stamina for tanks. Tank orders are copied from Method, wow.gg and Icy Veins rather than invented.</p></div>
-    <div class="step"><h3>6. The calculator and item compare</h3><p>They use the same rules with your numbers in place of the examples. Item compare adds up B minus A for every stat. For damage specs it turns that into one DPS change. For tanks, healers and casters it lists each change, because Spell Power, Healing Power and survival can't be put on one honest scale without a full simulation; Claude can weigh them for you on request.</p><p>Screenshots are read by Claude, so always check the filled-in numbers against the tooltip.</p></div>
+    <div class="step"><h3>6. The calculator and item compare</h3><p>They use the same rules with your numbers in place of the examples. Item compare adds up B minus A for every stat. For damage specs it turns that into one DPS change. For tanks, healers and casters it lists each change, because Spell Power, Healing Power and survival can't be put on one honest scale without a full simulation; Claude can weigh them for you on request.</p><p>Screenshots are read by Claude, so always check the filled-in numbers against the tooltip.</p><p>After an armory lookup, Your DPS is filled with auto-attack damage from your gear: (weapon DPS + Attack Power ÷ 14) × (1 + crit) × (1 − miss), with 8% miss vs a level 63 boss less your hit, 19% more when dual wielding, and the off hand at half damage. It leaves out abilities, talents and buffs, so your real DPS is higher. Casters, healers and Druids in forms aren't estimated.</p></div>
     <div class="step"><h3>7. What's left out, and why</h3><p>No talents, buffs or gear procs, since they change by build. Enemies are level 63 raid bosses unless noted. Where sources disagree (Skyborne Haste, Berserking length, hit cap) the page shows the range instead of picking one.</p></div>
   </div>
 </section>
@@ -307,6 +307,7 @@ td div{line-height:1.5}
   <h2>Changes</h2>
   <p class="sub">Newest first. A bigger number before the dot means the page grew a lot; after the dot means fixes and additions.</p>
   <ol class="log">
+    <li><div><b>4.1</b><div class="dt">Dec 8, 2026</div></div><ul><li>Armory lookup now estimates your auto-attack DPS from weapon DPS, Attack Power, crit and hit, and fills in Your DPS unless you typed your own.</li></ul></li>
     <li><div><b>4.0</b><div class="dt">Dec 7, 2026</div></div><ul><li>Armory lookup: enter a character name and surname to fill in class, spec, race, Health, Armor and Defense from Blizzard's armory.</li><li>The page now also lives on GitHub, where the lookup works: j-boatman.github.io/zugzugmath.</li></ul></li>
     <li><div><b>3.1</b><div class="dt">Dec 7, 2026</div></div><ul><li>New name: ZugZugMath.</li></ul></li>
     <li><div><b>3.0</b><div class="dt">Dec 6, 2026</div></div><ul><li>New "Your character" calculator: pick class, spec and race, enter your DPS, Health and Mana, and see what each stat and racial is worth for you.</li><li>New item comparison, with screenshot reading by Claude.</li><li>Filter the page to your class and race, and share a link to your build.</li></ul></li>
@@ -492,7 +493,7 @@ function syncInputs(){selC.value=S.cls;fillSpecRace();$('inD').value=S.D;$('inH'
 selC.addEventListener('change',()=>{S.cls=selC.value;fillSpecRace();calc()});
 selS.addEventListener('change',()=>{S.spec=selS.value;calc()});
 selR.addEventListener('change',()=>{S.race=selR.value;calc()});
-[['inD','D'],['inH','H'],['inM','M'],['inA','A'],['inDef','Def']].forEach(([i,k])=>$(i).addEventListener('input',e=>{S[k]=e.target.value;calc()}));
+[['inD','D'],['inH','H'],['inM','M'],['inA','A'],['inDef','Def']].forEach(([i,k])=>$(i).addEventListener('input',e=>{S[k]=e.target.value;if(k==='D')S.Dsrc='you';calc()}));
 $('onlyMine').addEventListener('change',e=>{S.only=e.target.checked;calc()});
 const BASE='https://claude.ai/artifact/VMdGAKxbPZALdsZHvdUWhU';
 $('btnLink').addEventListener('click',async()=>{
@@ -614,6 +615,28 @@ In 3 to 5 short sentences, plain text, say which item is better for this charact
 const ARMORY='https://zugzugmath-armory.zugzugmath.workers.dev';
 const canArmory=['j-boatman.github.io','localhost','127.0.0.1'].includes(location.hostname);
 $(canArmory?'arm':'armOff').hidden=false;
+/* White-hit DPS from armory data: (weapon DPS + AP/14) x crit x hit vs a level 63 boss.
+   Abilities, talents, buffs, glancing blows and boss dodge are left out. Returns null when gear can't say. */
+const MISS=8,DW_MISS=19; // melee miss vs level 63: low end of the 8-9% cap; dual-wield white hits miss 19% more
+function armoryDps(d,sp,cls){
+  const st=d.stats||{},gear=d.gear||[];
+  const w=slot=>gear.find(g=>g.slot===slot&&g.weaponDps>0);
+  const pct=x=>Math.max(0,n(x))/100;
+  if(sp.role==='c'||sp.role==='h')return {why:(sp.role==='h'?'Healing':'Spell damage')+' depends on your spells, so the armory can\u2019t give it.'};
+  if(cls==='Druid')return {why:'Cat and Bear Form damage doesn\u2019t come from your weapon, so the armory can\u2019t give it.'};
+  if(cls==='Hunter'){
+    const rg=w('RANGED');if(!rg)return {why:'No ranged weapon on the armory.'};
+    const ap=n(st.rangedAttackPower),base=rg.weaponDps+ap/14;
+    const hit=1-Math.max(0,MISS/100-pct(st.meleeHit)),crit=1+pct(st.rangedCrit);
+    return {dps:base*crit*hit,parts:[['Ranged',base*crit*hit]],ap,crit:n(st.rangedCrit),hitPct:n(st.meleeHit),miss:Math.max(0,MISS-n(st.meleeHit))};
+  }
+  const mh=w('MAIN_HAND');if(!mh)return {why:'No weapon on the armory.'};
+  const oh=w('OFF_HAND'),ap=n(st.attackPower),hitPct=n(st.meleeHit);
+  const miss=Math.max(0,MISS+(oh?DW_MISS:0)-hitPct),crit=1+pct(st.meleeCrit),f=crit*(1-miss/100);
+  const parts=[['Main hand',(mh.weaponDps+ap/14)*f]];
+  if(oh)parts.push(['Off hand',0.5*(oh.weaponDps+ap/14)*f]); // off hand does half damage
+  return {dps:parts.reduce((t,x)=>t+x[1],0),parts,ap,crit:n(st.meleeCrit),hitPct,miss};
+}
 $('armName').value=S.armName||'';$('armReg').value=S.armReg||'us';
 function armSay(t,bad){const el=$('armNote');el.textContent=t;el.classList.toggle('bad',!!bad)}
 function pickSpec(cls,apiSpec){
@@ -644,12 +667,20 @@ $('arm').addEventListener('submit',async e=>{
     if(String(st.powerType).toLowerCase()==='mana'&&st.power>0)S.M=st.power;
     if(st.armor>0)S.A=st.armor;
     if(st.defense>0)S.Def=st.defense;
+    const est=armoryDps(d,specOf(),cls);let dpsMsg;
+    if(est.dps>0){
+      const v=Math.round(est.dps),own=S.Dsrc==='you'&&n(S.D)>0;
+      const how=est.parts.map(([a,b])=>a+' '+r(b,1)).join(' + ')+', with '+r(est.ap,0)+' AP, '+r(est.crit,2)+'% crit and '+r(est.miss,1)+'% miss vs a level 63 boss';
+      if(!own){S.D=v;S.Dsrc='armory'}
+      dpsMsg=' Auto-attack DPS from your gear: about '+v+' ('+how+'). Abilities, talents and buffs add more, so '
+        +(own?'your own DPS of '+r(n(S.D),0)+' is kept.':'use your meter\u2019s number if you have one.');
+    }else{if(S.Dsrc==='armory'){S.D=DEF.D;S.Dsrc=''}dpsMsg=' '+est.why+' Enter your '+(specOf().role==='h'?'HPS':'DPS')+' yourself.'}
     syncInputs();calc();save();
     const who=[d.name,d.surname].filter(Boolean).join(' ');
     const missing=[!sp&&'spec',!race&&'race'].filter(Boolean);
     armSay('Filled in from the armory: '+who+', level '+d.level+' '+(race||d.race)+' '+(sp||d.spec||'')+' '+cls+'.'
       +(missing.length?' Check your '+missing.join(' and ')+' by hand.':'')
-      +' Your DPS isn\u2019t on the armory, so enter it yourself.');
+      +dpsMsg);
   }catch(err){armSay('Couldn\u2019t reach the armory lookup. Check your connection and try again.',true)}
   finally{btn.disabled=false}
 });
