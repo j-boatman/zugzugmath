@@ -36,13 +36,52 @@ A running log of work sessions: what was done, what's next. Newest first. CHANGE
 
 ### To do next
 
-1. **Item hit: rating or percent?** Reliquary Mantle shows "+4 Hit" and the character's melee hit is 0.4%, so item hit may be a rating (10 = 1%). Check a second item, and crit too. If confirmed, fix the page's item comparison and the addon (both treat item hit and crit as percent).
-2. **Addon bug:** `dpsDelta` in `addon/WoWForeverStats/Core.lua` adds Intellect's spell crit to melee crit for Ret, Enhancement and Hunters. Fix it.
-3. **Spec detection, smarter:** ignore common starter talents (Furor for Druids, and similar) and weigh the deepest talent taken. Decide on ties. Feral Cat vs Bear can't be told from talents; maybe from gear.
-4. **Use armory gear in Compare items:** fill "Equipped" from the looked-up character's item in a chosen slot.
-5. **Page polish after a lookup:** Mana does nothing for rage and energy classes, so hide it or say so. Maybe show talent points per tree.
-6. **Addon in-game test:** tooltip line appears; crit, hit and dodge read correctly.
-7. **Owner decisions:** addon rename (`/zug`, NEED / GREED / PASS); create release tags `v3.1` and `v4.0` on GitHub.
-8. **Security tidy-up (optional):** swap Wrangler's broad OAuth login for a Cloudflare API token limited to Workers.
-9. **Hand-written numbers on the page:** the damage table ("~285 DPS" and so on) isn't generated from `data/stats.json`. Generate it or add it to the check.
-10. **Weekly task:** also watch for Blizzard documenting the Forever API, since the namespace may change.
+Re-sorted later the same evening. Furor turned out to be in Forever's Feral tree, so smarter spec detection dropped down the list.
+
+1. **Item hit and crit: rating or percent?** Reliquary Mantle shows "+4 Hit" with 0.4% melee hit. Compare item stats with character totals across several characters through the API (no game needed). If they're ratings, fix the page's item comparison and the addon.
+2. **Addon bug:** `dpsDelta` in `addon/WoWForeverStats/Core.lua` adds Intellect's spell crit to melee crit (Ret, Enhancement, Hunters).
+3. **After a lookup:** hide Mana for rage and energy classes; show talent points per tree.
+4. **Fill Compare items from armory gear:** pick a slot, Equipped fills in.
+5. **Talent stat effects:** see the design below.
+6. **Weekly task:** also watch for Blizzard documenting the Forever API.
+7. **Cloudflare:** swap Wrangler's broad OAuth login for an API token limited to Workers (can do through Claude in Chrome now).
+8. **Generate the damage table** ("~285 DPS" and so on) from `data/stats.json`.
+9. **Smarter spec detection,** only if a lookup is wrong again: deepest talent taken, Cat vs Bear from gear.
+10. **Owner:** test the addon in game; decide the addon rename; create release tags `v3.1` and `v4.0` on GitHub.
+
+### Design: what each talent point does to your stats
+
+Owner request. CLAUDE.md says "Talents and buffs are intentionally left out"; update that rule when this ships.
+
+**What Blizzard gives us**
+- `/data/wow/talent/index` (namespace `static-1.60.1_70399-forever-us`): all 652 Forever talents. Each `/data/wow/talent/{id}` has class, spec tree and `rank_descriptions` (text for every rank).
+- `/profile/.../specializations`: talents a character took, with rank and tooltip.
+- Forever's talents are custom (Vanguard, Master of Defense), so guides won't cover them. Blizzard's text is the source.
+- Character stats from the armory already include talents, so never add talent effects on top of armory numbers.
+
+**Data**
+- `tools/talents.py` pulls every talent into `data/talents.json` (generated and committed; re-run after patches; the weekly task checks for changes).
+- It tags each talent's stat effect from its text with simple patterns, for example "Increases your chance to Block ... by 5%" becomes block +1% per rank. Fields: stat (block, dodge, parry, crit, hit, armor, health, mana, strength, agility, stamina, intellect, spirit, defense, attack power, spell power, healing), kind (flat % / % of a stat / flat), per rank, max rank, and a condition such as "in Defensive Stance", "with a shield" or "in Bear Form".
+- `data/talent_effects.json` holds hand checks and corrections. The build fails if a talent mentions a stat word but has no tag and no "no stat effect" note, so nothing slips through.
+- Talents that only change abilities, rage or cooldowns get "no stat change".
+
+**Page: a Talents panel under Your character**
+- Filled after an armory lookup. Without one, the class's stat talents are listed with rank steppers so anyone can plan.
+- One column per tree (stacked on phones). Each taken talent shows name, rank (for example 5/5) and Blizzard's one-line text. Stat talents get a gold chip such as "+5% Block"; the rest are dimmed with "No stat change".
+- A "for you" line in the same units as the stat cards, for example "Toughness 5/5: +10% Armor from items = +200 Armor, 0.4% less damage taken".
+- A "next point" line for talents with ranks left, so a talent point can be compared with gear, for example "Next point in Cruelty: +1% crit, about +1.5 DPS at 150 DPS".
+- A total line: "Your talents add +5% Block, +2% crit, +4% Stamina." Conditional effects are marked, for example "(Defensive Stance)".
+- Percent-of-stat talents (such as +x% Stamina) also change the per-point cards: "1 Stamina = 15.75 Health" includes them.
+
+**Worker:** return talents taken (name, id, rank, tree) along with points per tree.
+
+**Addon:** use the same table; `/wfs talents` lists your stat talents. The addon reads talents in game.
+
+**Phases**
+1. Pull all talents, auto-tag them, review the tags by hand, and write the CI check.
+2. Worker sends talents; the page shows the read-only panel after a lookup.
+3. "For you" and "next point" values; percent talents feed the stat cards.
+4. Planner with rank steppers when there's no lookup.
+5. Addon.
+
+**Open questions for the owner:** show every talent or only stat-changing ones (default: all, with non-stat ones dimmed)? Should the planner (phase 4) be in the first release?
