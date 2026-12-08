@@ -26,7 +26,7 @@ h2{font-family:Cinzel,Georgia,serif;font-weight:600;font-size:clamp(22px,3.5vw,3
 .sub{color:var(--muted);margin:0 0 16px;max-width:66ch}
 .key{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--keybg);color:var(--keyink);white-space:nowrap}
 .dim{color:var(--muted)}
-html{scroll-padding-top:16px}
+html{scroll-padding-top:64px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 14px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:600;color:var(--muted)}.stack td:empty{display:none}}
 </style>
@@ -41,6 +41,14 @@ html{scroll-padding-top:16px}
 .all{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .all span{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
 .all b{color:var(--gold);font-weight:600}
+.navwrap{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.navwrap .nav{max-width:1180px;margin:0 auto;padding:8px max(5vw,16px);scrollbar-width:thin}
+.nav a[aria-current=page]{background:var(--gold);border-color:var(--gold);color:light-dark(#fff,#1a1200);font-weight:600}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:1180px;margin:0 auto;padding:8px max(5vw,16px) 24px}
+.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.pager a:hover,.pager a:focus-visible{border-color:var(--gold);outline:none}
+.pager a:last-child:not(:first-child){margin-inline-start:auto}
+.panel:focus{outline:none}
 .ver{margin:14px 0 0;font-size:14px;color:var(--muted)}
 .ver a{color:var(--ink)}
 </style>
@@ -54,11 +62,13 @@ html{scroll-padding-top:16px}
     <span><b>Agility</b> 2 Armor, every class</span>
     <span><b>Spirit</b> out-of-combat regen</span>
   </div>
-  <nav class="nav" aria-label="Sections">
+  <p class="ver"><span class="key">Version 4.6</span> Updated December 8, 2026 · <a href="#changes" class="go">See what changed</a></p>
+</header>
+<div class="navwrap">
+  <nav class="nav" id="tabs" aria-label="Pages">
     <a href="#tool">Your character</a><a href="#damage">Your damage</a><a href="#compare">Compare items</a><a href="#classes">By class</a><a href="#specs">Specs</a><a href="#dps">Damage</a><a href="#tanks">Tanks</a><a href="#racials">Racials</a><a href="#method">How it's worked out</a><a href="#changes">Changes</a>
   </nav>
-  <p class="ver"><span class="key">Version 4.5</span> Updated December 8, 2026 · <a href="#changes">See what changed</a></p>
-</header>
+</div>
 
 <style>
 .tool{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
@@ -91,7 +101,7 @@ h3.mini{font-size:16px;font-weight:600;margin:16px 0 0}
 .arm[hidden]{display:none}.arm .wide{grid-column:1/-1}.arm button{width:100%}
 .arm .note{margin:0}.arm .note.bad{color:light-dark(#b3261e,#ff8a80)}
 </style>
-<section class="band" id="tool" style="padding-top:16px">
+<section class="band panel" id="tool" tabindex="-1" style="padding-top:16px">
   <h2>Your character</h2>
   <p class="sub">Pick your build and enter your current numbers from the character pane. Everything below updates for you, and your entries stay saved in this browser.</p>
   <div class="tool">
@@ -138,7 +148,7 @@ h3.mini{font-size:16px;font-weight:600;margin:16px 0 0}
 .bf .chk small{display:block;color:var(--muted);font-size:12px}
 .tot{font-size:clamp(22px,3vw,28px);font-weight:600;color:var(--gold);margin:0 0 8px}
 </style>
-<section class="band" id="damage" style="padding-top:0">
+<section class="band panel" id="damage" tabindex="-1" style="padding-top:0">
   <h2>Your damage</h2>
   <p class="sub">After an armory lookup: auto-attack from your gear, plus the buffs you tick. Buff values are Classic's, unconfirmed for Forever.</p>
   <div class="dmg">
@@ -166,7 +176,7 @@ h3.mini{font-size:16px;font-weight:600;margin:16px 0 0}
 .dl li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
 .ai{margin-top:12px;font-size:15px;white-space:pre-wrap}
 </style>
-<section class="band" id="compare" style="padding-top:0">
+<section class="band panel" id="compare" tabindex="-1" style="padding-top:0">
   <h2>Compare two items</h2>
   <p class="sub">Type in the stats, or drop, paste or pick a screenshot of the item's tooltip and Claude reads it for you. Results use your build above.</p>
   <div class="items">
@@ -186,7 +196,7 @@ td.name{font-family:Cinzel,Georgia,serif;font-weight:600;font-size:16px;white-sp
 td div{line-height:1.5}
 @media(max-width:600px){td.name{font-size:18px;padding-inline-start:10px!important;margin-bottom:4px;border-left-width:4px}td.name::before{display:none}}
 </style>
-<section class="band" id="classes">
+<section class="band panel" id="classes" tabindex="-1">
   <h2>Stats by class</h2>
   <p class="sub">Where classes differ. Crit is one shared pool in Forever, so Agility crit and Intellect crit add together.</p>
   <div class="card">
@@ -207,7 +217,7 @@ td div{line-height:1.5}
 .role{font-size:12px;color:var(--muted);margin-left:6px}
 .sp span.k{font-size:14px;color:var(--keyink)}
 </style>
-<section class="band" id="specs" style="padding-top:0">
+<section class="band panel" id="specs" tabindex="-1" style="padding-top:0">
   <h2>Key stats by spec</h2>
   <p class="sub">The primary stats each of the 27 specs stacks, best first, from whichever of Method and Warcraft Tavern was updated most recently for that spec (checked Dec 8, 2026).</p>
   <div class="specs" id="specGrid"></div>
@@ -221,7 +231,7 @@ td div{line-height:1.5}
 .best{color:var(--keyink);font-weight:600}
 .cap{font-size:14px;color:var(--muted);margin:10px 0 0;max-width:80ch}
 </style>
-<section class="band" id="dps" style="padding-top:0">
+<section class="band panel" id="dps" tabindex="-1" style="padding-top:0">
   <h2>Turning stats into damage</h2>
   <p class="sub">Three rules do most of the work.</p>
   <div class="rules">
@@ -246,7 +256,7 @@ td div{line-height:1.5}
 .tank li{padding:2px 0}
 .tank p{margin:8px 0 0;font-size:14px;color:var(--muted)}
 </style>
-<section class="band" id="tanks" style="padding-top:0">
+<section class="band panel" id="tanks" tabindex="-1" style="padding-top:0">
   <h2>Tank stats</h2>
   <p class="sub">Three classes tank in Forever: Protection Warrior, Protection Paladin and Feral (Bear) Druid.</p>
   <div class="card">
@@ -283,7 +293,7 @@ td div{line-height:1.5}
 .race li .w{display:block;font-size:13px;color:var(--keyink)}
 .tag{font-size:11px;color:var(--muted);margin-left:4px}
 </style>
-<section class="band" id="racials" style="padding-top:0">
+<section class="band panel" id="racials" tabindex="-1" style="padding-top:0">
   <h2>Racials that change your stats</h2>
   <p class="sub">Each race has two active and two passive racials. Only the ones that affect stats, damage or survival are listed. "Worth about" converts them to stat points; Gnome and Tauren examples assume 5,000 Mana or Health.</p>
   <div class="rg" id="raceGrid"></div>
@@ -297,7 +307,7 @@ td div{line-height:1.5}
 .step p:last-child{margin:0}
 .math{font-variant-numeric:tabular-nums;background:var(--bg);border-radius:8px;padding:8px 10px;font-size:14px;margin:6px 0}
 </style>
-<section class="band" id="method" style="padding-top:0">
+<section class="band panel" id="method" tabindex="-1" style="padding-top:0">
   <h2>How it's worked out</h2>
   <p class="sub">The logic behind every number, so you can check it or redo it for your own character.</p>
   <div class="steps">
@@ -323,10 +333,11 @@ td div{line-height:1.5}
 .log ul{margin:0;padding-left:1.1em}
 @media(max-width:600px){.log li{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="changes" style="padding-top:0">
+<section class="band panel" id="changes" tabindex="-1" style="padding-top:0">
   <h2>Changes</h2>
   <p class="sub">Newest first. A bigger number before the dot means the page grew a lot; after the dot means fixes and additions.</p>
   <ol class="log">
+    <li><div><b>4.6</b><div class="dt">Dec 8, 2026</div></div><ul><li>Each section is now its own page: use the tab bar at the top or the Back and Next buttons at the bottom. Your build stays as you left it when you switch.</li></ul></li>
     <li><div><b>4.5</b><div class="dt">Dec 8, 2026</div></div><ul><li>Fix: 1 Stamina is 15 Health again. Blizzard raised it from 10 in the Dec 1, 2026 hotfixes; one guide still says 10.</li></ul></li>
     <li><div><b>4.4</b><div class="dt">Dec 8, 2026</div></div><ul><li>Key stats now come from whichever guide was updated most recently for each spec, shown under each spec with its date.</li><li>Feral Cat: Strength = Agility. Bear: Stamina, Strength, Agility, and the Bear tank list now follows Method's stat weights.</li><li>Stamina is 10 Health per point (Method, Dec 2), not 15.</li></ul></li>
     <li><div><b>4.3</b><div class="dt">Dec 8, 2026</div></div><ul><li>Key stats checked for all 27 specs against Method and Warcraft Tavern. Changed: Feral Bear (Stamina first), Protection Warrior and Paladin, Retribution, Enhancement, Elemental, Shadow, Fire, Frost, Hunters, and Holy Priest, Restoration Shaman and Druid (Intellect or Spirit).</li><li>Tank orders for Protection Paladin and Bear now follow Method and Warcraft Tavern.</li><li>Stamina now shows 10–15 Health: the guides disagree.</li></ul></li>
@@ -767,6 +778,51 @@ syncInputs();renderItems();renderBuffs();calc();
   if(sample){try{const l=await sample.limits();canImg=!!(l&&l.images)}catch(e){canImg=false}}
   shotState=sample&&canImg?'ok':'none';renderItems();compare();})();
 }
+</script>
+<script>
+/* each nav item is its own page: show one panel at a time */
+(()=>{
+const nav=document.getElementById('tabs');if(!nav)return;
+const links=[...nav.querySelectorAll('a')];
+const ids=links.map(a=>a.getAttribute('href').slice(1));
+const panels=ids.map(i=>document.getElementById(i));
+const names=links.map(a=>a.textContent);
+panels.forEach((p,n)=>{
+  const d=document.createElement('div');d.className='pager';d.dataset.for=ids[n];
+  const mk=(i,t)=>{const a=document.createElement('a');a.href='#'+ids[i];a.className='go';a.textContent=t;return a};
+  if(n>0)d.append(mk(n-1,'\u2190 '+names[n-1]));
+  if(n<ids.length-1)d.append(mk(n+1,names[n+1]+' \u2192'));
+  p.after(d);
+});
+let cur=-1;
+function show(id,move){
+  let n=ids.indexOf(id);if(n<0)n=0;
+  panels.forEach((p,i)=>{p.hidden=i!==n});
+  document.querySelectorAll('.pager').forEach(d=>{d.hidden=d.dataset.for!==ids[n]});
+  links.forEach((a,i)=>{if(i===n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  links[n].scrollIntoView({block:'nearest',inline:'center'});
+  document.title=(n?names[n]+' \u00b7 ':'')+'ZugZugMath';
+  if(move&&cur!==n){const y=document.querySelector('.navwrap').offsetTop;if(window.scrollY>y)window.scrollTo(0,y)}
+  cur=n;
+}
+function go(id){
+  show(id,true);
+  try{history.replaceState(null,'','#'+id)}catch(e){}
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a.go,#tabs a');
+  if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  const id=(a.getAttribute('href')||'').slice(1);
+  if(!ids.includes(id))return;
+  e.preventDefault();go(id);
+});
+function fromLocation(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  show(ids.includes(h)?h:ids[0],false);
+}
+window.addEventListener('hashchange',fromLocation);
+fromLocation();
+})();
 </script>
 </body>
 </html>

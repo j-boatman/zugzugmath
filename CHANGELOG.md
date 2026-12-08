@@ -2,6 +2,9 @@
 
 Newest first. A change before the dot means the project grew a lot; after the dot means fixes and small additions.
 
+## 4.6 · December 8, 2026
+- Layout: each section is now its own page, chosen from a sticky tab bar (scrolls sideways on phones) or Back/Next buttons at the bottom. Your build stays as you left it when you switch tabs.
+
 ## 4.5 · December 8, 2026
 - Fix: Health per Stamina back to 15. Blizzard's WoW Forever hotfixes of December 1, 2026: "Stamina now provides 15 health per point (was 10 health per point) of Stamina above 20 points of Stamina." Method's guides (dated Dec 1–2) still say 10; a guide's update date doesn't mean every line was updated. 4.4's switch to 10 was wrong.
 - Source rule: Blizzard's patch and hotfix notes outrank any guide, whatever its date.
