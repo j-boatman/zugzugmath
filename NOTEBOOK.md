@@ -25,6 +25,7 @@ Owner's choices: talent data from Blizzard; Warrior rotations first (Arms, Fury,
 2. Worker returns talents taken (name, rank, tree, Blizzard's text); owner redeploys with `cd worker && npx wrangler@4 deploy`.
 3. "Your damage" lists each talent's DPS, for example "Cruelty 5/5: +5% crit = +8 DPS", and the next point.
 4. Warrior rotations. Use ability ranks for the character's level (Oro is 33), from Blizzard's spell data if it has them.
+5. **Single target vs multi target** (owner request, 2026-12-08): a switch in "Your damage" with a target count (1, 2–3, 4+). Single target uses the boss rotation. Multi target swaps in cleave and AoE abilities (Warrior: Whirlwind, Cleave instead of Heroic Strike, Sweeping Strikes; Protection threat: Thunder Clap, Demoralizing Shout, tab-Sunder) and multiplies their damage by the targets hit, capped per ability (Whirlwind and Cleave hit a set number of targets). Auto-attack and buffs stay single target. Show both totals side by side, for example "1 target: 120 DPS · 4 targets: 260 DPS". Needs the rotation work first; check each ability's target cap in Blizzard's spell text since Forever may change them.
 
 ### To do next
 - Try a real lookup (Oro Shieldwall) on the GitHub Pages copy once merged and compare the estimate with the character sheet's damage.
