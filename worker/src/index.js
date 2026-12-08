@@ -7,6 +7,10 @@ const REGIONS = new Set(["us", "eu", "kr", "tw"]);
 const CACHE_SECONDS = 600;
 const DEFAULT_ORIGINS = ["https://j-boatman.github.io"];
 
+// Blizzard's Forever talent tree names that differ from the page's spec names.
+// "Feral" matches the page's "Feral (Cat)" or "Feral (Bear)"; the page keeps whichever the visitor chose.
+const SPEC_NAMES = { "Elemental Combat": "Elemental", "Shadow Magic": "Shadow", "Feral Combat": "Feral" };
+
 let token = null; // { value, expires } reused while this Worker instance lives
 
 export default {
@@ -26,7 +30,7 @@ export default {
     if (!slug) return json({ error: "bad_name", message: "Enter a first name and surname, like Oro Shieldwall." }, 400, cors);
 
     const cache = caches.default;
-    const cacheKey = new Request(`https://cache.zugzugmath/v2/${region}/${encodeURIComponent(slug)}`);
+    const cacheKey = new Request(`https://cache.zugzugmath/v3/${region}/${encodeURIComponent(slug)}`);
     const hit = await cache.match(cacheKey);
     if (hit) return withHeaders(hit, cors);
 
@@ -97,7 +101,7 @@ function shape(region, p, s, e, sp) {
   const points = (t) => t.spent_points ?? (t.talents ?? []).reduce((n, x) => n + (x.talent_rank ?? 0), 0);
   const trees = (active?.specializations ?? []).map((t) => ({ name: name(t.specialization) ?? t.specialization_name, points: points(t) }));
   const top = trees.filter((t) => t.points > 0).sort((x, y) => y.points - x.points)[0];
-  const spec = top?.name ?? name(p.active_spec);
+  const spec = SPEC_NAMES[top?.name] ?? top?.name ?? name(p.active_spec);
   const out = {
     region,
     name: p.name,
