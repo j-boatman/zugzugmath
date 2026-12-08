@@ -2,6 +2,16 @@
 
 Newest first. A change before the dot means the project grew a lot; after the dot means fixes and small additions.
 
+## 4.4 · December 8, 2026
+- New source rule: where guides disagree, use the most recently updated one. Dates: Method's "Last Updated" on each guide; Warcraft Tavern's `<lastmod>` from its sitemap (matches the dates shown on its Warlock guides).
+- Key stats rebuilt from the newer guide per spec, with the guide and date shown under each spec. Warcraft Tavern is newer for Retribution (Nov 12 vs Nov 9), Marksmanship and Survival (Dec 5 vs Nov 29) and Holy Priest (Dec 4 vs Dec 2), and the only guide for Discipline; Method is newer for the other 22.
+  - Feral Cat: Strength = Agility (was Agility, Strength). Bear: Stamina, Strength, Agility (Method's weights).
+  - Protection Warrior back to Stamina, Agility, Strength (Method). Protection Paladin: Stamina (Method lists no other primary stat).
+  - Beast Mastery: Agility = Intellect (with Careful Aim), Strength. Marksmanship and Survival: Agility, Intellect, Spirit.
+  - Healers, casters and Warlocks: Intellect, Spirit (Stamina dropped; the newer guide doesn't list it). Enhancement: Strength, Intellect, Agility, Spirit.
+- Tank lists: Bear now follows Method's stat weights (Expertise, Hit, Crit, Stamina, Defense, Strength, Agility, Armor; Dodge worth nothing). "Sources differ" notes removed.
+- Health per Stamina: 10 (Method, Dec 2) over 15 (Warcraft Tavern stats guide, Dec 1). The 10–15 range and `healthPerStaminaMin` are gone.
+
 ## 4.3 · December 8, 2026
 - Key stats checked for all 27 specs against Method (patch 1.60.1, updated Dec 1–2, 2026) and Warcraft Tavern. Where both agree the page follows them; where they disagree it says "(sources differ)".
   - Feral Bear: Stamina, then Strength or Agility (was Agility, Stamina).

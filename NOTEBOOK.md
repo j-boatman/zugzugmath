@@ -14,6 +14,7 @@ A running log of work sessions: what was done, what's next. Newest first. CHANGE
 - **New environment:** personal cloud environment "zugzugmath" allows us.api.blizzard.com, oauth.battle.net and the Worker host. The armory Worker works from it.
 
 - **Key stats check (4.3):** all 27 specs against Method and Warcraft Tavern; 15 spec rows changed, see CHANGELOG. Health per Stamina differs (WT 15, Method 10), shown as 10–15. The zugzugmath environment now also allows www.wowhead.com, www.method.gg, www.icy-veins.com, www.warcrafttavern.com and mobalytics.gg (Wowhead, Icy Veins and Mobalytics refuse automated reads).
+- **Newest source wins (4.4, owner's rule):** each spec's key stats come from the more recently updated of Method and Warcraft Tavern, shown on the page with the date. Health per Stamina is now 10. CLAUDE.md updated. The weekly task should re-check dates and switch sources when a guide updates.
 - **Feral uses weapon DPS in Forever** (Method): Cat paw damage = weapon DPS, Bear normalized. The DPS estimate still skips Druids; add Cat and Bear once form AP bonuses are known.
 
 ### Owner: fix the Blizzard API key (blocks talents and rotations)
@@ -31,7 +32,7 @@ Owner's choices: talent data from Blizzard; Warrior rotations first (Arms, Fury,
 5. **Single target vs multi target** (owner request, 2026-12-08): a switch in "Your damage" with a target count (1, 2–3, 4+). Single target uses the boss rotation. Multi target swaps in cleave and AoE abilities (Warrior: Whirlwind, Cleave instead of Heroic Strike, Sweeping Strikes; Protection threat: Thunder Clap, Demoralizing Shout, tab-Sunder) and multiplies their damage by the targets hit, capped per ability (Whirlwind and Cleave hit a set number of targets). Auto-attack and buffs stay single target. Show both totals side by side, for example "1 target: 120 DPS · 4 targets: 260 DPS". Needs the rotation work first; check each ability's target cap in Blizzard's spell text since Forever may change them.
 
 ### To do next
-- Settle Health per Stamina (10 or 15): two armory characters of the same class and level with different Stamina would decide it. Oro (level 33 Tauren Warrior, 129 Stamina, 2208 Health) leans toward 10 but base Health is unknown.
+- Health per Stamina is 10 by the newest-source rule; two armory characters of the same class and level with different Stamina would confirm it. Re-check older "(sources differ)" ranges (Skyborne haste) by date.
 - Try a real lookup (Oro Shieldwall) on the GitHub Pages copy once merged and compare the estimate with the character sheet's damage.
 - Unconfirmed for Forever: the 19% dual-wield miss is the Classic value. Glancing blows and boss dodge are left out.
 - The earlier list below still stands.
