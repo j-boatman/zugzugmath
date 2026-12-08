@@ -26,7 +26,7 @@ export default {
     if (!slug) return json({ error: "bad_name", message: "Enter a first name and surname, like Oro Shieldwall." }, 400, cors);
 
     const cache = caches.default;
-    const cacheKey = new Request(`https://cache.zugzugmath/${region}/${encodeURIComponent(slug)}`);
+    const cacheKey = new Request(`https://cache.zugzugmath/v2/${region}/${encodeURIComponent(slug)}`);
     const hit = await cache.match(cacheKey);
     if (hit) return withHeaders(hit, cors);
 
@@ -92,8 +92,12 @@ const eff = (x) => (x && typeof x === "object" ? x.effective ?? x.value ?? null 
 const round = (x, dp = 2) => (typeof x === "number" ? Math.round(x * 10 ** dp) / 10 ** dp : null);
 
 function shape(region, p, s, e, sp) {
+  // Forever lists every talent tree with points in it, not one active spec: take the tree with the most points.
   const active = sp?.specialization_groups?.find((g) => g.is_active) ?? sp?.specialization_groups?.[0];
-  const spec = name(active?.specializations?.[0]?.specialization) ?? name(p.active_spec);
+  const points = (t) => t.spent_points ?? (t.talents ?? []).reduce((n, x) => n + (x.talent_rank ?? 0), 0);
+  const trees = (active?.specializations ?? []).map((t) => ({ name: name(t.specialization) ?? t.specialization_name, points: points(t) }));
+  const top = trees.filter((t) => t.points > 0).sort((x, y) => y.points - x.points)[0];
+  const spec = top?.name ?? name(p.active_spec);
   const out = {
     region,
     name: p.name,
@@ -102,6 +106,7 @@ function shape(region, p, s, e, sp) {
     race: name(p.race),
     class: name(p.character_class),
     spec,
+    talentPoints: Object.fromEntries(trees.map((t) => [t.name, t.points])),
     faction: name(p.faction),
     guild: name(p.guild),
     lastLogin: p.last_login_timestamp ?? null,
