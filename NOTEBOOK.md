@@ -18,6 +18,13 @@ A running log of work sessions: what was done, what's next. Newest first. CHANGE
 - **Stamina = 15 Health (4.5):** Blizzard's Dec 1, 2026 hotfix raised it from 10 (above the first 20 Stamina). 4.4 had wrongly followed Method's newer-dated guide, which still says 10. Rule now: Blizzard notes outrank guides.
 - **Feral uses weapon DPS in Forever** (Method): Cat paw damage = weapon DPS, Bear normalized. The DPS estimate still skips Druids; add Cat and Bear once form AP bonuses are known.
 
+### Talents pulled from the owner's PC (later on 2026-12-08)
+- The key in `~/.config/zugzugmath/blizzard.env` works (token 200). Only the copy saved in the claude.ai zugzugmath environment is wrong, so the fix below still applies to cloud sessions. Sessions on the owner's PC can run `tools/talents.py` and `tools/armory_check.py` directly.
+- New `tools/talents.py` writes `data/talents.json`: 467 talents in the 27 class trees (Warrior: Arms 17, Fury 18, Protection 18), each with class, tree, order in the tree, max rank and Blizzard's text for every rank. Step 1 below is done except the stat tagging and its CI check.
+- 185 index entries are in no tree (about 95 empty records, plus old or unused ones such as Moonkin Form, Lava Burst, Gourmand, "Unknown"). They're listed under `not_in_any_tree` and never used.
+- `/profile/.../specializations` returns each talent taken with rank and tooltip text (checked with Oro Shieldwall).
+- **Spell data is thin, which matters for the rotations (step 4):** `/data/wow/spell/{id}` and spell search only have talent spells and a few abilities (Mortal Strike, Sunder Armor 7386). Heroic Strike, Whirlwind, Cleave, Thunder Clap, Execute, Overpower, Slam, Rend, Battle and Demoralizing Shout return nothing, so ability ranks, damage and target caps must come from elsewhere: the addon reading tooltips in game, or guides, marked unconfirmed.
+
 ### Owner: fix the Blizzard API key (blocks talents and rotations)
 The key saved for oauth.battle.net in the "zugzugmath" environment is rejected: every token request returns 401 "Bad credentials" (checked for about 6 minutes on 2026-12-08).
 1. On claude.ai, open the zugzugmath environment's settings, then network secrets, and find the entry for oauth.battle.net (Basic auth).
