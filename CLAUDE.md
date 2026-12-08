@@ -6,10 +6,10 @@ Project guide for Claude Code sessions. Read this first.
 
 A WoW Forever stat calculator: what one point of a stat is worth for each class, spec and race. Two outputs share one data file:
 
-- **Web page** `web/index.html`, published as a claude.ai artifact: https://claude.ai/artifact/VMdGAKxbPZALdsZHvdUWhU (slug `e5a11ad1-5f83-4a36-91e4-f5b21781fad7`). It is **public**; every publish needs `shared_live: "public"` and `artifact_title: "WoW Forever stat cheat sheet"`. It declares the capability `{sample:{images:true}}` (screenshot reading and "Ask Claude"); don't change the declaration unless asked.
+- **Web page** `web/index.html`, published as a claude.ai artifact: https://claude.ai/artifact/VMdGAKxbPZALdsZHvdUWhU (slug `e5a11ad1-5f83-4a36-91e4-f5b21781fad7`). It is **public**; every publish needs `shared_live: "public"` and `artifact_title` set to its current title (still "WoW Forever stat cheat sheet" until the next publish, which passes `title: "ZugZugMath"` to rename it; after that, "ZugZugMath"). It declares the capability `{sample:{images:true}}` (screenshot reading and "Ask Claude"); don't change the declaration unless asked.
 - **Addon** `addon/WoWForeverStats/` for WoW Forever (patch 1.60.1, interface 16001). Installs to `World of Warcraft/_forever_/Interface/AddOns/`.
 
-The owner plays a Tauren Protection Warrior main on a Bazzite (Linux) PC. The repo is `j-boatman/zugzugmath` (public). The page and addon still use the old names ("WoW Forever stat cheat sheet", WoWForeverStats, `/wfs`); the planned rename is Zug Zug Math, possibly with "Need Before Greed" flavour (`/zug`, NEED / GREED / PASS tooltip verdicts, peon-voice chat messages). Don't rename the page or addon until the owner confirms the exact name.
+The owner plays a Tauren Protection Warrior main on a Bazzite (Linux) PC. The repo is `j-boatman/zugzugmath` (public). The owner confirmed the page name **ZugZugMath** (one word) on 2026-12-07: it is the page heading and `<title>`. The addon still uses the old names (WoWForeverStats, `/wfs`); a later rename may add "Need Before Greed" flavour (`/zug`, NEED / GREED / PASS tooltip verdicts, peon-voice chat messages). Don't rename the addon until the owner confirms.
 
 ## Layout
 

@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WoW Forever stat cheat sheet</title>
+<title>ZugZugMath</title>
+<meta name="claude:search" content="ZugZugMath is a WoW Forever stat calculator and cheat sheet. Pick a class, spec and race to see what one point of each stat is worth in damage, health, armor or mana, and compare two items. It covers all 9 classes, 27 specs and 10 races, with tank stat priorities and racials, on a dark night-blue page with class colours.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -19,6 +20,7 @@
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(22px,3.5vw,48px) max(5vw,16px);max-width:1180px;margin:0 auto}
+.brand{font-family:Cinzel,Georgia,serif;font-weight:600;font-size:clamp(20px,3vw,26px);letter-spacing:.04em;color:var(--gold);margin:0 0 6px}
 h1{font-family:Cinzel,Georgia,serif;font-weight:600;font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
 h2{font-family:Cinzel,Georgia,serif;font-weight:600;font-size:clamp(22px,3.5vw,30px);line-height:1.15;margin:0 0 6px}
 .sub{color:var(--muted);margin:0 0 16px;max-width:66ch}
@@ -43,6 +45,7 @@ html{scroll-padding-top:16px}
 .ver a{color:var(--ink)}
 </style>
 <header class="band" style="padding-bottom:8px">
+  <p class="brand">ZugZugMath</p>
   <h1>What one stat point does</h1>
   <p class="sub">Every class, spec and race in WoW Forever: what each point of a stat gives, what it's worth in damage, what tanks need, and which racials change the math.</p>
   <div class="all">
@@ -54,7 +57,7 @@ html{scroll-padding-top:16px}
   <nav class="nav" aria-label="Sections">
     <a href="#tool">Your character</a><a href="#compare">Compare items</a><a href="#classes">By class</a><a href="#specs">Specs</a><a href="#dps">Damage</a><a href="#tanks">Tanks</a><a href="#racials">Racials</a><a href="#method">How it's worked out</a><a href="#changes">Changes</a>
   </nav>
-  <p class="ver"><span class="key">Version 3.0</span> Updated December 6, 2026 · <a href="#changes">See what changed</a></p>
+  <p class="ver"><span class="key">Version 3.1</span> Updated December 7, 2026 · <a href="#changes">See what changed</a></p>
 </header>
 
 <style>
@@ -294,6 +297,7 @@ td div{line-height:1.5}
   <h2>Changes</h2>
   <p class="sub">Newest first. A bigger number before the dot means the page grew a lot; after the dot means fixes and additions.</p>
   <ol class="log">
+    <li><div><b>3.1</b><div class="dt">Dec 7, 2026</div></div><ul><li>New name: ZugZugMath.</li></ul></li>
     <li><div><b>3.0</b><div class="dt">Dec 6, 2026</div></div><ul><li>New "Your character" calculator: pick class, spec and race, enter your DPS, Health and Mana, and see what each stat and racial is worth for you.</li><li>New item comparison, with screenshot reading by Claude.</li><li>Filter the page to your class and race, and share a link to your build.</li></ul></li>
     <li><div><b>2.1</b><div class="dt">Dec 6, 2026</div></div><ul><li>Added version number, this change log and the "How it's worked out" section.</li></ul></li>
     <li><div><b>2.0</b><div class="dt">Dec 6, 2026</div></div><ul><li>Expanded to all 9 classes and 27 specs.</li><li>Added tank stats with priorities for Prot Warrior, Prot Paladin and Bear.</li><li>Added all 10 races with stat-related racials priced in stat points.</li></ul></li>

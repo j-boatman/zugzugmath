@@ -1,6 +1,6 @@
-# Zug Zug Math
+# ZugZugMath
 
-*Work work. Formerly "WoW Forever Stats"; the page and addon still use that name until the rename.*
+*Work work. Formerly "WoW Forever Stats"; the addon still uses that name until its rename.*
 
 
 What one stat point is worth in WoW Forever, for every class, spec and race, as a web calculator and an in-game addon that share one set of numbers.

@@ -2,6 +2,9 @@
 
 Newest first. A change before the dot means the project grew a lot; after the dot means fixes and small additions.
 
+## 3.1 · December 7, 2026
+- New name: ZugZugMath (page title and heading). The addon keeps its old name for now.
+
 ## 3.0 · December 6, 2026
 - "Your character" calculator: pick class, spec and race, enter your DPS, Health and Mana, and see what each stat and racial is worth for you.
 - Item comparison, with screenshot reading by Claude.

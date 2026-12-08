@@ -1,6 +1,6 @@
 {
-  "version": "3.0",
-  "updated": "2026-12-06",
+  "version": "3.1",
+  "updated": "2026-12-07",
   "game": {
     "patch": "1.60.1",
     "interface": 16001
