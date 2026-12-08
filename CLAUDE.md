@@ -20,6 +20,8 @@ addon/WoWForeverStats/Data.lua   generated, never edit by hand
 addon/WoWForeverStats/*.toc      Interface and Version lines are generated
 addon/WoWForeverStats/Core.lua   tooltip comparison, /wfs command, patch warning
 tools/build.py       python3 tools/build.py [--check] [--package]
+tools/armory_check.py  python3 tools/armory_check.py "Name Surname" [--save DIR]: raw Blizzard API check
+worker/              Cloudflare Worker for armory lookups (see "Armory lookup")
 CHANGELOG.md         newest first; mirror entries in the page's #changes section
 ```
 
@@ -53,3 +55,11 @@ Untested in game. First tests should confirm the tooltip line appears and that c
 ## Weekly updates
 
 A scheduled task runs Wednesdays 6:52 AM Central. It attaches this repo, checks Blizzard patch notes and the guides, and when a change is confirmed it follows the workflow above: edit data, build, commit and push to main, republish the page, check CI, then send the owner a short report. Tags can't be pushed from Claude Code sessions; the owner creates release tags on GitHub.
+
+## Armory lookup
+
+- Blizzard's API covers Forever characters through the community-found namespace `profile-forever-{region}` (not documented by Blizzard). Characters are keyed by `{name}-{surname}` lowercase, not realm; level 10+ only. Confirmed working 2026-12-07 with Oro Shieldwall (profile, statistics, equipment, specializations).
+- `worker/` is deployed as `zugzugmath-armory` at https://zugzugmath-armory.zugzugmath.workers.dev (`GET /character?name=Oro%20Shieldwall&region=us`). Deploy with `cd worker && npx wrangler@4 deploy`. Secrets `BLIZZARD_CLIENT_ID` / `BLIZZARD_CLIENT_SECRET` are set in Cloudflare; the local copy lives in `~/.config/zugzugmath/blizzard.env`, never in the repo or a chat.
+- The claude.ai page cannot call it (artifact pages block outside requests). A GitHub Pages copy of the page is planned for the lookup; CORS allows `https://j-boatman.github.io` and localhost.
+- Unconfirmed: item hit looks like a rating, not a percent (Reliquary Mantle "+4 Hit" with melee hit 0.4%). Check a second item before changing the page or addon.
+

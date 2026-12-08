@@ -18,6 +18,10 @@ jobs:
           pathlib.Path("/tmp/page.js").write_text(re.findall(r"<script>(.*?)</script>", s, re.S)[-1])
           EOF
           node --check /tmp/page.js
+      - name: Worker and tools parse
+        run: |
+          node --check worker/src/index.js
+          python3 -m py_compile tools/armory_check.py
       - name: Lua syntax
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq lua5.1

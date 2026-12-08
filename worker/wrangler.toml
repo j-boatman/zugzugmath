@@ -1,0 +1,11 @@
+name = "zugzugmath-armory"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Pages allowed to call the lookup from a browser (localhost is always allowed for testing).
+ALLOWED_ORIGINS = "https://j-boatman.github.io"
+
+# Secrets, set with `npx wrangler secret put` (never in this file):
+#   BLIZZARD_CLIENT_ID
+#   BLIZZARD_CLIENT_SECRET

@@ -53,3 +53,7 @@ The rules (14 AP = 1 DPS, crit per Agility or Intellect by class, crit damage, D
 ## Weekly updates
 
 A scheduled task runs every Wednesday at 6:52 AM Central, after Tuesday maintenance. It checks Blizzard patch notes and the guides for changes, updates the live page when a change is confirmed by Blizzard or two guides, and sends a summary.
+
+## Armory lookup
+
+`worker/` is a Cloudflare Worker that looks up a WoW Forever character through Blizzard's API and returns class, spec, race, stats and gear: `https://zugzugmath-armory.zugzugmath.workers.dev/character?name=Oro%20Shieldwall&region=us`. It holds the Blizzard API key as a Cloudflare secret. `tools/armory_check.py` makes the same calls from the command line, reading the key from `~/.config/zugzugmath/blizzard.env`.
