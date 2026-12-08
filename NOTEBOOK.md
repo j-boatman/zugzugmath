@@ -7,7 +7,24 @@ A running log of work sessions: what was done, what's next. Newest first. CHANGE
 ### Done
 - **DPS from the armory (4.1):** `armoryDps()` in `web/index.html` estimates auto-attack DPS after a lookup: (weapon DPS + AP/14) × (1 + crit) × (1 − miss). Miss is 8% vs level 63 less hit, +19% when dual wielding; off hand at half damage. Hunters use the ranged weapon, ranged AP and ranged crit. It fills Your DPS unless the visitor typed their own number. Casters, healers and Druids (forms ignore the weapon) get a short reason instead.
 - Tested with mocked armory responses (Fury dual wield, Prot with shield, MM Hunter, Fire Mage) at 390px and 1200px. Not yet tried against a real character: this session's network couldn't reach the Worker.
-- Pushed to branch `claude/lucid-fermi-9si8jl`, not main; page not republished yet.
+- Pushed to branch `claude/lucid-fermi-9si8jl`, not main; page not republished yet (owner hasn't approved the merge).
+
+- **Buffs (4.2):** "Your damage" section with 22 buffs (Classic values, unconfirmed for Forever) applied to armory stats; each buff shows what removing it would cost. Tested with Oro Shieldwall's real data: 42.3 DPS bare, 74.9 with six buffs.
+- **Confirmed from Oro's real data:** Blizzard's main-hand DPS 43.9 = weapon 20.4 + 329 AP / 14, so 14 AP = 1 DPS holds. The API types the Reliquary Mantle's "+4 Hit" as `HIT_RATING`: item hit is a rating (answers old to-do #1; the item compare and addon still need fixing).
+- **New environment:** personal cloud environment "zugzugmath" allows us.api.blizzard.com, oauth.battle.net and the Worker host. The armory Worker works from it.
+
+### Owner: fix the Blizzard API key (blocks talents and rotations)
+The key saved for oauth.battle.net in the "zugzugmath" environment is rejected: every token request returns 401 "Bad credentials" (checked for about 6 minutes on 2026-12-08).
+1. On claude.ai, open the zugzugmath environment's settings, then network secrets, and find the entry for oauth.battle.net (Basic auth).
+2. Username = client ID, password = client secret, the same pair as `~/.config/zugzugmath/blizzard.env` on your PC. Check they aren't swapped and have no extra spaces.
+3. Start a session on the zugzugmath environment and say "retry the Blizzard key". Test: `curl -s -X POST https://oauth.battle.net/token -d grant_type=client_credentials` should return an access_token.
+
+### Waiting on the key (owner asked on 2026-12-08)
+Owner's choices: talent data from Blizzard; Warrior rotations first (Arms, Fury, Protection threat), Classic formulas marked unconfirmed; "DPS by talent" = what each talent adds plus the next point; buffs with Classic values marked unconfirmed (done).
+1. Pull all Forever talents (`/data/wow/talent/index`, namespace `static-1.60.1_70399-forever-us`) into `data/talents.json`; see the talent design in the 2026-12-07 entry.
+2. Worker returns talents taken (name, rank, tree, Blizzard's text); owner redeploys with `cd worker && npx wrangler@4 deploy`.
+3. "Your damage" lists each talent's DPS, for example "Cruelty 5/5: +5% crit = +8 DPS", and the next point.
+4. Warrior rotations. Use ability ranks for the character's level (Oro is 33), from Blizzard's spell data if it has them.
 
 ### To do next
 - Try a real lookup (Oro Shieldwall) on the GitHub Pages copy once merged and compare the estimate with the character sheet's damage.
