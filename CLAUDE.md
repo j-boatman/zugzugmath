@@ -23,6 +23,7 @@ tools/build.py       python3 tools/build.py [--check] [--package]
 tools/armory_check.py  python3 tools/armory_check.py "Name Surname" [--save DIR]: raw Blizzard API check
 worker/              Cloudflare Worker for armory lookups (see "Armory lookup")
 CHANGELOG.md         newest first; mirror entries in the page's #changes section
+NOTEBOOK.md          running work log: what each session did and what is next. Read its newest "To do next" when starting; add an entry when finishing.
 ```
 
 ## Workflow for any change
