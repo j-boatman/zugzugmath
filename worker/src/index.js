@@ -1,5 +1,7 @@
 // ZugZugMath armory lookup.
 // GET /character?name=Oro%20Shieldwall&region=us
+// GET /api/{blizzard path}?namespace=...  read-only passthrough for Claude sessions and tools
+//   without the key: only /data/wow/... and Forever character paths, GET only, cached.
 // Asks Blizzard's API (profile-forever-{region}, community-found, not documented by Blizzard)
 // and returns only the fields the page uses. The Blizzard key lives in Worker secrets.
 
@@ -21,7 +23,8 @@ export default {
     if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405, cors);
 
     const url = new URL(request.url);
-    if (url.pathname === "/") return json({ ok: true, usage: "/character?name=Name%20Surname&region=us" }, 200, cors);
+    if (url.pathname === "/") return json({ ok: true, usage: ["/character?name=Name%20Surname&region=us", "/api/data/wow/talent/index?namespace=static-1.60.1_70399-forever-us"] }, 200, cors);
+    if (url.pathname.startsWith("/api/")) return passthrough(url, env, ctx, cors);
     if (url.pathname !== "/character") return json({ error: "not_found" }, 404, cors);
 
     const region = (url.searchParams.get("region") || "us").toLowerCase();
@@ -30,7 +33,7 @@ export default {
     if (!slug) return json({ error: "bad_name", message: "Enter a first name and surname, like Oro Shieldwall." }, 400, cors);
 
     const cache = caches.default;
-    const cacheKey = new Request(`https://cache.zugzugmath/v3/${region}/${encodeURIComponent(slug)}`);
+    const cacheKey = new Request(`https://cache.zugzugmath/v4/${region}/${encodeURIComponent(slug)}`);
     const hit = await cache.match(cacheKey);
     if (hit) return withHeaders(hit, cors);
 
@@ -111,6 +114,15 @@ function shape(region, p, s, e, sp) {
     class: name(p.character_class),
     spec,
     talentPoints: Object.fromEntries(trees.map((t) => [t.name, t.points])),
+    talents: (active?.specializations ?? []).flatMap((t) =>
+      (t.talents ?? []).map((x) => ({
+        tree: name(t.specialization) ?? t.specialization_name ?? null,
+        id: x.talent?.id ?? null,
+        name: x.talent?.name ?? x.spell_tooltip?.spell?.name ?? null,
+        rank: x.talent_rank ?? null,
+        text: x.spell_tooltip?.description ?? null,
+      }))
+    ),
     faction: name(p.faction),
     guild: name(p.guild),
     lastLogin: p.last_login_timestamp ?? null,
@@ -157,6 +169,40 @@ function shape(region, p, s, e, sp) {
     });
   }
   return out;
+}
+
+// Read-only Blizzard passthrough. Paths and query parameters are allowlisted; answers are cached.
+const API_PATH = /^\/(data\/wow\/[a-z0-9\/_-]{1,120}|profile\/wow\/character\/[\p{L}'-]{2,40}(\/(statistics|equipment|specializations|appearance|character-media))?)$/u;
+const API_NAMESPACE = /^(static|dynamic|profile)-([0-9._]+-)?forever-(us|eu|kr|tw)$/;
+const API_PARAMS = new Set(["namespace", "locale", "_page", "_pageSize", "orderby", "name.en_US", "id"]);
+
+async function passthrough(url, env, ctx, cors) {
+  const path = decodeURIComponent(url.pathname.slice(4));
+  const ns = url.searchParams.get("namespace") || "";
+  const m = API_NAMESPACE.exec(ns);
+  if (!API_PATH.test(path) || !m) {
+    return json({ error: "not_allowed", message: "Only /api/data/wow/... and /api/profile/wow/character/... with a Forever namespace." }, 400, cors);
+  }
+  if (path.startsWith("/profile/") !== ns.startsWith("profile-")) return json({ error: "not_allowed", message: "Profile paths need a profile namespace." }, 400, cors);
+  const q = new URLSearchParams();
+  for (const [k, v] of url.searchParams) if (API_PARAMS.has(k)) q.set(k, v.slice(0, 80));
+  if (!q.has("locale")) q.set("locale", "en_US");
+  const region = m[3];
+  const cacheKey = new Request(`https://cache.zugzugmath/api1/${region}${path}?${q}`);
+  const hit = await caches.default.match(cacheKey);
+  if (hit) return withHeaders(hit, cors);
+  let res;
+  try {
+    const tok = await getToken(env);
+    res = await fetch(`https://${region}.api.blizzard.com${path}?${q}`, { headers: { Authorization: `Bearer ${tok}` } });
+  } catch (e) {
+    return json({ error: "upstream", message: "Blizzard's API did not answer. Try again in a minute." }, 502, cors);
+  }
+  const body = res.ok || res.status === 404 ? await res.text() : JSON.stringify({ error: "upstream", status: res.status });
+  const age = res.ok ? (ns.startsWith("static-") ? 86400 : CACHE_SECONDS) : 60;
+  const out = new Response(body, { status: res.ok ? 200 : res.status === 404 ? 404 : 502, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": `public, max-age=${age}` } });
+  if (res.ok || res.status === 404) ctx.waitUntil(caches.default.put(cacheKey, out.clone()));
+  return withHeaders(out, cors);
 }
 
 function corsHeaders(origin, env) {

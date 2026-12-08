@@ -25,7 +25,12 @@ A running log of work sessions: what was done, what's next. Newest first. CHANGE
 - `/profile/.../specializations` returns each talent taken with rank and tooltip text (checked with Oro Shieldwall).
 - **Spell data is thin, which matters for the rotations (step 4):** `/data/wow/spell/{id}` and spell search only have talent spells and a few abilities (Mortal Strike, Sunder Armor 7386). Heroic Strike, Whirlwind, Cleave, Thunder Clap, Execute, Overpower, Slam, Rend, Battle and Demoralizing Shout return nothing, so ability ranks, damage and target caps must come from elsewhere: the addon reading tooltips in game, or guides, marked unconfirmed.
 
-### Owner: fix the Blizzard API key (blocks talents and rotations)
+### Worker passthrough: cloud sessions no longer need the key (2026-12-08)
+- Owner chose this over re-entering the key in the environment. Worker deployed from the owner's PC (version bd440aa9) with `/api/...` read-only passthrough and `talents` in `/character` (step 2 of the list below, Worker side; the page doesn't show them yet).
+- Tested locally and live: talent index, a talent, spell search, Oro's specializations, and the blocked cases (non-Forever namespace, other profile paths) return 400.
+- `tools/armory_check.py` falls back to the Worker without a local key; `tools/talents.py` gives an identical `data/talents.json` both ways.
+
+### (Resolved by the passthrough) Owner: fix the Blizzard API key
 The key saved for oauth.battle.net in the "zugzugmath" environment is rejected: every token request returns 401 "Bad credentials" (checked for about 6 minutes on 2026-12-08).
 1. On claude.ai, open the zugzugmath environment's settings, then network secrets, and find the entry for oauth.battle.net (Basic auth).
 2. Username = client ID, password = client secret, the same pair as `~/.config/zugzugmath/blizzard.env` on your PC. Check they aren't swapped and have no extra spaces.

@@ -5,10 +5,14 @@ Usage: python3 tools/armory_check.py "Name Surname" [--region us] [--save DIR]
 
 Reads BLIZZARD_CLIENT_ID and BLIZZARD_CLIENT_SECRET from
 ~/.config/zugzugmath/blizzard.env (never from the repo) and never prints them.
+Without that file (for example in a cloud session) it goes through the armory
+Worker's read-only /api passthrough, which holds the key. Set ZZM_PROXY to override
+the Worker address, or ZZM_PROXY=off to require the local key.
 The Forever namespaces are community findings, not documented by Blizzard.
 """
 import argparse, base64, json, os, pathlib, sys, urllib.error, urllib.parse, urllib.request
 
+PROXY = os.environ.get("ZZM_PROXY", "https://zugzugmath-armory.zugzugmath.workers.dev/api")
 ENV = pathlib.Path(os.environ.get("ZZM_BLIZZARD_ENV", "~/.config/zugzugmath/blizzard.env")).expanduser()
 
 
@@ -21,11 +25,15 @@ def creds():
                 vals[k.strip()] = v.strip().strip('"').strip("'")
     cid, sec = vals.get("BLIZZARD_CLIENT_ID"), vals.get("BLIZZARD_CLIENT_SECRET")
     if not cid or not sec:
+        if PROXY != "off":
+            return None, None  # use the Worker passthrough
         sys.exit(f"Put BLIZZARD_CLIENT_ID and BLIZZARD_CLIENT_SECRET in {ENV}")
     return cid, sec
 
 
 def token(region, cid, sec):
+    if cid is None:
+        return None
     host = "oauth.battlenet.com.cn" if region == "cn" else "oauth.battle.net"
     req = urllib.request.Request(
         f"https://{host}/token",
@@ -38,8 +46,11 @@ def token(region, cid, sec):
 
 def get(region, path, namespace, tok):
     q = urllib.parse.urlencode({"namespace": namespace, "locale": "en_US"})
-    req = urllib.request.Request(f"https://{region}.api.blizzard.com{path}?{q}",
-                                 headers={"Authorization": f"Bearer {tok}"})
+    if tok is None:
+        req = urllib.request.Request(f"{PROXY}{path}?{q}", headers={"User-Agent": "zugzugmath-tools"})
+    else:
+        req = urllib.request.Request(f"https://{region}.api.blizzard.com{path}?{q}",
+                                     headers={"Authorization": f"Bearer {tok}"})
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
             return r.status, json.load(r)
