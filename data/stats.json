@@ -1,5 +1,5 @@
 {
-  "version": "4.4",
+  "version": "4.5",
   "updated": "2026-12-08",
   "game": {
     "patch": "1.60.1",
@@ -13,7 +13,7 @@
     "defenseTarget": 440,
     "defensePerPointPct": 0.04,
     "armorCapPct": 75,
-    "healthPerStamina": 10,
+    "healthPerStamina": 15,
     "manaPerIntellect": 15,
     "armorPerAgility": 2
   },
@@ -378,7 +378,7 @@
     "roles": "p physical damage, c caster damage, h healer, t tank",
     "agiAP": "melee Attack Power per Agility (Hunter specs: ranged AP)",
     "buffs": "Classic level 60 max-rank values, unconfirmed for Forever. eff keys: str agi sta armor (flat), ap (melee AP), rap (ranged AP), crit (melee and ranged %), statPct (% to all stats), haste (% attack speed). Buffs in the same group do not stack.",
-    "healthPerStamina": "10 from Method (Dec 2, 2026), the most recent source; Warcraft Tavern's stats guide (Dec 1, 2026) says 15."
+    "healthPerStamina": "15 per point above the first 20 Stamina: Blizzard hotfix, Dec 1, 2026 (was 10). Method's guides still say 10 (out of date)."
   },
   "buffs": [
     {

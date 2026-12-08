@@ -38,7 +38,7 @@ NOTEBOOK.md          running work log: what each session did and what is next. R
 ## Rules for the numbers
 
 - Sources: Warcraft Tavern Forever stats guide, Icy Veins, Method, wow.gg, Blizzard patch notes. Change a number only if Blizzard says so or two independent guides agree; otherwise note it as unconfirmed.
-- Check each source's last-updated date (Method shows it on the page; Warcraft Tavern's is in its sitemap, `guide-sitemap1..5.xml` `<lastmod>`). Where sources disagree, use the most recently updated one and name it with its date on the page. (Owner's rule, 2026-12-08; it replaces showing ranges with "(sources differ)". Older ranges such as Skyborne haste still need re-checking.)
+- Check each source's last-updated date (Method shows it on the page; Warcraft Tavern's is in its sitemap, `guide-sitemap1..5.xml` `<lastmod>`). Where sources disagree, use the most recently updated one and name it with its date on the page. Blizzard's patch and hotfix notes outrank every guide whatever its date: a guide's update date doesn't mean every line was updated (Method still said 10 Health per Stamina after the Dec 1, 2026 hotfix made it 15). (Owner's rule, 2026-12-08; it replaces showing ranges with "(sources differ)". Older ranges such as Skyborne haste still need re-checking.)
 - Core rules: 14 AP = 1 DPS; 1% melee crit ≈ +1% damage; 1% spell crit ≈ +0.5%; Defense 440 vs level 63 bosses; armor reduction = A / (A + 400 + 85 × 63), cap 75%.
 - Strength vs Agility crossover DPS = (strAP − agiAP) / 14 × agiCrit × 100. Check arithmetic by running it.
 - Talents and buffs are intentionally left out.

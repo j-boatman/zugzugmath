@@ -2,6 +2,10 @@
 
 Newest first. A change before the dot means the project grew a lot; after the dot means fixes and small additions.
 
+## 4.5 · December 8, 2026
+- Fix: Health per Stamina back to 15. Blizzard's WoW Forever hotfixes of December 1, 2026: "Stamina now provides 15 health per point (was 10 health per point) of Stamina above 20 points of Stamina." Method's guides (dated Dec 1–2) still say 10; a guide's update date doesn't mean every line was updated. 4.4's switch to 10 was wrong.
+- Source rule: Blizzard's patch and hotfix notes outrank any guide, whatever its date.
+
 ## 4.4 · December 8, 2026
 - New source rule: where guides disagree, use the most recently updated one. Dates: Method's "Last Updated" on each guide; Warcraft Tavern's `<lastmod>` from its sitemap (matches the dates shown on its Warlock guides).
 - Key stats rebuilt from the newer guide per spec, with the guide and date shown under each spec. Warcraft Tavern is newer for Retribution (Nov 12 vs Nov 9), Marksmanship and Survival (Dec 5 vs Nov 29) and Holy Priest (Dec 4 vs Dec 2), and the only guide for Discipline; Method is newer for the other 22.

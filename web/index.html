@@ -49,7 +49,7 @@ html{scroll-padding-top:16px}
   <h1>What one stat point does</h1>
   <p class="sub">Every class, spec and race in WoW Forever: what each point of a stat gives, what it's worth in damage, what tanks need, and which racials change the math.</p>
   <div class="all">
-    <span><b>Stamina</b> 10 Health, every class</span>
+    <span><b>Stamina</b> 15 Health, every class</span>
     <span><b>Intellect</b> 15 Mana, every class</span>
     <span><b>Agility</b> 2 Armor, every class</span>
     <span><b>Spirit</b> out-of-combat regen</span>
@@ -57,7 +57,7 @@ html{scroll-padding-top:16px}
   <nav class="nav" aria-label="Sections">
     <a href="#tool">Your character</a><a href="#damage">Your damage</a><a href="#compare">Compare items</a><a href="#classes">By class</a><a href="#specs">Specs</a><a href="#dps">Damage</a><a href="#tanks">Tanks</a><a href="#racials">Racials</a><a href="#method">How it's worked out</a><a href="#changes">Changes</a>
   </nav>
-  <p class="ver"><span class="key">Version 4.4</span> Updated December 8, 2026 · <a href="#changes">See what changed</a></p>
+  <p class="ver"><span class="key">Version 4.5</span> Updated December 8, 2026 · <a href="#changes">See what changed</a></p>
 </header>
 
 <style>
@@ -253,7 +253,7 @@ td div{line-height:1.5}
     <table class="stack">
       <thead><tr><th>Stat</th><th>Per point</th><th>Goal</th></tr></thead>
       <tbody>
-        <tr><td class="name" style="--c:var(--gold)">Stamina</td><td><div>10 Health</div></td><td><div>As much as you can</div></td></tr>
+        <tr><td class="name" style="--c:var(--gold)">Stamina</td><td><div>15 Health</div><div class="dim">Since Blizzard's Dec 1, 2026 hotfix (was 10)</div></td><td><div>As much as you can</div></td></tr>
         <tr><td class="name" style="--c:var(--gold)">Defense</td><td><div>0.04% less chance to be hit and crit</div><div>0.04% more Dodge (and Parry, Block for shield tanks)</div></td><td><div>440 total vs level 63 raid bosses (300 at level 60 + 140 from gear)</div><div class="dim">About 425 is enough for level 60 dungeon mobs</div></td></tr>
         <tr><td class="name" style="--c:var(--gold)">Armor</td><td><div>Damage cut = Armor ÷ (Armor + 400 + 85 × enemy level)</div></td><td><div>Caps at 75%, about 17,265 Armor vs raid bosses</div></td></tr>
         <tr><td class="name" style="--c:var(--gold)">Agility</td><td><div>2 Armor, 0.05% Dodge, 0.05% Crit</div></td><td><div>Strong survival and threat in one stat</div></td></tr>
@@ -327,6 +327,7 @@ td div{line-height:1.5}
   <h2>Changes</h2>
   <p class="sub">Newest first. A bigger number before the dot means the page grew a lot; after the dot means fixes and additions.</p>
   <ol class="log">
+    <li><div><b>4.5</b><div class="dt">Dec 8, 2026</div></div><ul><li>Fix: 1 Stamina is 15 Health again. Blizzard raised it from 10 in the Dec 1, 2026 hotfixes; one guide still says 10.</li></ul></li>
     <li><div><b>4.4</b><div class="dt">Dec 8, 2026</div></div><ul><li>Key stats now come from whichever guide was updated most recently for each spec, shown under each spec with its date.</li><li>Feral Cat: Strength = Agility. Bear: Stamina, Strength, Agility, and the Bear tank list now follows Method's stat weights.</li><li>Stamina is 10 Health per point (Method, Dec 2), not 15.</li></ul></li>
     <li><div><b>4.3</b><div class="dt">Dec 8, 2026</div></div><ul><li>Key stats checked for all 27 specs against Method and Warcraft Tavern. Changed: Feral Bear (Stamina first), Protection Warrior and Paladin, Retribution, Enhancement, Elemental, Shadow, Fire, Frost, Hunters, and Holy Priest, Restoration Shaman and Druid (Intellect or Spirit).</li><li>Tank orders for Protection Paladin and Bear now follow Method and Warcraft Tavern.</li><li>Stamina now shows 10–15 Health: the guides disagree.</li></ul></li>
     <li><div><b>4.2</b><div class="dt">Dec 8, 2026</div></div><ul><li>New "Your damage" section: tick party, world and consumable buffs and see what each adds to your auto-attack DPS after an armory lookup. Buff values are Classic's, unconfirmed for Forever.</li></ul></li>
@@ -468,7 +469,7 @@ function calc(){
   $('lblD').firstChild.textContent=sp.role==='h'?'Your HPS':sp.role==='t'?'Your DPS (threat)':'Your DPS';
   document.querySelectorAll('.tankOnly').forEach(e=>e.hidden=sp.role!=='t');
   let v=[],cross='';
-  const staH=10*tau,staTxt=r(staH,2)+' Health',staX=tau>1?'Includes Tauren +5%':'';
+  const staH=15*tau,staTxt=r(staH,2)+' Health',staX=tau>1?'Includes Tauren +5%':'';
   if(sp.role==='p'){
     const str=sp.str/14,agi=sp.agiAP/14+(sp.agiCrit?D*0.01/sp.agiCrit:0),int=sp.intCrit?D*0.01/sp.intCrit:0;
     v.push(card('1 Strength',r(str,3)+' DPS',sp.str?`${sp.str} Attack Power`:'No ranged damage'));
@@ -596,7 +597,7 @@ function compare(){
     const crit=critD+(sp.agiCrit?dd.agi/sp.agiCrit:0);
     const dps=apD/14+dd.wdps+D*0.01*crit+D*0.01*dd.hit;
     verdict=Math.abs(dps)<0.05?`About the same damage as your ${nameA}.`:`${dps>0?'Upgrade':'Downgrade'}: ${sg(dps)} DPS (${sg(D?dps/D*100:0,1)}%)`;
-    li('Attack Power',apD,1);li('Weapon DPS',dd.wdps,1);li('Crit',crit,2,'%');li('Hit',dd.hit,2,'%');li('Health',dd.sta*10*tau,0);li('Armor',dd.armor+2*dd.agi,0);
+    li('Attack Power',apD,1);li('Weapon DPS',dd.wdps,1);li('Crit',crit,2,'%');li('Hit',dd.hit,2,'%');li('Health',dd.sta*15*tau,0);li('Armor',dd.armor+2*dd.agi,0);
     if(dd.sp||dd.hp||dd.mp5)L.push(`<li><span>Spell stats</span><span class="dim">not counted</span></li>`);
   }else if(sp.role==='c'||sp.role==='h'){
     const u=sp.role==='h'?'HPS':'DPS';
@@ -604,14 +605,14 @@ function compare(){
     li(sp.role==='h'?'Healing Power':'Spell Power',sp.role==='h'?dd.hp:dd.sp,0);
     if(sp.role==='h'&&dd.sp)li('Spell Power',dd.sp,0);
     li('Spell crit',critD,2,'%');if(sp.role==='c')li('Spell hit',dd.hit,2,'%');
-    li('Mana',dd.int*15*gno,0);li('Mana per 5',dd.mp5,0);li('Spirit',dd.spi*(S.race==='Human'?1.1:1),0);li('Health',dd.sta*10*tau,0);
+    li('Mana',dd.int*15*gno,0);li('Mana per 5',dd.mp5,0);li('Spirit',dd.spi*(S.race==='Human'?1.1:1),0);li('Health',dd.sta*15*tau,0);
     li(`${u} from crit${sp.role==='c'?' and hit':''}`,fromCrit,2);
     const pw=sp.role==='h'?dd.hp:dd.sp;
     verdict=pw>0&&fromCrit>=0?`Likely upgrade: more ${sp.role==='h'?'Healing':'Spell'} Power`:pw<0&&fromCrit<=0?`Likely downgrade: less ${sp.role==='h'?'Healing':'Spell'} Power`:'Mixed: see the changes below, or ask Claude to weigh them';
   }else{
     const arm=dd.armor+2*dd.agi,dr=(red(A+arm)-red(A))*100;
     const dodge=dd.dodge+dd.agi/sp.agiDodge+dd.def*0.04;
-    li('Health',dd.sta*10*tau,0);li('Armor',arm,0);li('Physical damage cut',dr,2,' pts');li('Dodge',dodge,2,'%');li('Defense',dd.def,0);li('Chance to be crit',-dd.def*0.04,2,'%',false);
+    li('Health',dd.sta*15*tau,0);li('Armor',arm,0);li('Physical damage cut',dr,2,' pts');li('Dodge',dodge,2,'%');li('Defense',dd.def,0);li('Chance to be crit',-dd.def*0.04,2,'%',false);
     li('Block Value',dd.block+(sp.block?dd.str/20:0),1);li('Attack Power (threat)',dd.str*sp.str+dd.ap,0);li('Hit',dd.hit,2,'%');
     const surv=[dd.sta>0||dr>0||dodge>0,dd.sta<0||dr<0||dodge<0];
     verdict=surv[0]&&!surv[1]?'Upgrade for survival':surv[1]&&!surv[0]?'Downgrade for survival':'Mixed: see the changes below, or ask Claude to weigh them';
