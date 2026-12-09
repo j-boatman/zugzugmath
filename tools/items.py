@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pull equippable WoW Forever items from Blizzard's static game data into web/items.json.
+"""Pull equippable WoW Forever items from Blizzard's static game data into data/items_blizzard.json (the base for tools/merge_items.py).
 
 Usage: python3 tools/items.py [--region us] [--namespace static-...-forever-us] [--max-id 400000]
 
@@ -9,7 +9,7 @@ Uses tools/armory_check.py's access rules: the local Blizzard key if
 
 Blizzard's static data is incomplete for Forever (many items worn by real characters, such
 as Outlaw Sabre, return 404), so the file records how many items were found and
-web/items.json is a catalog of what Blizzard lists, not of everything in the game.
+data/items_blizzard.json is a catalog of what Blizzard lists, not of everything in the game.
 """
 import argparse, json, pathlib, sys, time, urllib.parse, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import armory_check as a  # noqa: E402
 
-OUT = pathlib.Path(__file__).resolve().parent.parent / "web" / "items.json"  # served next to the page
+OUT = pathlib.Path(__file__).resolve().parent.parent / "data" / "items_blizzard.json"
 
 
 class Api:

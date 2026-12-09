@@ -2,6 +2,13 @@
 
 Newest first. A change before the dot means the project grew a lot; after the dot means fixes and small additions.
 
+## 4.9 · December 9, 2026
+- Item search list merged from three sources (`tools/merge_items.py`): Blizzard's static data, Marantle/ForeverGearDatabase and ForeverbotDev/Foreverbot (both MIT, credited in `NOTICE.md`). 14,587 items, up from 7,337; all 15 of Oro's previously missing items are now found.
+- Rating conversions measured on items present in both Blizzard's list and Marantle's percents: hit 10, crit 14, dodge 12, parry 15, block 5, expertise 10 rating per 1%; defense rating is 1 per Defense point. This settles the "item hit looks like a rating" question: +4 Hit is 0.4%.
+- Hit, crit, dodge and Defense are now filled in for searched items and for gear picked from the armory.
+- Gaps left: weapons found only in Marantle have no weapon DPS (440 of 3,104 weapons), and armor pieces found only there have no base Armor. The search says what to add by hand.
+- `tools/items.py` now writes `data/items_blizzard.json` (the Blizzard base).
+
 ## 4.8 · December 9, 2026
 - Compare items: item search box. `web/items.json` holds 7,337 equippable items from Blizzard's Forever static data (`tools/items.py`, 1.1 MB), and picking one fills the card. On the GitHub Pages copy it also asks the Worker for items seen on armory lookups (needs the ITEMS KV binding, off until set up).
 - Gaps: Blizzard's static data lacks items real characters wear (Outlaw Sabre, Marbled Buckler, Reliquary Mantle are missing). Crit, hit, dodge and defense on items come only as ratings, so they are not filled in.

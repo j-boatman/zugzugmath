@@ -22,8 +22,9 @@ addon/WoWForeverStats/Core.lua   tooltip comparison, /wfs command, patch warning
 tools/build.py       python3 tools/build.py [--check] [--package]
 tools/armory_check.py  python3 tools/armory_check.py "Name Surname" [--save DIR]: raw Blizzard API check
 worker/              Cloudflare Worker for armory lookups (see "Armory lookup")
-tools/items.py       python3 tools/items.py: crawls Blizzard's static item data into web/items.json (~10 min, committed; re-run each patch)
-web/items.json       equippable items for the Compare items search box; incomplete (see "Armory lookup")
+tools/items.py       python3 tools/items.py: crawls Blizzard's static item data into data/items_blizzard.json (~10 min; re-run each patch)
+tools/merge_items.py python3 tools/merge_items.py --marantle .../Data/Items.lua --foreverbot .../wow_forever.db: merges Blizzard + Marantle/ForeverGearDatabase + Foreverbot into web/items.json (both MIT, see NOTICE.md; `git clone --depth 1` them first)
+web/items.json       14,587 equippable items for the Compare items search box (committed, 2.3 MB)
 CHANGELOG.md         newest first; mirror entries in the page's #changes section
 NOTEBOOK.md          running work log: what each session did and what is next. Read its newest "To do next" when starting; add an entry when finishing.
 ```
@@ -66,6 +67,6 @@ A scheduled task runs Wednesdays 6:52 AM Central. It attaches this repo, checks 
 - **Cloud sessions don't need the key.** The Worker's read-only passthrough `GET /api/{blizzard path}?namespace=...` allows only `/data/wow/...` and `/profile/wow/character/{slug}[/statistics|equipment|specializations]` with a Forever namespace; static answers are cached a day. `tools/armory_check.py` and `tools/talents.py` use it automatically when `~/.config/zugzugmath/blizzard.env` is missing (`ZZM_PROXY=off` to require the key). `/character` also returns `talents` (tree, id, name, rank, text). The key saved in the claude.ai zugzugmath environment is wrong (401) and no longer needed.
 - `tools/talents.py` writes `data/talents.json` (467 talents in trees; `not_in_any_tree` entries are never used). Blizzard's spell data lacks most base abilities (Heroic Strike, Whirlwind, Cleave, Thunder Clap...).
 - The claude.ai page cannot call it (artifact pages block outside requests), so it shows a link instead. The lookup runs on the GitHub Pages copy, https://j-boatman.github.io/zugzugmath/, deployed from `web/` by `.github/workflows/pages.yml` on every push to main. The page shows the lookup only on that host and localhost. CORS allows `https://j-boatman.github.io` and localhost.
-- Items: Blizzard's static data (7,337 equippable items) misses items real characters wear (Outlaw Sabre, Marbled Buckler, Reliquary Mantle). Crit, hit, dodge and defense on items are ratings only (`CRIT_RATING`, `HIT_RATING`, ...), with no percent text, so the item search leaves them out. The Worker can remember items seen on lookups (`/items`, KV binding `ITEMS`, off until the namespace is created and the Worker redeployed).
-- Unconfirmed: item hit looks like a rating, not a percent (Reliquary Mantle "+4 Hit" with melee hit 0.4%). Check a second item before changing the page or addon.
+- Items: Blizzard's static data lists 7,337 equippable items and misses items real characters wear (Outlaw Sabre, Marbled Buckler, Reliquary Mantle), so `tools/merge_items.py` adds Marantle/ForeverGearDatabase and Foreverbot. Rating rates measured on overlapping items: hit 10, crit 14, dodge 12, parry 15, block 5, expertise 10 per 1%; defense rating 1 per point. Marantle-only weapons lack weapon DPS and armor pieces lack Armor. The Worker can also remember items seen on lookups (`/items`, KV binding `ITEMS`, off until the namespace is created and the Worker redeployed).
+- Item hit is a rating, 10 per 1% (Reliquary Mantle "+4 Hit" = 0.4%, confirmed by 172 items in two sources). The addon still needs its first in-game test to confirm it reads item crit, hit and dodge correctly.
 

@@ -71,7 +71,7 @@ html{scroll-padding-top:64px}
     <span><b>Agility</b> 2 Armor, every class</span>
     <span><b>Spirit</b> out-of-combat regen</span>
   </div>
-  <p class="ver"><span class="key">Version 4.8</span> Updated December 9, 2026 · <a href="#changes" class="go">See what changed</a></p>
+  <p class="ver"><span class="key">Version 4.9</span> Updated December 9, 2026 · <a href="#changes" class="go">See what changed</a></p>
 </header>
 <div class="navwrap">
   <nav class="nav" id="tabs" aria-label="Pages">
@@ -350,6 +350,7 @@ td div{line-height:1.5}
   <h2>Changes</h2>
   <p class="sub">Newest first. A bigger number before the dot means the page grew a lot; after the dot means fixes and additions.</p>
   <ol class="log">
+    <li><div><b>4.9</b><div class="dt">Dec 9, 2026</div></div><ul><li>The item search now has 14,587 items (was 7,337), including ones Blizzard’s list lacked such as Outlaw Sabre, Marbled Buckler and Reliquary Mantle.</li><li>Hit, crit, dodge and Defense on items are now filled in as percents, for searched items and for gear picked from your armory.</li></ul></li>
     <li><div><b>4.8</b><div class="dt">Dec 9, 2026</div></div><ul><li>Compare items: type an item name and pick it to fill in its stats, from Blizzard’s list of 7,337 equippable Forever items.</li><li>Some items are missing from Blizzard’s list (Outlaw Sabre, for one). For those, enter the stats by hand or use a screenshot.</li></ul></li>
     <li><div><b>4.7</b><div class="dt">Dec 9, 2026</div></div><ul><li>Compare items now uses your gear after an armory lookup: your Attack Power, crit, hit and weapons are all counted, the same way as Your damage.</li><li>New picker to fill the equipped item from your armory gear.</li></ul></li>
     <li><div><b>4.6</b><div class="dt">Dec 8, 2026</div></div><ul><li>Each section is now its own page: use the tab bar at the top or the Back and Next buttons at the bottom. Your build stays as you left it when you switch.</li></ul></li>
@@ -374,6 +375,7 @@ footer p{margin:0 0 6px;max-width:90ch}
 </style>
 <footer class="band" style="padding-top:0">
   <p>Sources: Warcraft Tavern's WoW Forever stats guide; Icy Veins, Method, wow.gg and Rankedboost spec and tank guides; allthings.how and Method racial lists. DPS values are worked out from those rates, before talents and buffs.</p>
+  <p>Item list: Blizzard's game data, plus ForeverGearDatabase and Foreverbot (both MIT licensed), merged and checked against each other. Hit, crit and dodge ratings are converted to percents at rates measured on items that appear in more than one source.</p>
   <p>Where sources disagree it says so: Skyborne Haste is listed as 1%, 2% or 3%, and Troll Berserking as 10 or 15 seconds. Guides give no per-point Spirit value, and only some exact spell-crit numbers.</p>
 </footer>
 
@@ -619,10 +621,10 @@ function wireSearch(box,k){
   ul.addEventListener('click',e=>{
     const b=e.target.closest('button[data-i]');if(!b)return;
     const r=rows[+b.dataset.i];if(!r)return;
-    const {it,skip}=recToItem(r);S.items[k]=it;lastItem=k;
+    const {it,skip,gaps}=recToItem(r);S.items[k]=it;lastItem=k;
     renderItems();compare();save();
     const n2=document.querySelector(`.item[data-item="${k}"] [data-qn]`);
-    if(n2)n2.textContent='Filled in from '+r.n+'.'+(skip.length?' Not filled in, because their units are unconfirmed: '+skip.join(', ').toLowerCase().replace(/_/g,' ')+'. Add them by hand if the tooltip shows them.':'')+' Check the numbers against the tooltip.';
+    if(n2)n2.textContent='Filled in from '+r.n+'.'+(skip.length?' Left out: '+skip.join(', ').toLowerCase().replace(/_/g,' ')+'.':'')+(gaps.length?' Not in the item list, so add it by hand: '+gaps.join(' and ')+'.':'')+' Check the numbers against the tooltip.';
   });
 }
 let shotState='wait';
@@ -658,18 +660,31 @@ const GEAR_MAP={STRENGTH:'str',AGILITY:'agi',STAMINA:'sta',INTELLECT:'int',SPIRI
 const SLOT_NAME={HEAD:'Head',NECK:'Neck',SHOULDER:'Shoulders',BACK:'Back',CHEST:'Chest',SHIRT:'Shirt',TABARD:'Tabard',WRIST:'Wrists',HANDS:'Hands',WAIST:'Waist',LEGS:'Legs',FEET:'Feet',FINGER_1:'Ring 1',FINGER_2:'Ring 2',TRINKET_1:'Trinket 1',TRINKET_2:'Trinket 2',MAIN_HAND:'Main hand',OFF_HAND:'Off hand',RANGED:'Ranged',AMMO:'Ammo'};
 /* Equip text states crit, hit and dodge as percents, which is the unit the cards use. */
 const FX=[['crit',/critical strike by ([\d.]+)%/i],['hit',/chance to hit by ([\d.]+)%/i],['dodge',/chance to dodge[^.]*? by ([\d.]+)%/i],['def',/(?:increased defense|defense rating by|defense skill by) \+?(\d+)/i],['block',/block value[^.]*? by (\d+)/i],['hp',/healing done by spells and effects by up to (\d+)/i],['mp5',/(\d+) mana per 5 sec/i],['sp',/damage and healing done by magical spells and effects by up to (\d+)/i],['ap',/\+?(\d+) attack power(?! when| in| vs)/i]];
-function toCard(name,stats,armor,wdps,fx){
+function toCard(name,stats,armor,wdps,fx,pct,gaps){
   const it={name:name||''},skip=[];
   for(const x of stats||[]){const k=GEAR_MAP[x.type];if(k)it[k]=String((Number(it[k])||0)+x.value);else skip.push(x.type)}
   if(armor>0)it.armor=String((Number(it.armor)||0)+armor);
   if(wdps>0)it.wdps=String(wdps);
+  for(const k of ['crit','hit','dodge','def'])if(pct&&pct[k])it[k]=String(pct[k]); // percents from the merged item list
   for(const t of fx||[]){const tx=String(t||'');if(!/^equip/i.test(tx))continue;
     for(const [k,re] of FX){const m=tx.match(re);if(m&&!it[k]){it[k]=m[1];break}}}
-  const left=[...new Set(skip)].filter(t=>!/RESIST|BONUS_STAT/.test(t));
-  return {it,skip:left};
+  const left=[...new Set(skip)].filter(t=>!/RESIST|BONUS_STAT|HEALTH_REGEN|PENETRATION/.test(t));
+  return {it,skip:left,gaps:gaps||[]};
 }
-function gearToItem(g){return toCard(g.name,g.stats,g.armor,g.weaponDps,(g.effects||[]).map(e=>e.text))}
-function recToItem(r){return toCard(r.n,Object.entries(r.stats||{}).map(([type,value])=>({type,value})),r.armor,r.wdps,r.fx)}
+/* Rating per 1%, measured on items found in both Blizzard's list and Marantle's percent data (tools/merge_items.py). */
+const RATE={HIT_RATING:['hit',10],CRIT_RATING:['crit',14],DODGE_RATING:['dodge',12],DEFENSE_SKILL_RATING:['def',1]};
+function gearToItem(g){
+  const pct={},rest=[];
+  for(const x of g.stats||[]){const r=RATE[x.type];if(r)pct[r[0]]=Math.round(x.value/r[1]*100)/100;else rest.push(x)}
+  return toCard(g.name,rest,g.armor,g.weaponDps,(g.effects||[]).map(e=>e.text),pct);
+}
+const WPN=['WEAPON','TWOHWEAPON','WEAPONMAINHAND','WEAPONOFFHAND','RANGED','RANGEDRIGHT','THROWN'],ARM=['Cloth','Leather','Mail','Plate','Shield'];
+function recToItem(r){
+  const gaps=[];
+  if(WPN.includes(r.slot)&&!(r.wdps>0))gaps.push('weapon DPS');
+  if(ARM.includes(r.cls)&&!(r.armor>0))gaps.push('Armor');
+  return toCard(r.n,Object.entries(r.stats||{}).map(([type,value])=>({type,value})),r.armor,r.wdps,r.fx,r.pct,gaps);
+}
 function renderGearBar(){
   const A=S.arm,gear=A&&A.gear&&A.gear.filter(g=>g.name);
   $('gearBar').hidden=!(gear&&gear.length);
@@ -679,7 +694,7 @@ function renderGearBar(){
 $('cmpSlot').addEventListener('change',e=>{
   S.cmpSlot=e.target.value;const g=((S.arm&&S.arm.gear)||[]).find(x=>x.slot===S.cmpSlot);
   if(g){const {it,skip}=gearToItem(g);S.items.a=it;
-    $('cmpNote').textContent='Equipped item filled in from the armory.'+(skip.length?' Left out, because their units are unconfirmed or not used: '+[...new Set(skip)].join(', ').toLowerCase().replace(/_/g,' ')+'.':'')}
+    $('cmpNote').textContent='Equipped item filled in from the armory.'+(skip.length?' Left out: '+[...new Set(skip)].join(', ').toLowerCase().replace(/_/g,' ')+'.':'')}
   else $('cmpNote').textContent='';
   renderItems();compare();save();
 });
