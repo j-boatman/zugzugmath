@@ -9,3 +9,10 @@ ALLOWED_ORIGINS = "https://j-boatman.github.io"
 # Secrets, set with `npx wrangler secret put` (never in this file):
 #   BLIZZARD_CLIENT_ID
 #   BLIZZARD_CLIENT_SECRET
+
+# Items seen on looked-up characters (optional). To turn on:
+#   npx wrangler@4 kv namespace create ITEMS
+# then paste the id it prints below and uncomment, and redeploy.
+# [[kv_namespaces]]
+# binding = "ITEMS"
+# id = "PASTE_NAMESPACE_ID_HERE"

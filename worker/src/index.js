@@ -3,6 +3,8 @@
 // GET /api/{blizzard path}?namespace=...  read-only passthrough for Claude sessions and tools
 //   without the key: only /data/wow/... and Forever character paths, GET only, cached.
 // GET /data?path=/data/wow/talent/index&region=us   (Blizzard's public game data, read-only)
+// GET /items?q=sabre&region=us   items seen on looked-up characters (needs the ITEMS KV binding)
+// GET /items?id=16886
 // Asks Blizzard's API (profile-forever-{region}, community-found, not documented by Blizzard)
 // and returns only the fields the page uses. The Blizzard key lives in Worker secrets.
 
@@ -28,6 +30,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/") return json({ ok: true, usage: ["/character?name=Name%20Surname&region=us", "/data?path=/data/wow/talent/index&region=us", "/api/data/wow/talent/index?namespace=static-1.60.1_70399-forever-us"] }, 200, cors);
     if (url.pathname.startsWith("/api/")) return passthrough(url, env, ctx, cors);
+    if (url.pathname === "/items") return itemsRoute(url, env, ctx, cors);
     if (url.pathname !== "/character" && url.pathname !== "/data") return json({ error: "not_found" }, 404, cors);
 
     const region = (url.searchParams.get("region") || "us").toLowerCase();
@@ -47,6 +50,7 @@ export default {
     } catch (e) {
       return json({ error: "upstream", message: "Blizzard's API did not answer. Try again in a minute." }, 502, cors);
     }
+    if (status === 200) ctx.waitUntil(saveItems(env, result.gear));
     const res = json(result, status, { "Cache-Control": `public, max-age=${status === 200 ? CACHE_SECONDS : 60}` });
     if (status === 200 || status === 404) ctx.waitUntil(cache.put(cacheKey, res.clone()));
     return withHeaders(res, cors);
@@ -239,6 +243,70 @@ function shape(region, p, s, e, sp) {
     });
   }
   return out;
+}
+
+// Items seen on characters. Blizzard's static data lacks many items real characters wear, but a
+// character's equipment answer carries each item's stats, so we remember them. Needs a KV namespace
+// bound as ITEMS (see wrangler.toml); without it these routes answer {enabled:false} and nothing is stored.
+// One key per item: "item:{id}", value = compact record, metadata = what search needs.
+function itemRecord(g) {
+  const st = {};
+  for (const x of g.stats ?? []) if (x.type && x.value) st[x.type] = x.value;
+  const rec = { id: g.id, n: g.name, q: g.quality, slot: g.inventoryType ?? g.slot, cls: g.subclass ?? null };
+  if (g.armor) rec.armor = g.armor;
+  if (Object.keys(st).length) rec.stats = st;
+  if (g.weaponDps) rec.wdps = g.weaponDps;
+  if (g.weapon) {
+    rec.spd = g.weapon.speed != null ? Math.round(g.weapon.speed * 1000) : null;
+    rec.dmg = [g.weapon.min, g.weapon.max];
+  }
+  const fx = (g.effects ?? []).map((x) => x.text).filter(Boolean);
+  if (fx.length) rec.fx = fx;
+  if (g.shieldBlock) rec.block = g.shieldBlock;
+  return rec;
+}
+
+async function saveItems(env, gear) {
+  if (!env.ITEMS) return;
+  try {
+    for (const g of gear ?? []) {
+      if (!g.id || !g.name || g.slot === "SHIRT" || g.slot === "TABARD" || g.slot === "AMMO") continue;
+      const key = `item:${g.id}`;
+      if (await env.ITEMS.get(key)) continue; // already known: no write
+      const rec = itemRecord(g);
+      await env.ITEMS.put(key, JSON.stringify(rec), { metadata: { n: rec.n, q: rec.q, slot: rec.slot } });
+    }
+  } catch (e) {
+    // storing items must never break a lookup
+  }
+}
+
+async function itemsRoute(url, env, ctx, cors) {
+  if (!env.ITEMS) return json({ enabled: false, results: [] }, 200, cors);
+  const id = url.searchParams.get("id");
+  if (id) {
+    if (!/^\d{1,9}$/.test(id)) return json({ error: "bad_id" }, 400, cors);
+    const v = await env.ITEMS.get(`item:${id}`);
+    return v ? json({ enabled: true, item: JSON.parse(v) }, 200, cors) : json({ error: "not_found" }, 404, cors);
+  }
+  const q = (url.searchParams.get("q") || "").trim().toLowerCase();
+  if (q.length < 2 || q.length > 40) return json({ error: "bad_query", message: "Type at least 2 letters." }, 400, cors);
+  const cache = caches.default;
+  const cacheKey = new Request(`https://cache.zugzugmath/items/${encodeURIComponent(q)}`);
+  const hit = await cache.match(cacheKey);
+  if (hit) return withHeaders(hit, cors);
+  const keys = [];
+  let cursor;
+  do {
+    const page = await env.ITEMS.list({ prefix: "item:", cursor, limit: 1000 });
+    for (const k of page.keys) if (String(k.metadata?.n ?? "").toLowerCase().includes(q)) keys.push(k);
+    cursor = page.list_complete ? null : page.cursor;
+  } while (cursor && keys.length < 200);
+  const picked = keys.slice(0, 20);
+  const results = (await Promise.all(picked.map((k) => env.ITEMS.get(k.name)))).filter(Boolean).map((v) => JSON.parse(v));
+  const res = json({ enabled: true, results }, 200, { "Cache-Control": "public, max-age=300" });
+  ctx.waitUntil(cache.put(cacheKey, res.clone()));
+  return withHeaders(res, cors);
 }
 
 // Read-only Blizzard passthrough. Paths and query parameters are allowlisted; answers are cached.
