@@ -4,7 +4,12 @@ A running log of work sessions: what was done, what's next. Newest first. CHANGE
 
 ## 2026-12-09 (Wednesday)
 
-### Reconciled with main (5.0, not committed or published)
+### Druid forms (5.1, not committed or published)
+- Blizzard's Class Deep Dive (Sept 30, 2026): in Cat, Bear and Dire Bear Form the melee auto attack is the equipped weapon's DPS at a fixed 1.0 s (Cat) or 2.5 s (Bear); weapon enchants and procs work in form. Implemented in `armoryDps`: (weapon DPS + AP/14) x sheet scale x attack table; Cat adds Agility x 1 AP; Bear is parried; sheet scale comes from the caster-form sheet.
+- Unconfirmed, left out: flat form AP (a guide says 150% of level; classic wiki says level x 2 - 20 for Cat and level x 3 for Bear), whether Agility AP in Bear is 0, ability damage (Shred 200%, Claw 140%, Ravage 435% of weapon damage per Warcraft Tavern's Nov 4 notes), Naturalist (+2-10% all damage), Savage Fury, Predatory Strikes. The Icy Veins Feral stat guide was not read (it may give the form AP rule).
+- C16 now has expected values (Cat 69.32, buffed 134.57, worked out separately in Python); Bear 48.27 checked in run.js.
+
+### Reconciled with main (5.0, committed and published)
 - Another session pushed the item search, merged item list and gear-aware compare (4.7 to 4.9) while this one worked on DPS accuracy and item reports. Reconciled by moving to origin/main and re-applying the unique parts. Backup of the pre-merge work: `~/zzm-backup-2026-12-09/` and `git stash list` (stash "reconciliation backup").
 - Added on top of main: attack-table DPS model (`BOSS` in stats.json, `armoryDps` in the page), with the sheet scale fixed at lookup (`S.arm.k`) so `withItem` swaps don't absorb talents; item source line and report links with `.github/ISSUE_TEMPLATE/`; addon rating conversion (`*RatingPerPct` in rules); `tests/dps/` (49 checks pass).
 - Not carried over (main's versions are better): my `tools/items.py` ingest and `--harvest`, rating input boxes. `--check` for items is not on main; worth re-adding to merge_items.py.
@@ -25,7 +30,7 @@ A running log of work sessions: what was done, what's next. Newest first. CHANGE
 - **Key stats check (4.3):** all 27 specs against Method and Warcraft Tavern; 15 spec rows changed, see CHANGELOG. Health per Stamina differs (WT 15, Method 10), shown as 10–15. The zugzugmath environment now also allows www.wowhead.com, www.method.gg, www.icy-veins.com, www.warcrafttavern.com and mobalytics.gg (Wowhead, Icy Veins and Mobalytics refuse automated reads).
 - **Newest source wins (4.4, owner's rule):** each spec's key stats come from the more recently updated of Method and Warcraft Tavern, shown on the page with the date. Health per Stamina is now 10. CLAUDE.md updated. The weekly task should re-check dates and switch sources when a guide updates.
 - **Stamina = 15 Health (4.5):** Blizzard's Dec 1, 2026 hotfix raised it from 10 (above the first 20 Stamina). 4.4 had wrongly followed Method's newer-dated guide, which still says 10. Rule now: Blizzard notes outrank guides.
-- **Feral uses weapon DPS in Forever** (Method): Cat paw damage = weapon DPS, Bear normalized. The DPS estimate still skips Druids; add Cat and Bear once form AP bonuses are known.
+- **Feral uses weapon DPS in Forever** (Method): Cat paw damage = weapon DPS, Bear normalized. Druids are now estimated (5.1); form AP bonuses are still unconfirmed.
 
 ### Talents pulled from the owner's PC (later on 2026-12-08)
 - The key in `~/.config/zugzugmath/blizzard.env` works (token 200). Only the copy saved in the claude.ai zugzugmath environment is wrong, so the fix below still applies to cloud sessions. Sessions on the owner's PC can run `tools/talents.py` and `tools/armory_check.py` directly.

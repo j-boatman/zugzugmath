@@ -71,7 +71,7 @@ html{scroll-padding-top:64px}
     <span><b>Agility</b> 2 Armor, every class</span>
     <span><b>Spirit</b> out-of-combat regen</span>
   </div>
-  <p class="ver"><span class="key">Version 5.0</span> Updated December 9, 2026 · <a href="#changes" class="go">See what changed</a></p>
+  <p class="ver"><span class="key">Version 5.1</span> Updated December 9, 2026 · <a href="#changes" class="go">See what changed</a></p>
 </header>
 <div class="navwrap">
   <nav class="nav" id="tabs" aria-label="Pages">
@@ -334,7 +334,7 @@ td div{line-height:1.5}
       <div class="math">+1% crit ÷ (1% per 20 Agility) = 20 Agility<br>+1% Dodge ÷ 0.04% per Defense = 25 Defense<br>Tauren +5% of 5,000 Health = 250 ÷ 15 = about 17 Stamina</div>
       <p>The 5,000 Health and Mana figures are examples; plug in your own totals.</p></div>
     <div class="step"><h3>5. Choosing key stats per spec</h3><p>For each spec: which stat feeds its damage or healing (Strength for 2-AP melee, Agility for Rogues and Hunters, Intellect for casters and healers), then Spirit for healers and Stamina for tanks. Tank orders are copied from Method, wow.gg and Icy Veins rather than invented.</p></div>
-    <div class="step"><h3>6. The calculator and item compare</h3><p>They use the same rules with your numbers in place of the examples. Item compare adds up B minus A for every stat. For damage specs it turns that into one DPS change. For tanks, healers and casters it lists each change, because Spell Power, Healing Power and survival can't be put on one honest scale without a full simulation; Claude can weigh them for you on request.</p><p>Screenshots are read by Claude, so always check the filled-in numbers against the tooltip.</p><p>After an armory lookup, Your DPS is filled with auto-attack damage against a level 63 boss. It starts from (weapon DPS + Attack Power ÷ 14), plus ammo for Hunters, and is scaled to the damage on your character sheet, which already holds passive talents, enchants, scopes and melee haste. Quiver haste is added for ranged. Flurry and sword or axe extra-attack talents are worked out from your crit and hit chance.</p><p>Each swing is one roll: 8% miss less your hit (the first 1% of hit doesn't count) and 19% more when dual wielding. Melee swings are dodged 6.5% of the time less your Expertise, and 40% are glancing blows for 65% damage. Tank specs attack from the front, so they are also parried 14% less Expertise. Crit is 4.8% lower than your sheet shows. The boss values come from the mythicsim-forever-engine simulator and are unconfirmed for Forever.</p><p>Left out: abilities, cooldowns (Death Wish, Blade Flurry), procs that depend on the fight (Enrage, Vengeance, Deadly Aspects, Reckoning, weapon procs), creature-type bonuses and boss armor. Casters, healers and Druids in forms aren't estimated.</p><p>When you swap an item, your damage is worked out again with the swap, using the same scale between your weapon and your character sheet, so your talents stay counted.</p></div>
+    <div class="step"><h3>6. The calculator and item compare</h3><p>They use the same rules with your numbers in place of the examples. Item compare adds up B minus A for every stat. For damage specs it turns that into one DPS change. For tanks, healers and casters it lists each change, because Spell Power, Healing Power and survival can't be put on one honest scale without a full simulation; Claude can weigh them for you on request.</p><p>Screenshots are read by Claude, so always check the filled-in numbers against the tooltip.</p><p>After an armory lookup, Your DPS is filled with auto-attack damage against a level 63 boss. It starts from (weapon DPS + Attack Power ÷ 14), plus ammo for Hunters, and is scaled to the damage on your character sheet, which already holds passive talents, enchants, scopes and melee haste. Quiver haste is added for ranged. Flurry and sword or axe extra-attack talents are worked out from your crit and hit chance.</p><p>Each swing is one roll: 8% miss less your hit (the first 1% of hit doesn't count) and 19% more when dual wielding. Melee swings are dodged 6.5% of the time less your Expertise, and 40% are glancing blows for 65% damage. Tank specs attack from the front, so they are also parried 14% less Expertise. Crit is 4.8% lower than your sheet shows. The boss values come from the mythicsim-forever-engine simulator and are unconfirmed for Forever.</p><p>Left out: abilities, cooldowns (Death Wish, Blade Flurry), procs that depend on the fight (Enrage, Vengeance, Deadly Aspects, Reckoning, weapon procs), creature-type bonuses and boss armor. Druids in Cat or Bear Form use your weapon's DPS (Blizzard's Forever change: the form swings at 1.0 or 2.5 seconds whatever the weapon), plus Attack Power ÷ 14, with Cat Form turning Agility into Attack Power; flat form Attack Power isn't counted because no source confirms it. Casters and healers aren't estimated.</p><p>When you swap an item, your damage is worked out again with the swap, using the same scale between your weapon and your character sheet, so your talents stay counted.</p></div>
     <div class="step"><h3>7. What's left out, and why</h3><p>No talents, buffs or gear procs, since they change by build. Enemies are level 63 raid bosses unless noted. Where sources disagree (Skyborne Haste, Berserking length, hit cap) the page shows the range instead of picking one.</p></div>
   </div>
 </section>
@@ -351,6 +351,7 @@ td div{line-height:1.5}
   <h2>Changes</h2>
   <p class="sub">Newest first. A bigger number before the dot means the page grew a lot; after the dot means fixes and additions.</p>
   <ol class="log">
+    <li><div><b>5.1</b><div class="dt">Dec 9, 2026</div></div><ul><li>Feral Druids now get an auto-attack DPS estimate. In Forever the form's melee attack does your weapon's DPS at a fixed 1.0 or 2.5 second swing, and the page counts that plus Attack Power, with Cat Form turning Agility into Attack Power. Flat Attack Power from the form isn't counted because no source confirms it.</li></ul></li>
     <li><div><b>5.0</b><div class="dt">Dec 9, 2026</div></div><ul><li>Auto-attack DPS now uses a level 63 attack table: boss dodge, 40% glancing blows at 65% damage, lower crit and hit, and parry for tanks. It counts passive talents, enchants, scopes and haste by scaling to your character-sheet damage, adds Hunter ammo and quiver haste, and works out Flurry and extra-attack talents. The boss values are from a simulator and unconfirmed for Forever.</li><li>Item compare: after you pick an item it says where the numbers came from (Blizzard, or another list where Blizzard has nothing), and two links report wrong item data or a missing item as a pre-filled GitHub issue.</li></ul></li>
     <li><div><b>4.9</b><div class="dt">Dec 9, 2026</div></div><ul><li>The item search now has 14,587 items (was 7,337), including ones Blizzard’s list lacked such as Outlaw Sabre, Marbled Buckler and Reliquary Mantle.</li><li>Hit, crit, dodge and Defense on items are now filled in as percents, for searched items and for gear picked from your armory.</li></ul></li>
     <li><div><b>4.8</b><div class="dt">Dec 9, 2026</div></div><ul><li>Compare items: type an item name and pick it to fill in its stats, from Blizzard’s list of 7,337 equippable Forever items.</li><li>Some items are missing from Blizzard’s list (Outlaw Sabre, for one). For those, enter the stats by hand or use a screenshot.</li></ul></li>
@@ -839,6 +840,7 @@ function buffed(d,sp,cls,ids){
   const st=Object.assign({},d.stats||{}),c=CL[cls]||{};let fs=0,fa=0,m=1,ap=0,rap=0,crit=0,haste=1;
   for(const b of BUFFS){if(!ids.includes(b.id))continue;const e=b.eff;fs+=e.str||0;fa+=e.agi||0;ap+=e.ap||0;rap+=e.rap||0;crit+=e.crit||0;if(e.statPct)m*=1+e.statPct/100;if(e.haste)haste*=1+e.haste/100}
   const dStr=(n(st.strength)+fs)*m-n(st.strength),dAgi=(n(st.agility)+fa)*m-n(st.agility);
+  st.agility=n(st.agility)+dAgi; /* Cat Form turns Agility into Attack Power in armoryDps */
   st.attackPower=n(st.attackPower)+dStr*(c.str||0)+dAgi*(c.agiAP||0)+ap;
   st.rangedAttackPower=n(st.rangedAttackPower)+dAgi*(cls==='Hunter'?2:0)+rap;
   const dc=(c.agiCrit?dAgi/c.agiCrit:0)+crit;st.meleeCrit=n(st.meleeCrit)+dc;st.rangedCrit=n(st.rangedCrit)+dc;
@@ -863,7 +865,7 @@ function renderDamage(){
       for(const [a,b] of M.base.parts)rows.push(['\u2013 '+a+' ('+r(M.base.gear[a]||0,1)+' weapon DPS)',r(b,1)]);
       for(const [id,v] of M.each)rows.push([BUFFS.find(b=>b.id===id).name,sg(v,1)]);
       if(ids.length)rows.push(['Buffs together',sg(M.total-M.base.dps,1)]);
-      note='Auto-attack only, against a level 63 boss: abilities come next. Boss dodge, parry, glancing blows and lost crit are unconfirmed for Forever. '+(M.base.parry?'Includes parry, for attacking from the front. ':'')+(M.base.noSheet?'Talent damage bonuses, scopes and haste aren\u2019t counted. ':'')+(M.base.noAmmo?'Ammo damage isn\u2019t counted. ':'')+'Each buff shows what removing it would cost, so the lines may not add up exactly to the total.';
+      note='Auto-attack only, against a level 63 boss: abilities come next. Boss dodge, parry, glancing blows and lost crit are unconfirmed for Forever. '+(M.base.parry?'Includes parry, for attacking from the front. ':'')+(M.base.noSheet?'Talent damage bonuses, scopes and haste aren\u2019t counted. ':'')+(M.base.noAmmo?'Ammo damage isn\u2019t counted. ':'')+(M.base.form?'In form, your weapon\u2019s DPS is used at a fixed swing speed; flat Attack Power from the form isn\u2019t counted. ':'')+'Each buff shows what removing it would cost, so the lines may not add up exactly to the total.';
     }
   }
   $('dmgTot').textContent=tot;$('dmgNote').textContent=note;
@@ -905,7 +907,16 @@ function armoryDps(d,sp,cls){
   const st=d.stats||{},gear=d.gear||[];
   const w=slot=>gear.find(g=>g.slot===slot&&g.weaponDps>0);
   if(sp.role==='c'||sp.role==='h')return {why:(sp.role==='h'?'Healing':'Spell damage')+' depends on your spells, so the armory can\u2019t give it.'};
-  if(cls==='Druid')return {why:'Cat and Bear Form damage doesn\u2019t come from your weapon, so the armory can\u2019t give it.'};
+  if(cls==='Druid'){
+    /* Forever: in Cat and Bear Form the melee auto attack does your weapon's DPS (Blizzard, Sept 30), at a fixed 1.0 s or 2.5 s,
+       so DPS = weapon DPS + Attack Power / 14. Cat Form turns Agility into Attack Power. The sheet is saved in caster form, so the
+       scale k comes from its Attack Power and the form's Agility Attack Power is added after. Flat form Attack Power is unconfirmed and left out. */
+    const mh=w('MAIN_HAND');if(!mh)return {why:'No weapon on the armory. In Forever, Cat and Bear Form damage uses your weapon.'};
+    const ap0=n(st.attackPower),ap=ap0+n(st.agility)*n(sp.agiAP),front=sp.role==='t';
+    const t=attackTable(st.meleeHit,st.meleeCrit,false,false,st.expertise,front);
+    const k=d.k?.main??sheetRatio(st.mainHand?.dps,mh.weaponDps+ap0/14),v=(mh.weaponDps+ap/14)*k*t.f;
+    return {dps:v,parts:[[front?'Bear Form':'Cat Form',v]],gear:{'Main hand':mh.weaponDps},ks:{main:k},ap,crit:n(st.meleeCrit),hitPct:n(st.meleeHit),miss:t.miss,dodge:t.dodge,parry:t.parry,noSheet:!n(st.mainHand?.dps),procs:[],form:true};
+  }
   if(cls==='Hunter'){
     const rg=w('RANGED');if(!rg)return {why:'No ranged weapon on the armory.'};
     const ammo=ammoOf(gear.find(g=>g.slot==='AMMO')),ap=n(st.rangedAttackPower),ap0=n(st.sheetRAP??ap);

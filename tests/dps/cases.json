@@ -1289,8 +1289,8 @@
    ],
    "talents": [],
    "refusal": "Cat and Bear Form damage doesn\u2019t come from your weapon, so the armory can\u2019t give it.",
-   "expected": null,
-   "expectedBuffed": null,
+   "expected": 69.32,
+   "expectedBuffed": 134.57,
    "withoutSheet": null,
    "pageShowed": "\u2014",
    "pageShowedBuffed": "\u2014"

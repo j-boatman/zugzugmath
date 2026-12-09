@@ -2,6 +2,11 @@
 
 Newest first. A change before the dot means the project grew a lot; after the dot means fixes and small additions.
 
+## 5.1 · December 9, 2026
+- Druids in Cat and Bear Form now get an auto-attack estimate. Blizzard changed Forever so the form's melee auto attack does your weapon's DPS (Class Deep Dive, September 30, 2026), at a fixed 1.0 s in Cat Form and 2.5 s in Bear Form whatever the weapon's speed. The page counts weapon DPS + Attack Power ÷ 14, with Cat Form turning Agility into Attack Power and Bear Form parried from the front. Balance and Restoration still aren't estimated.
+- Not counted: flat Attack Power from the form (one guide says 150% of level, the classic formulas differ, nothing from Blizzard), form abilities, and the Naturalist, Savage Fury and Predatory Strikes talents.
+- Buffs that add Agility now raise Cat Form's Attack Power.
+
 ## 5.0 · December 9, 2026
 - Auto-attack DPS uses a level 63 attack table: boss dodge 6.5% and, for tank specs, parry 14% (both less Expertise), 40% glancing blows at 65% damage, 4.8% less crit, first 1% of hit ignored. Values are from mythicsim-forever-engine and unconfirmed for Forever.
 - Counts passive talent damage, off-hand talents, enchants, scopes and melee haste by scaling to Blizzard's character-sheet damage; adds ammo and ranged (quiver) haste; works out Flurry and extra-attack talents from their text; uses ranged and off-hand hit. The scale is fixed when you look a character up, so a gear swap keeps your talents counted.

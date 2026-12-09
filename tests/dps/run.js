@@ -24,6 +24,13 @@ for(const c of cases){
   const m=page.dmgModel(d,sp,c.class,buffs);
   check(c.id+' buffed',near(m.total,c.expectedBuffed),`got ${m.total}, expected ${c.expectedBuffed}`);
 }
+// Druid forms (Blizzard: auto-attack DPS is the weapon's DPS in Cat and Bear Form); expected values worked out separately
+const drSt=cases.find(c=>c.id==='C16');
+const bear=specFor('Druid','Feral (Bear)'),cat=specFor('Druid','Feral (Cat)');
+check('druid bear is parried',near(page.armoryDps({stats:drSt.stats,gear:drSt.gear},bear,'Druid').dps,48.27),'');
+check('druid cat is not',page.armoryDps({stats:drSt.stats,gear:drSt.gear},cat,'Druid').parry===0,'');
+check('druid without a weapon declines',!!page.armoryDps({stats:drSt.stats,gear:[]},cat,'Druid').why,'');
+check('druid restoration declines',!!page.armoryDps({stats:drSt.stats,gear:drSt.gear},specFor('Druid','Restoration'),'Druid').why,'');
 // Edge cases with made-up inputs
 const war=specFor('Warrior','Fury'),hun=specFor('Hunter','Marksmanship');
 const g=(slot,weaponDps)=>({slot,weaponDps});

@@ -22,7 +22,7 @@ The boss values are from [mythicsim-forever-engine](https://github.com/sage3648/
 
 ## Results
 
-13 cases give a DPS figure and 7 decline. Page against expected: 40 of 40 checks pass. No page errors or horizontal overflow at 390 or 1200 px.
+14 cases give a DPS figure and 6 decline. Page against expected: 42 of 42 checks pass, 54 offline checks in all (they include Druid Bear Form, which is parried). No page errors or horizontal overflow at 390 or 1200 px.
 
 | Case | Character | Version 4.6 | Expected | Page | Buffed expected | Buffed page |
 |---|---|---|---|---|---|---|
@@ -41,7 +41,7 @@ The boss values are from [mythicsim-forever-engine](https://github.com/sage3648/
 | C13 | 60 Tauren Enhancement Shaman | 120.4 | 100.3 | 100.3 DPS | 186.9 | 186.9 DPS |
 | C14 | 60 Undead Holy Paladin | — | — | — | — | — |
 | C15 | 60 Undead Protection Paladin | 65.4 | 41.7 | 41.7 DPS | 92.3 | 92.3 DPS |
-| C16 | 60 Tauren Feral Druid | — | — | — | — | — |
+| C16 | 60 Tauren Feral Druid (Cat Form) | — | 69.3 | 69.3 DPS | 134.6 | 134.6 DPS |
 | C17 | 60 Tauren Restoration Druid | — | — | — | — | — |
 | C18 | 53 Undead Holy Priest | — | — | — | — | — |
 | C19 | 60 Orc Frost Mage | — | — | — | — | — |
@@ -71,7 +71,6 @@ The boss values are from [mythicsim-forever-engine](https://github.com/sage3648/
 |---|---|---|
 | C11 | Restoration Shaman | Healing depends on your spells, so the armory can’t give it. |
 | C14 | Holy Paladin | Healing depends on your spells, so the armory can’t give it. |
-| C16 | Feral Druid | Cat and Bear Form damage doesn’t come from your weapon, so the armory can’t give it. |
 | C17 | Restoration Druid | Healing depends on your spells, so the armory can’t give it. |
 | C18 | Holy Priest | Healing depends on your spells, so the armory can’t give it. |
 | C19 | Frost Mage | Spell damage depends on your spells, so the armory can’t give it. |
