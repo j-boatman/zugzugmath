@@ -2,6 +2,15 @@
 
 A running log of work sessions: what was done, what's next. Newest first. CHANGELOG.md is for players; this is for us.
 
+## 2026-12-09 (Wednesday)
+
+### Reconciled with main (5.0, not committed or published)
+- Another session pushed the item search, merged item list and gear-aware compare (4.7 to 4.9) while this one worked on DPS accuracy and item reports. Reconciled by moving to origin/main and re-applying the unique parts. Backup of the pre-merge work: `~/zzm-backup-2026-12-09/` and `git stash list` (stash "reconciliation backup").
+- Added on top of main: attack-table DPS model (`BOSS` in stats.json, `armoryDps` in the page), with the sheet scale fixed at lookup (`S.arm.k`) so `withItem` swaps don't absorb talents; item source line and report links with `.github/ISSUE_TEMPLATE/`; addon rating conversion (`*RatingPerPct` in rules); `tests/dps/` (49 checks pass).
+- Not carried over (main's versions are better): my `tools/items.py` ingest and `--harvest`, rating input boxes. `--check` for items is not on main; worth re-adding to merge_items.py.
+- The page's RATE table is hard-coded; the addon reads rules. Could unify.
+- Worker not deployed: sheet damage, ammo, haste and weapon types need the main Worker.
+
 ## 2026-12-08 (Tuesday)
 
 ### Done

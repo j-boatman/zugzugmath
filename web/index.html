@@ -71,7 +71,7 @@ html{scroll-padding-top:64px}
     <span><b>Agility</b> 2 Armor, every class</span>
     <span><b>Spirit</b> out-of-combat regen</span>
   </div>
-  <p class="ver"><span class="key">Version 4.9</span> Updated December 9, 2026 · <a href="#changes" class="go">See what changed</a></p>
+  <p class="ver"><span class="key">Version 5.0</span> Updated December 9, 2026 · <a href="#changes" class="go">See what changed</a></p>
 </header>
 <div class="navwrap">
   <nav class="nav" id="tabs" aria-label="Pages">
@@ -197,6 +197,7 @@ h3.mini{font-size:16px;font-weight:600;margin:16px 0 0}
     <div class="card pad item" data-item="b"><h3>New item</h3></div>
   </div>
   <div class="card pad res" id="result" style="margin-top:16px"></div>
+  <p class="note rpt" style="margin-top:12px">Something wrong with an item, or can't find one? <a id="rptErr" href="#" target="_blank" rel="noopener noreferrer">Report wrong item data</a> · <a id="rptMiss" href="#" target="_blank" rel="noopener noreferrer">Report a missing item</a> <span class="dim">(opens a GitHub issue; needs a free GitHub account)</span></p>
 </section>
 
 <style>
@@ -333,7 +334,7 @@ td div{line-height:1.5}
       <div class="math">+1% crit ÷ (1% per 20 Agility) = 20 Agility<br>+1% Dodge ÷ 0.04% per Defense = 25 Defense<br>Tauren +5% of 5,000 Health = 250 ÷ 15 = about 17 Stamina</div>
       <p>The 5,000 Health and Mana figures are examples; plug in your own totals.</p></div>
     <div class="step"><h3>5. Choosing key stats per spec</h3><p>For each spec: which stat feeds its damage or healing (Strength for 2-AP melee, Agility for Rogues and Hunters, Intellect for casters and healers), then Spirit for healers and Stamina for tanks. Tank orders are copied from Method, wow.gg and Icy Veins rather than invented.</p></div>
-    <div class="step"><h3>6. The calculator and item compare</h3><p>They use the same rules with your numbers in place of the examples. Item compare adds up B minus A for every stat. For damage specs it turns that into one DPS change. For tanks, healers and casters it lists each change, because Spell Power, Healing Power and survival can't be put on one honest scale without a full simulation; Claude can weigh them for you on request.</p><p>Screenshots are read by Claude, so always check the filled-in numbers against the tooltip.</p><p>After an armory lookup, Your DPS is filled with auto-attack damage from your gear: (weapon DPS + Attack Power ÷ 14) × (1 + crit) × (1 − miss), with 8% miss vs a level 63 boss less your hit, 19% more when dual wielding, and the off hand at half damage. It leaves out abilities, talents and buffs, so your real DPS is higher. Casters, healers and Druids in forms aren't estimated.</p></div>
+    <div class="step"><h3>6. The calculator and item compare</h3><p>They use the same rules with your numbers in place of the examples. Item compare adds up B minus A for every stat. For damage specs it turns that into one DPS change. For tanks, healers and casters it lists each change, because Spell Power, Healing Power and survival can't be put on one honest scale without a full simulation; Claude can weigh them for you on request.</p><p>Screenshots are read by Claude, so always check the filled-in numbers against the tooltip.</p><p>After an armory lookup, Your DPS is filled with auto-attack damage against a level 63 boss. It starts from (weapon DPS + Attack Power ÷ 14), plus ammo for Hunters, and is scaled to the damage on your character sheet, which already holds passive talents, enchants, scopes and melee haste. Quiver haste is added for ranged. Flurry and sword or axe extra-attack talents are worked out from your crit and hit chance.</p><p>Each swing is one roll: 8% miss less your hit (the first 1% of hit doesn't count) and 19% more when dual wielding. Melee swings are dodged 6.5% of the time less your Expertise, and 40% are glancing blows for 65% damage. Tank specs attack from the front, so they are also parried 14% less Expertise. Crit is 4.8% lower than your sheet shows. The boss values come from the mythicsim-forever-engine simulator and are unconfirmed for Forever.</p><p>Left out: abilities, cooldowns (Death Wish, Blade Flurry), procs that depend on the fight (Enrage, Vengeance, Deadly Aspects, Reckoning, weapon procs), creature-type bonuses and boss armor. Casters, healers and Druids in forms aren't estimated.</p><p>When you swap an item, your damage is worked out again with the swap, using the same scale between your weapon and your character sheet, so your talents stay counted.</p></div>
     <div class="step"><h3>7. What's left out, and why</h3><p>No talents, buffs or gear procs, since they change by build. Enemies are level 63 raid bosses unless noted. Where sources disagree (Skyborne Haste, Berserking length, hit cap) the page shows the range instead of picking one.</p></div>
   </div>
 </section>
@@ -350,6 +351,7 @@ td div{line-height:1.5}
   <h2>Changes</h2>
   <p class="sub">Newest first. A bigger number before the dot means the page grew a lot; after the dot means fixes and additions.</p>
   <ol class="log">
+    <li><div><b>5.0</b><div class="dt">Dec 9, 2026</div></div><ul><li>Auto-attack DPS now uses a level 63 attack table: boss dodge, 40% glancing blows at 65% damage, lower crit and hit, and parry for tanks. It counts passive talents, enchants, scopes and haste by scaling to your character-sheet damage, adds Hunter ammo and quiver haste, and works out Flurry and extra-attack talents. The boss values are from a simulator and unconfirmed for Forever.</li><li>Item compare: after you pick an item it says where the numbers came from (Blizzard, or another list where Blizzard has nothing), and two links report wrong item data or a missing item as a pre-filled GitHub issue.</li></ul></li>
     <li><div><b>4.9</b><div class="dt">Dec 9, 2026</div></div><ul><li>The item search now has 14,587 items (was 7,337), including ones Blizzard’s list lacked such as Outlaw Sabre, Marbled Buckler and Reliquary Mantle.</li><li>Hit, crit, dodge and Defense on items are now filled in as percents, for searched items and for gear picked from your armory.</li></ul></li>
     <li><div><b>4.8</b><div class="dt">Dec 9, 2026</div></div><ul><li>Compare items: type an item name and pick it to fill in its stats, from Blizzard’s list of 7,337 equippable Forever items.</li><li>Some items are missing from Blizzard’s list (Outlaw Sabre, for one). For those, enter the stats by hand or use a screenshot.</li></ul></li>
     <li><div><b>4.7</b><div class="dt">Dec 9, 2026</div></div><ul><li>Compare items now uses your gear after an armory lookup: your Attack Power, crit, hit and weapons are all counted, the same way as Your damage.</li><li>New picker to fill the equipped item from your armory gear.</li></ul></li>
@@ -439,6 +441,8 @@ const CL={"Warrior":{"str":2,"agiAP":0,"agiCrit":20,"agiDodge":20,"intCrit":null
 /* role: p = physical damage, c = caster damage, h = healer, t = tank */
 const SP={"Warrior":[["Arms","p"],["Fury","p"],["Protection","t",{"block":1}]],"Paladin":[["Holy","h"],["Protection","t",{"block":1}],["Retribution","p"]],"Hunter":[["Beast Mastery","p",{"str":0,"agiAP":2}],["Marksmanship","p",{"str":0,"agiAP":2}],["Survival","p",{"str":0,"agiAP":2}]],"Rogue":[["Assassination","p"],["Combat","p"],["Subtlety","p"]],"Priest":[["Discipline","h"],["Holy","h"],["Shadow","c"]],"Shaman":[["Elemental","c"],["Enhancement","p"],["Restoration","h"]],"Mage":[["Arcane","c"],["Fire","c"],["Frost","c"]],"Warlock":[["Affliction","c"],["Demonology","c"],["Destruction","c"]],"Druid":[["Balance","c"],["Feral (Cat)","p",{"agiAP":1}],["Feral (Bear)","t"],["Restoration","h"]]};
 const RACES={"Human":{"cls":["Warrior","Paladin","Hunter","Rogue","Priest","Mage","Warlock"]},"Dwarf":{"cls":["Warrior","Paladin","Hunter","Rogue","Priest","Shaman"]},"Night Elf":{"cls":["Warrior","Hunter","Rogue","Priest","Druid"]},"Gnome":{"cls":["Warrior","Rogue","Priest","Mage","Warlock"]},"High Order Skyborne":{"cls":["Warrior","Hunter","Rogue","Mage","Druid"]},"Orc":{"cls":["Warrior","Hunter","Rogue","Shaman","Mage","Warlock"]},"Undead":{"cls":["Warrior","Paladin","Rogue","Priest","Mage","Warlock"]},"Tauren":{"cls":["Warrior","Hunter","Shaman","Druid"]},"Troll":{"cls":["Warrior","Hunter","Rogue","Priest","Shaman","Mage","Warlock"]},"Windshaper Skyborne":{"cls":["Warrior","Hunter","Rogue","Shaman","Druid"]}};
+/* level 63 boss, auto-attacks: mythicsim-forever-engine's table, unconfirmed for Forever */
+const BOSS={"miss":8,"dwMiss":19,"dodge":6.5,"parry":14,"glanceChance":40,"glanceDamage":65,"critLoss":4.8,"hitLoss":1};
 /* buffs: Classic values, unconfirmed for Forever; same group = don't stack */
 const BUFFS=[{"id":"bs","name":"Battle Shout","kind":"party","eff":{"ap":193},"who":"Warrior"},{"id":"bom","name":"Blessing of Might","kind":"party","eff":{"ap":185},"who":"Paladin"},{"id":"bok","name":"Blessing of Kings","kind":"party","eff":{"statPct":10},"who":"Paladin"},{"id":"motw","name":"Mark of the Wild","kind":"party","eff":{"str":12,"agi":12,"sta":12,"armor":285},"who":"Druid"},{"id":"lotp","name":"Leader of the Pack","kind":"party","eff":{"crit":3},"who":"Feral Druid"},{"id":"tsa","name":"Trueshot Aura","kind":"party","eff":{"ap":100,"rap":100},"who":"Marksmanship Hunter"},{"id":"soe","name":"Strength of Earth Totem","kind":"party","eff":{"str":77},"who":"Shaman"},{"id":"goa","name":"Grace of Air Totem","kind":"party","eff":{"agi":77},"who":"Shaman"},{"id":"rc","name":"Rallying Cry of the Dragonslayer","kind":"world","eff":{"ap":140,"rap":140,"crit":5}},{"id":"ss","name":"Songflower Serenade","kind":"world","eff":{"str":15,"agi":15,"sta":15,"crit":5}},{"id":"soz","name":"Spirit of Zandalar","kind":"world","eff":{"statPct":15}},{"id":"wcb","name":"Warchief’s Blessing","kind":"world","eff":{"haste":15}},{"id":"fengus","name":"Fengus’ Ferocity","kind":"world","eff":{"ap":200}},{"id":"mongoose","name":"Elixir of the Mongoose","kind":"consumable","eff":{"agi":25,"crit":2}},{"id":"giants","name":"Elixir of Giants","kind":"consumable","eff":{"str":25},"group":"str-elixir"},{"id":"jujupower","name":"Juju Power","kind":"consumable","eff":{"str":30},"group":"str-elixir"},{"id":"jujumight","name":"Juju Might","kind":"consumable","eff":{"ap":40,"rap":40},"group":"ap-food"},{"id":"firewater","name":"Winterfall Firewater","kind":"consumable","eff":{"ap":35},"group":"ap-food"},{"id":"roids","name":"R.O.I.D.S.","kind":"consumable","eff":{"str":25},"group":"blasted"},{"id":"scorpok","name":"Ground Scorpok Assay","kind":"consumable","eff":{"agi":25},"group":"blasted"},{"id":"dumplings","name":"Smoked Desert Dumplings","kind":"consumable","eff":{"str":20},"group":"food"},{"id":"squid","name":"Grilled Squid","kind":"consumable","eff":{"agi":10},"group":"food"}];
 /* END GENERATED DATA */
@@ -560,6 +564,33 @@ $('btnLink').addEventListener('click',async()=>{
 $('btnReset').addEventListener('click',()=>{S=JSON.parse(JSON.stringify(DEF));syncInputs();renderItems();renderGearBar();calc();$('linkNote').textContent='Reset to the default build.'});
 window.addEventListener('hashchange',()=>{if(fromHash()){syncInputs();calc()}});
 
+/* ---------- report an item problem ---------- */
+const REPO='https://github.com/j-boatman/zugzugmath/issues/new';
+/* Where a picked item's numbers came from. Blizzard's own data is the reference; the other lists only fill what it lacks. */
+function srcNote(it){
+  if(it.edited)return it.src?'edited by hand after picking':'';
+  const x=String(it.src||'');if(!x)return '';
+  const other=[x.includes('m')&&'ForeverGearDatabase',x.includes('f')&&'Foreverbot'].filter(Boolean).join(' and ');
+  if(!x.includes('b'))return `not in Blizzard's data, from ${other}`;
+  return other?`Blizzard's data, gaps filled from ${other}`:"Blizzard's data";
+}
+function itemText(it){return ST.filter(([s])=>n(it[s])).map(([s,l])=>`${l} ${n(it[s])}`).join(', ')||'(no stats entered)'}
+function reportUrl(template,it,title){
+  const sp=S.cls?specOf():null,ver=(document.querySelector('.ver .key')?.textContent||'').trim();
+  const q=new URLSearchParams({template,title:`${template==='item-missing.yml'?'Missing item':'Item data'}: ${title||'unnamed item'}`.slice(0,120),
+    item:((it.name||'')+(it.id?` (${it.id})`:'')).slice(0,100),context:`${S.race||'?'} ${sp?sp.name+' ':''}${S.cls||''}, ${ver}`.slice(0,200)});
+  if(template==='item-error.yml')q.set('shown',`${it.name||'unnamed item'}${it.id?' (item '+it.id+')':''}: ${itemText(it)}. Source: ${srcNote(it)||'typed by hand'}.`.slice(0,800));
+  return `${REPO}?${q}`;
+}
+function updateReports(){
+  const a=S.items.a||{},b=S.items.b||{};
+  // The report is about the item you last touched; the page names it, and the form lets the reader fix that.
+  const it=lastItem==='a'?a:b,nm=it.name||(lastItem==='a'?'Equipped item':'New item');
+  const err=$('rptErr'),miss=$('rptMiss');if(!err||!miss)return;
+  err.href=reportUrl('item-error.yml',it,it.name);err.textContent=`Report wrong data for ${it.name?'"'+it.name+'"':nm.toLowerCase()}`;
+  miss.href=reportUrl('item-missing.yml',{name:it.name||''},it.name);
+  document.querySelectorAll('.item').forEach(box=>{const t=srcNote(S.items[box.dataset.item]||{}),e=box.querySelector('.srcn');if(e){e.textContent=t?'Data: '+t+'.':'';e.hidden=!t}});
+}
 /* ---------- item compare ---------- */
 const ST=[['str','Strength'],['agi','Agility'],['sta','Stamina'],['int','Intellect'],['spi','Spirit'],['ap','Attack Power'],['crit','Crit %'],['hit','Hit %'],['sp','Spell Power'],['hp','Healing Power'],['mp5','Mana per 5'],['armor','Armor'],['def','Defense'],['dodge','Dodge %'],['block','Block Value'],['wdps','Weapon DPS']];
 let sample=null,canImg=false,lastItem='b';
@@ -569,8 +600,9 @@ function renderItems(){
     box.querySelectorAll('.drop,.nm,.sg,.srch').forEach(e=>e.remove());
     box.insertAdjacentHTML('beforeend',`<div class="srch"><label class="f">Find an item by name<input type="search" data-q autocomplete="off" spellcheck="false" maxlength="40" placeholder="Type at least 2 letters"></label><ul class="hits" aria-live="polite"></ul><p class="note" data-qn aria-live="polite"></p></div><div class="drop" data-k="${k}"><span class="dz">Drop or paste a tooltip screenshot here</span><div class="btns" style="justify-content:center"><button type="button" class="pick">Choose screenshot</button><button type="button" class="clr">Clear</button></div><input type="file" accept="image/*" hidden><span class="st" aria-live="polite"></span></div>
     <label class="f nm" style="margin-bottom:10px">Item name<input type="text" data-s="name" autocomplete="off"></label>
+    <p class="note srcn" hidden></p>
     <div class="sg">${ST.map(([s,l])=>`<label class="f">${l}<input type="number" step="any" inputmode="decimal" data-s="${s}"></label>`).join('')}</div>`);
-    box.querySelectorAll('input[data-s]').forEach(inp=>{inp.value=it[inp.dataset.s]??'';inp.addEventListener('input',()=>{it[inp.dataset.s]=inp.value;lastItem=k;compare();save()});inp.addEventListener('focus',()=>lastItem=k)});
+    box.querySelectorAll('input[data-s]').forEach(inp=>{inp.value=it[inp.dataset.s]??'';inp.addEventListener('input',()=>{it[inp.dataset.s]=inp.value;if(it.src)it.edited=true;lastItem=k;compare();save()});inp.addEventListener('focus',()=>lastItem=k)});
     wireSearch(box,k);
     const drop=box.querySelector('.drop'),file=drop.querySelector('input[type=file]');
     drop.querySelector('.pick').addEventListener('click',()=>{lastItem=k;file.click()});
@@ -683,7 +715,9 @@ function recToItem(r){
   const gaps=[];
   if(WPN.includes(r.slot)&&!(r.wdps>0))gaps.push('weapon DPS');
   if(ARM.includes(r.cls)&&!(r.armor>0))gaps.push('Armor');
-  return toCard(r.n,Object.entries(r.stats||{}).map(([type,value])=>({type,value})),r.armor,r.wdps,r.fx,r.pct,gaps);
+  const c=toCard(r.n,Object.entries(r.stats||{}).map(([type,value])=>({type,value})),r.armor,r.wdps,r.fx,r.pct,gaps);
+  c.it.id=r.id;c.it.src=r.src||''; // kept for item reports and the source line
+  return c;
 }
 function renderGearBar(){
   const A=S.arm,gear=A&&A.gear&&A.gear.filter(g=>g.name);
@@ -706,7 +740,7 @@ function withItem(d,cls,a,b,slot){
   st.attackPower=n(st.attackPower)+dd.str*(c.str||0)+dd.agi*(c.agiAP||0)+dd.ap;
   st.rangedAttackPower=n(st.rangedAttackPower)+dd.agi*(cls==='Hunter'?2:0)+dd.ap;
   const dc=(c.agiCrit?dd.agi/c.agiCrit:0)+dd.crit;
-  st.meleeCrit=n(st.meleeCrit)+dc;st.rangedCrit=n(st.rangedCrit)+dc;st.meleeHit=n(st.meleeHit)+dd.hit;
+  st.meleeCrit=n(st.meleeCrit)+dc;st.rangedCrit=n(st.rangedCrit)+dc;st.meleeHit=n(st.meleeHit)+dd.hit;if(st.rangedHit!=null)st.rangedHit=n(st.rangedHit)+dd.hit;if(st.offHandHit!=null)st.offHandHit=n(st.offHandHit)+dd.hit;
   let gear=(d.gear||[]).map(g=>Object.assign({},g));
   if(n(a.wdps)||n(b.wdps)){
     const sl=['MAIN_HAND','OFF_HAND','RANGED'].includes(slot)?slot:(cls==='Hunter'?'RANGED':'MAIN_HAND');
@@ -726,6 +760,7 @@ function gearSwap(sp,a,b){
 }
 
 function compare(){
+  updateReports();
   const sp=specOf(),D=n(S.D),A=n(S.A),a=S.items.a||{},b=S.items.b||{};
   const dd={};for(const [s] of ST)dd[s]=n(b[s])-n(a[s]);
   const any=ST.some(([s])=>n(a[s])||n(b[s]));
@@ -828,7 +863,7 @@ function renderDamage(){
       for(const [a,b] of M.base.parts)rows.push(['\u2013 '+a+' ('+r(M.base.gear[a]||0,1)+' weapon DPS)',r(b,1)]);
       for(const [id,v] of M.each)rows.push([BUFFS.find(b=>b.id===id).name,sg(v,1)]);
       if(ids.length)rows.push(['Buffs together',sg(M.total-M.base.dps,1)]);
-      note='Auto-attack only: abilities and talents come next. Each buff shows what removing it would cost, so the lines can add to a little less than the total.';
+      note='Auto-attack only, against a level 63 boss: abilities come next. Boss dodge, parry, glancing blows and lost crit are unconfirmed for Forever. '+(M.base.parry?'Includes parry, for attacking from the front. ':'')+(M.base.noSheet?'Talent damage bonuses, scopes and haste aren\u2019t counted. ':'')+(M.base.noAmmo?'Ammo damage isn\u2019t counted. ':'')+'Each buff shows what removing it would cost, so the lines may not add up exactly to the total.';
     }
   }
   $('dmgTot').textContent=tot;$('dmgNote').textContent=note;
@@ -839,27 +874,65 @@ function renderDamage(){
 const ARMORY='https://zugzugmath-armory.zugzugmath.workers.dev';
 const canArmory=['j-boatman.github.io','localhost','127.0.0.1'].includes(location.hostname);
 $(canArmory?'arm':'armOff').hidden=false;
-/* White-hit DPS from armory data: (weapon DPS + AP/14) x crit x hit vs a level 63 boss.
-   Abilities, talents, buffs, glancing blows and boss dodge are left out. Returns null when gear can't say. */
-const MISS=8,DW_MISS=19; // melee miss vs level 63: low end of the 8-9% cap; dual-wield white hits miss 19% more
+/* Auto-attack DPS against a level 63 boss: weapon damage x the attack table (BOSS) x haste procs.
+   Weapon damage is scaled to Blizzard's own character-sheet damage, which already holds passive
+   talents, enchants, scopes and melee haste. Cooldowns and situational procs are left out. */
+const ammoOf=g=>n(g&&(g.ammoDps??g.weapon?.min)); // ammo's "adds X damage per second"
+/* One roll per swing: miss, dodge, parry (from the front), glancing, crit or hit. */
+function attackTable(hit,crit,dw,ranged,expertise,front){
+  const less=v=>ranged?0:Math.max(0,v-Math.max(0,n(expertise)));
+  const miss=Math.max(0,BOSS.miss+(dw?BOSS.dwMiss:0)-Math.max(0,n(hit)-BOSS.hitLoss));
+  const dodge=less(BOSS.dodge),parry=front?less(BOSS.parry):0,glance=ranged?0:BOSS.glanceChance;
+  const landed=Math.min(Math.max(0,n(crit)-BOSS.critLoss),Math.max(0,100-miss-dodge-parry-glance));
+  return {miss,dodge,parry,crit:landed,land:100-miss-dodge-parry,f:(100-miss-dodge-parry-glance*(1-BOSS.glanceDamage/100)+landed)/100};
+}
+/* Sheet damage over bare weapon + AP damage; 1 when the armory sends none or it looks wrong. */
+const sheetRatio=(sheet,bare)=>{const k=n(sheet)/bare;return k>0.8&&k<3?k:1};
+/* Talents that add swings, read from Blizzard's talent text for the rank taken. */
+function procsOf(d,weaponType){
+  if(d.procs)return d.procs;
+  const p={};
+  for(const t of d.talents||[]){
+    const text=String(t.text||'').replace(/\s+/g,' ');
+    const fl=t.name==='Flurry'&&text.match(/attack speed by (\d+)% for your next (\d+) swings/);
+    if(fl)p.flurry={speed:+fl[1],swings:+fl[2]};
+    for(const m of text.matchAll(/([A-Z][A-Za-z/]+): Your successful melee attacks have a (\d+)% chance to trigger an extra attack/g))
+      if(m[1].split('/').includes(weaponType))p.extra={chance:+m[2],name:t.name};
+  }
+  return p;
+}
 function armoryDps(d,sp,cls){
   const st=d.stats||{},gear=d.gear||[];
   const w=slot=>gear.find(g=>g.slot===slot&&g.weaponDps>0);
-  const pct=x=>Math.max(0,n(x))/100;
-  if(sp.role==='c'||sp.role==='h')return {why:(sp.role==='h'?'Healing':'Spell damage')+' depends on your spells, so the armory can’t give it.'};
-  if(cls==='Druid')return {why:'Cat and Bear Form damage doesn’t come from your weapon, so the armory can’t give it.'};
+  if(sp.role==='c'||sp.role==='h')return {why:(sp.role==='h'?'Healing':'Spell damage')+' depends on your spells, so the armory can\u2019t give it.'};
+  if(cls==='Druid')return {why:'Cat and Bear Form damage doesn\u2019t come from your weapon, so the armory can\u2019t give it.'};
   if(cls==='Hunter'){
     const rg=w('RANGED');if(!rg)return {why:'No ranged weapon on the armory.'};
-    const ap=n(st.rangedAttackPower),base=rg.weaponDps+ap/14;
-    const hit=1-Math.max(0,MISS/100-pct(st.meleeHit)),crit=1+pct(st.rangedCrit);
-    return {dps:base*crit*hit,parts:[['Ranged',base*crit*hit]],gear:{Ranged:rg.weaponDps},ap,crit:n(st.rangedCrit),hitPct:n(st.meleeHit),miss:Math.max(0,MISS-n(st.meleeHit))};
+    const ammo=ammoOf(gear.find(g=>g.slot==='AMMO')),ap=n(st.rangedAttackPower),ap0=n(st.sheetRAP??ap);
+    const hit=st.rangedHit??st.meleeHit,speed=n(rg.speed??rg.weapon?.speed);
+    const sheet=speed&&st.ranged?(n(st.ranged.min)+n(st.ranged.max))/2/speed:0;
+    const k=d.k?.ranged??sheetRatio(sheet,rg.weaponDps+ammo+ap0/14),haste=Math.max(0,n(st.rangedHaste));
+    const t=attackTable(hit,st.rangedCrit,false,true),v=(rg.weaponDps+ammo+ap/14)*k*t.f*(1+haste/100);
+    return {dps:v,parts:[['Ranged',v]],gear:{Ranged:rg.weaponDps},ks:{ranged:k},ap,ammo,haste,crit:n(st.rangedCrit),hitPct:n(hit),miss:t.miss,dodge:0,parry:0,noAmmo:!ammo,noSheet:!sheet,procs:[]};
   }
   const mh=w('MAIN_HAND');if(!mh)return {why:'No weapon on the armory.'};
-  const oh=w('OFF_HAND'),ap=n(st.attackPower),hitPct=n(st.meleeHit);
-  const miss=Math.max(0,MISS+(oh?DW_MISS:0)-hitPct),crit=1+pct(st.meleeCrit),f=crit*(1-miss/100);
-  const parts=[['Main hand',(mh.weaponDps+ap/14)*f]];
-  if(oh)parts.push(['Off hand',0.5*(oh.weaponDps+ap/14)*f]); // off hand does half damage
-  return {dps:parts.reduce((t,x)=>t+x[1],0),parts,gear:{'Main hand':mh.weaponDps,'Off hand':oh?oh.weaponDps:0},ap,crit:n(st.meleeCrit),hitPct,miss};
+  const oh=w('OFF_HAND'),ap=n(st.attackPower),ap0=n(st.sheetAP??ap),front=sp.role==='t';
+  const procs=procsOf(d,mh.subclass),names=[];
+  const t=attackTable(st.meleeHit,st.meleeCrit,!!oh,false,st.expertise,front);
+  let haste=1;
+  if(procs.flurry){const h=procs.flurry.speed/100,up=1-Math.pow(1-t.crit/100,procs.flurry.swings);
+    haste=1/(1-up*h/(1+h));names.push('Flurry')} // up = share of swings that are sped up
+  let extra=1;
+  if(procs.extra){extra=1+procs.extra.chance/100*t.land/100;names.push(procs.extra.name)}
+  const km=d.k?.main??sheetRatio(st.mainHand?.dps,mh.weaponDps+ap0/14),main=(mh.weaponDps+ap/14)*km,ks={main:km};
+  const parts=[['Main hand',main*t.f*haste*extra]];
+  if(oh){
+    const o=attackTable(st.offHandHit??st.meleeHit,st.meleeCrit,true,false,st.offHandExpertise??st.expertise,front);
+    const ko=d.k?.off??sheetRatio(st.offHand?.dps,0.5*(oh.weaponDps+ap0/14)),off=0.5*(oh.weaponDps+ap/14)*ko; // half damage before talents
+    ks.off=ko;
+    parts.push(['Off hand',off*o.f*haste]);
+  }
+  return {dps:parts.reduce((t,x)=>t+x[1],0),parts,gear:{'Main hand':mh.weaponDps,'Off hand':oh?oh.weaponDps:0},ks,ap,crit:n(st.meleeCrit),hitPct:n(st.meleeHit),miss:t.miss,dodge:t.dodge,parry:t.parry,noSheet:!n(st.mainHand?.dps),procs:names};
 }
 $('armName').value=S.armName||'';$('armReg').value=S.armReg||'us';
 function armSay(t,bad){const el=$('armNote');el.textContent=t;el.classList.toggle('bad',!!bad)}
@@ -891,14 +964,19 @@ $('arm').addEventListener('submit',async e=>{
     if(String(st.powerType).toLowerCase()==='mana'&&st.power>0)S.M=st.power;
     if(st.armor>0)S.A=st.armor;
     if(st.defense>0)S.Def=st.defense;
-    S.arm={cls,stats:d.stats||{},gear:(d.gear||[]).map(g=>({slot:g.slot,name:g.name,weaponDps:g.weaponDps>0?g.weaponDps:0,armor:g.armor,stats:(g.stats||[]).map(x=>({type:x.type,value:x.value}))}))};S.cmpSlot='';
+    S.arm={cls,stats:d.stats||{},procs:procsOf(d,(d.gear||[]).find(g=>g.slot==='MAIN_HAND')?.subclass),
+      gear:(d.gear||[]).map(g=>({slot:g.slot,name:g.name,weaponDps:g.weaponDps>0?g.weaponDps:0,armor:g.armor,subclass:g.subclass,speed:g.weapon?.speed,ammoDps:g.slot==='AMMO'?ammoOf(g):undefined,stats:(g.stats||[]).map(x=>({type:x.type,value:x.value}))}))};S.cmpSlot='';
     const est=armoryDps(d,specOf(),cls);let dpsMsg;
+    if(est.ks)S.arm.k=est.ks; /* sheet damage over bare weapon damage, fixed to the gear you looked up so a swap keeps your talents */
     if(est.dps>0){
       const v=Math.round(est.dps),own=S.Dsrc==='you'&&n(S.D)>0;
-      const how=est.parts.map(([a,b])=>a+' '+r(b,1)).join(' + ')+', with '+r(est.ap,0)+' AP, '+r(est.crit,2)+'% crit and '+r(est.miss,1)+'% miss vs a level 63 boss';
+      const how=est.parts.map(([a,b])=>a+' '+r(b,1)).join(' + ')+', with '+r(est.ap,0)+' AP'+(est.ammo?', '+r(est.ammo,1)+' ammo DPS':'')+', '+r(est.crit,2)+'% crit and '+r(est.miss,1)+'% miss'
+        +(est.dodge?', '+r(est.dodge,1)+'% dodged':'')+(est.parry?', '+r(est.parry,1)+'% parried':'')+(est.haste?', '+r(est.haste,1)+'% haste':'')
+        +(est.procs.length?', '+est.procs.join(' and '):'')+' against a level 63 boss'
+        +(est.noSheet?'; talent damage bonuses'+(est.noAmmo?', ammo':'')+' and haste not counted':'');
       if(!own){S.D=v;S.Dsrc='armory'}
-      dpsMsg=' Auto-attack DPS from your gear: about '+v+' ('+how+'). Abilities, talents and buffs add more, so '
-        +(own?'your own DPS of '+r(n(S.D),0)+' is kept.':'use your meter’s number if you have one.');
+      dpsMsg=' Auto-attack DPS from your gear: about '+v+' ('+how+'). Abilities and buffs add more, so '
+        +(own?'your own DPS of '+r(n(S.D),0)+' is kept.':'use your meter\u2019s number if you have one.');
     }else{if(S.Dsrc==='armory'){S.D=DEF.D;S.Dsrc=''}dpsMsg=' '+est.why+' Enter your '+(specOf().role==='h'?'HPS':'DPS')+' yourself.'}
     syncInputs();calc();renderGearBar();compare();save();
     const who=[d.name,d.surname].filter(Boolean).join(' ');

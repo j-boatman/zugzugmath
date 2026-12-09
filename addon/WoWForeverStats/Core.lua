@@ -102,6 +102,11 @@ local function itemStats(link)
   for k, names in pairs(KEYS) do
     for _, n in ipairs(names) do out[k] = out[k] + (raw[n] or 0) end
   end
+  -- crit, hit and dodge on items are ratings; the maths below uses percents (10, 14 and 12 per 1%)
+  local r = D.rules
+  out.crit = out.crit / r.critRatingPerPct
+  out.hit = out.hit / r.hitRatingPerPct
+  out.dodge = out.dodge / r.dodgeRatingPerPct
   return out
 end
 

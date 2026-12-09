@@ -1,0 +1,1589 @@
+{
+ "buffs": [
+  "bs",
+  "bom",
+  "bok",
+  "motw",
+  "rc",
+  "mongoose",
+  "wcb"
+ ],
+ "cases": [
+  {
+   "id": "C01",
+   "level": 33,
+   "race": "Tauren",
+   "class": "Warrior",
+   "spec": "Protection",
+   "role": "t",
+   "stats": {
+    "strength": 117,
+    "agility": 51,
+    "attackPower": 329,
+    "rangedAttackPower": 131,
+    "meleeCrit": 4.31,
+    "rangedCrit": 2.51,
+    "meleeHit": 0.4,
+    "rangedHit": 0.4,
+    "offHandHit": 0.4,
+    "expertise": 0,
+    "offHandExpertise": 0,
+    "meleeHaste": 0,
+    "rangedHaste": 0,
+    "mainHand": {
+     "min": 101.5,
+     "max": 135.5,
+     "speed": 2.7,
+     "dps": 43.9
+    },
+    "offHand": {
+     "min": 0,
+     "max": 0,
+     "speed": 2,
+     "dps": 0
+    },
+    "ranged": {
+     "min": 89.2,
+     "max": 122.2
+    }
+   },
+   "gear": [
+    {
+     "slot": "MAIN_HAND",
+     "weaponDps": 20.4,
+     "subclass": "Sword",
+     "weapon": {
+      "min": 38,
+      "speed": 2.7
+     },
+     "speed": 2.7
+    },
+    {
+     "slot": "OFF_HAND",
+     "weaponDps": null,
+     "subclass": "Shield",
+     "weapon": null,
+     "speed": null
+    },
+    {
+     "slot": "RANGED",
+     "weaponDps": 18.6,
+     "subclass": "Gun",
+     "weapon": {
+      "min": 36,
+      "speed": 2.8
+     },
+     "speed": 2.8
+    },
+    {
+     "slot": "AMMO",
+     "weaponDps": null,
+     "subclass": "Bullet",
+     "weapon": {
+      "min": 9,
+      "speed": null
+     },
+     "speed": null
+    }
+   ],
+   "talents": [],
+   "refusal": null,
+   "expected": 25.24,
+   "expectedBuffed": 64.39,
+   "withoutSheet": 25.24,
+   "pageShowed": "25.2 DPS",
+   "pageShowedBuffed": "64.4 DPS"
+  },
+  {
+   "id": "C02",
+   "level": 60,
+   "race": "Tauren",
+   "class": "Warrior",
+   "spec": "Fury",
+   "role": "p",
+   "stats": {
+    "strength": 232,
+    "agility": 130,
+    "attackPower": 756,
+    "rangedAttackPower": 432,
+    "meleeCrit": 19.5,
+    "rangedCrit": 11.3,
+    "meleeHit": 9.2,
+    "rangedHit": 9.2,
+    "offHandHit": 19.2,
+    "expertise": 0,
+    "offHandExpertise": 0,
+    "meleeHaste": 0,
+    "rangedHaste": 0,
+    "mainHand": {
+     "min": 227.2,
+     "max": 293.2,
+     "speed": 2.8,
+     "dps": 92.9
+    },
+    "offHand": {
+     "min": 128.1,
+     "max": 166.3,
+     "speed": 2.5,
+     "dps": 58.9
+    },
+    "ranged": {
+     "min": 101.7,
+     "max": 137.7
+    }
+   },
+   "gear": [
+    {
+     "slot": "MAIN_HAND",
+     "weaponDps": 38.9,
+     "subclass": "Axe",
+     "weapon": {
+      "min": 76,
+      "speed": 2.8
+     },
+     "speed": 2.8
+    },
+    {
+     "slot": "OFF_HAND",
+     "weaponDps": 40.2,
+     "subclass": "Mace",
+     "weapon": {
+      "min": 70,
+      "speed": 2.5
+     },
+     "speed": 2.5
+    },
+    {
+     "slot": "RANGED",
+     "weaponDps": 29,
+     "subclass": "Thrown",
+     "weapon": {
+      "min": 40,
+      "speed": 2
+     },
+     "speed": 2
+    },
+    {
+     "slot": "AMMO",
+     "weaponDps": null,
+     "subclass": "Bullet",
+     "weapon": {
+      "min": 9,
+      "speed": null
+     },
+     "speed": null
+    }
+   ],
+   "talents": [
+    {
+     "name": "Flurry",
+     "rank": 3,
+     "text": "Increases your melee attack speed by 30% for your next 3 swings after dealing a melee critical strike."
+    }
+   ],
+   "refusal": null,
+   "expected": 131.89,
+   "expectedBuffed": 259.44,
+   "withoutSheet": 115.69,
+   "pageShowed": "131.9 DPS",
+   "pageShowedBuffed": "259.4 DPS"
+  },
+  {
+   "id": "C03",
+   "level": 60,
+   "race": "Tauren",
+   "class": "Warrior",
+   "spec": "Protection",
+   "role": "t",
+   "stats": {
+    "strength": 198,
+    "agility": 111,
+    "attackPower": 618,
+    "rangedAttackPower": 324,
+    "meleeCrit": 10.55,
+    "rangedCrit": 0,
+    "meleeHit": 3.3,
+    "rangedHit": 3.3,
+    "offHandHit": 3.3,
+    "expertise": 0,
+    "offHandExpertise": 0,
+    "meleeHaste": 0,
+    "rangedHaste": 0,
+    "mainHand": {
+     "min": 142.4,
+     "max": 190.8,
+     "speed": 1.8,
+     "dps": 92.6
+    },
+    "offHand": {
+     "min": 0,
+     "max": 0,
+     "speed": 2,
+     "dps": 0
+    },
+    "ranged": {
+     "min": 203.1,
+     "max": 264.6
+    }
+   },
+   "gear": [
+    {
+     "slot": "MAIN_HAND",
+     "weaponDps": 40,
+     "subclass": "Sword",
+     "weapon": {
+      "min": 50,
+      "speed": 1.8
+     },
+     "speed": 1.8
+    },
+    {
+     "slot": "OFF_HAND",
+     "weaponDps": null,
+     "subclass": "Shield",
+     "weapon": null,
+     "speed": null
+    },
+    {
+     "slot": "RANGED",
+     "weaponDps": 31.2,
+     "subclass": "Gun",
+     "weapon": {
+      "min": 63,
+      "speed": 2.9
+     },
+     "speed": 2.9
+    },
+    {
+     "slot": "AMMO",
+     "weaponDps": null,
+     "subclass": "Bullet",
+     "weapon": {
+      "min": 20,
+      "speed": null
+     },
+     "speed": null
+    }
+   ],
+   "talents": [],
+   "refusal": null,
+   "expected": 60.7,
+   "expectedBuffed": 119.69,
+   "withoutSheet": 55.16,
+   "pageShowed": "60.7 DPS",
+   "pageShowedBuffed": "119.7 DPS"
+  },
+  {
+   "id": "C04",
+   "level": 60,
+   "race": "Orc",
+   "class": "Warrior",
+   "spec": "Protection",
+   "role": "t",
+   "stats": {
+    "strength": 250,
+    "agility": 115,
+    "attackPower": 706,
+    "rangedAttackPower": 316,
+    "meleeCrit": 10.75,
+    "rangedCrit": 4.11,
+    "meleeHit": 3.2,
+    "rangedHit": 3.2,
+    "offHandHit": 3.2,
+    "expertise": 0,
+    "offHandExpertise": 0,
+    "meleeHaste": 0,
+    "rangedHaste": 0,
+    "mainHand": {
+     "min": 196.9,
+     "max": 257.4,
+     "speed": 2.3,
+     "dps": 98.8
+    },
+    "offHand": {
+     "min": 0,
+     "max": 0,
+     "speed": 2,
+     "dps": 0
+    },
+    "ranged": {
+     "min": 93.7,
+     "max": 133.3
+    }
+   },
+   "gear": [
+    {
+     "slot": "MAIN_HAND",
+     "weaponDps": 39.3,
+     "subclass": "Sword",
+     "weapon": {
+      "min": 63,
+      "speed": 2.3
+     },
+     "speed": 2.3
+    },
+    {
+     "slot": "OFF_HAND",
+     "weaponDps": null,
+     "subclass": "Shield",
+     "weapon": null,
+     "speed": null
+    },
+    {
+     "slot": "RANGED",
+     "weaponDps": 29,
+     "subclass": "Thrown",
+     "weapon": {
+      "min": 40,
+      "speed": 2
+     },
+     "speed": 2
+    },
+    {
+     "slot": "AMMO",
+     "weaponDps": null,
+     "subclass": "Arrow",
+     "weapon": {
+      "min": 11,
+      "speed": null
+     },
+     "speed": null
+    }
+   ],
+   "talents": [],
+   "refusal": null,
+   "expected": 64.86,
+   "expectedBuffed": 125.97,
+   "withoutSheet": 58.91,
+   "pageShowed": "64.9 DPS",
+   "pageShowedBuffed": "126 DPS"
+  },
+  {
+   "id": "C05",
+   "level": 60,
+   "race": "Orc",
+   "class": "Hunter",
+   "spec": "Beast Mastery",
+   "role": "p",
+   "stats": {
+    "strength": 75,
+    "agility": 244,
+    "attackPower": 658,
+    "rangedAttackPower": 846,
+    "meleeCrit": 10.25,
+    "rangedCrit": 10.61,
+    "meleeHit": 1.7,
+    "rangedHit": 1.7,
+    "offHandHit": 1.7,
+    "expertise": 0,
+    "offHandExpertise": 0,
+    "meleeHaste": 0,
+    "rangedHaste": 13,
+    "mainHand": {
+     "min": 256.7,
+     "max": 313.7,
+     "speed": 3.1,
+     "dps": 92
+    },
+    "offHand": {
+     "min": 47.5,
+     "max": 47.5,
+     "speed": 2,
+     "dps": 23.8
+    },
+    "ranged": {
+     "min": 231.1,
+     "max": 273.1
+    }
+   },
+   "gear": [
+    {
+     "slot": "MAIN_HAND",
+     "weaponDps": 45,
+     "subclass": "Polearm",
+     "weapon": {
+      "min": 111,
+      "speed": 3.1
+     },
+     "speed": 3.1
+    },
+    {
+     "slot": "RANGED",
+     "weaponDps": 27.4,
+     "subclass": "Gun",
+     "weapon": {
+      "min": 48,
+      "speed": 2.5
+     },
+     "speed": 2.5
+    },
+    {
+     "slot": "AMMO",
+     "weaponDps": null,
+     "subclass": "Bullet",
+     "weapon": {
+      "min": 13,
+      "speed": null
+     },
+     "speed": null
+    }
+   ],
+   "talents": [],
+   "refusal": null,
+   "expected": 112.25,
+   "expectedBuffed": 166.64,
+   "withoutSheet": 99.33,
+   "pageShowed": "112.3 DPS",
+   "pageShowedBuffed": "166.6 DPS"
+  },
+  {
+   "id": "C06",
+   "level": 60,
+   "race": "Tauren",
+   "class": "Hunter",
+   "spec": "Survival",
+   "role": "p",
+   "stats": {
+    "strength": 85,
+    "agility": 218,
+    "attackPower": 641,
+    "rangedAttackPower": 774,
+    "meleeCrit": 16.12,
+    "rangedCrit": 15.64,
+    "meleeHit": 8,
+    "rangedHit": 8,
+    "offHandHit": 8,
+    "expertise": 0.5,
+    "offHandExpertise": 0.5,
+    "meleeHaste": 0,
+    "rangedHaste": 0,
+    "mainHand": {
+     "min": 194.6,
+     "max": 255.6,
+     "speed": 2.7,
+     "dps": 83.4
+    },
+    "offHand": {
+     "min": 72.4,
+     "max": 96.4,
+     "speed": 1.3,
+     "dps": 64.9
+    },
+    "ranged": {
+     "min": 281.4,
+     "max": 341.4
+    }
+   },
+   "gear": [
+    {
+     "slot": "MAIN_HAND",
+     "weaponDps": 37.6,
+     "subclass": "Sword",
+     "weapon": {
+      "min": 71,
+      "speed": 2.7
+     },
+     "speed": 2.7
+    },
+    {
+     "slot": "OFF_HAND",
+     "weaponDps": 40.8,
+     "subclass": "Dagger",
+     "weapon": {
+      "min": 37,
+      "speed": 1.3
+     },
+     "speed": 1.3
+    },
+    {
+     "slot": "RANGED",
+     "weaponDps": 32.3,
+     "subclass": "Gun",
+     "weapon": {
+      "min": 70,
+      "speed": 3.1
+     },
+     "speed": 3.1
+    },
+    {
+     "slot": "AMMO",
+     "weaponDps": null,
+     "subclass": "Bullet",
+     "weapon": {
+      "min": 13,
+      "speed": null
+     },
+     "speed": null
+    }
+   ],
+   "talents": [],
+   "refusal": null,
+   "expected": 110.34,
+   "expectedBuffed": 161.99,
+   "withoutSheet": 110.48,
+   "pageShowed": "110.3 DPS",
+   "pageShowedBuffed": "162 DPS"
+  },
+  {
+   "id": "C07",
+   "level": 57,
+   "race": "Orc",
+   "class": "Hunter",
+   "spec": "Beast Mastery",
+   "role": "p",
+   "stats": {
+    "strength": 69,
+    "agility": 252,
+    "attackPower": 634,
+    "rangedAttackPower": 817,
+    "meleeCrit": 9.67,
+    "rangedCrit": 11.03,
+    "meleeHit": 0,
+    "rangedHit": 0,
+    "offHandHit": 0,
+    "expertise": 0,
+    "offHandExpertise": 0,
+    "meleeHaste": 0,
+    "rangedHaste": 13,
+    "mainHand": {
+     "min": 251.4,
+     "max": 308.4,
+     "speed": 3.1,
+     "dps": 90.3
+    },
+    "offHand": {
+     "min": 45.8,
+     "max": 45.8,
+     "speed": 2,
+     "dps": 22.9
+    },
+    "ranged": {
+     "min": 298.9,
+     "max": 335.9
+    }
+   },
+   "gear": [
+    {
+     "slot": "MAIN_HAND",
+     "weaponDps": 45,
+     "subclass": "Polearm",
+     "weapon": {
+      "min": 111,
+      "speed": 3.1
+     },
+     "speed": 3.1
+    },
+    {
+     "slot": "RANGED",
+     "weaponDps": 28.9,
+     "subclass": "Crossbow",
+     "weapon": {
+      "min": 71,
+      "speed": 3.1
+     },
+     "speed": 3.1
+    },
+    {
+     "slot": "AMMO",
+     "weaponDps": null,
+     "subclass": "Arrow",
+     "weapon": {
+      "min": 13,
+      "speed": null
+     },
+     "speed": null
+    }
+   ],
+   "talents": [],
+   "refusal": null,
+   "expected": 113.65,
+   "expectedBuffed": 169.1,
+   "withoutSheet": 98.48,
+   "pageShowed": "113.6 DPS",
+   "pageShowedBuffed": "169.1 DPS"
+  },
+  {
+   "id": "C08",
+   "level": 60,
+   "race": "Orc",
+   "class": "Rogue",
+   "spec": "Combat",
+   "role": "p",
+   "stats": {
+    "strength": 87,
+    "agility": 274,
+    "attackPower": 641,
+    "rangedAttackPower": 768,
+    "meleeCrit": 19.45,
+    "rangedCrit": 18.41,
+    "meleeHit": 10.7,
+    "rangedHit": 7.7,
+    "offHandHit": 10.7,
+    "expertise": 2,
+    "offHandExpertise": 2,
+    "meleeHaste": 0,
+    "rangedHaste": 0,
+    "mainHand": {
+     "min": 210.2,
+     "max": 280.2,
+     "speed": 2.8,
+     "dps": 87.6
+    },
+    "offHand": {
+     "min": 107.7,
+     "max": 139.7,
+     "speed": 1.5,
+     "dps": 82.5
+    },
+    "ranged": {
+     "min": 150.7,
+     "max": 186.7
+    }
+   },
+   "gear": [
+    {
+     "slot": "MAIN_HAND",
+     "weaponDps": 41.4,
+     "subclass": "Sword",
+     "weapon": {
+      "min": 81,
+      "speed": 2.8
+     },
+     "speed": 2.8
+    },
+    {
+     "slot": "OFF_HAND",
+     "weaponDps": 35.3,
+     "subclass": "Axe",
+     "weapon": {
+      "min": 37,
+      "speed": 1.5
+     },
+     "speed": 1.5
+    },
+    {
+     "slot": "RANGED",
+     "weaponDps": 29,
+     "subclass": "Thrown",
+     "weapon": {
+      "min": 40,
+      "speed": 2
+     },
+     "speed": 2
+    }
+   ],
+   "talents": [
+    {
+     "name": "Hack and Slash",
+     "rank": 1,
+     "text": "Gives your melee weapon attacks a benefit depending on the weapon.\r\n\r\n    Axe/Sword: Your successful\r\n    melee attacks have a 1% chance\r\n    to trigger an extra attack on the \r\n    target.\r\n\r\n    Dagger/Fist: Increases your\r\n    critical strike chance by 1%.\r\n\r\n    Mace: Your attacks ignore 3% of\r\n    your target's armor."
+    }
+   ],
+   "refusal": null,
+   "expected": 134.66,
+   "expectedBuffed": 262.65,
+   "withoutSheet": 101.25,
+   "pageShowed": "134.7 DPS",
+   "pageShowedBuffed": "262.6 DPS"
+  },
+  {
+   "id": "C09",
+   "level": 57,
+   "race": "Undead",
+   "class": "Rogue",
+   "spec": "Assassination",
+   "role": "p",
+   "stats": {
+    "strength": 93,
+    "agility": 230,
+    "attackPower": 567,
+    "rangedAttackPower": 647,
+    "meleeCrit": 15.42,
+    "rangedCrit": 8.66,
+    "meleeHit": 4,
+    "rangedHit": 1,
+    "offHandHit": 4,
+    "expertise": 0,
+    "offHandExpertise": 0,
+    "meleeHaste": 0,
+    "rangedHaste": 0,
+    "mainHand": {
+     "min": 132,
+     "max": 176,
+     "speed": 2,
+     "dps": 77
+    },
+    "offHand": {
+     "min": 55.9,
+     "max": 74.9,
+     "speed": 1.7,
+     "dps": 38.5
+    },
+    "ranged": {
+     "min": 167.3,
+     "max": 206.3
+    }
+   },
+   "gear": [
+    {
+     "slot": "MAIN_HAND",
+     "weaponDps": 36.5,
+     "subclass": "Dagger",
+     "weapon": {
+      "min": 51,
+      "speed": 2
+     },
+     "speed": 2
+    },
+    {
+     "slot": "OFF_HAND",
+     "weaponDps": 36.5,
+     "subclass": "Dagger",
+     "weapon": {
+      "min": 43,
+      "speed": 1.7
+     },
+     "speed": 1.7
+    },
+    {
+     "slot": "RANGED",
+     "weaponDps": 27.4,
+     "subclass": "Gun",
+     "weapon": {
+      "min": 44,
+      "speed": 2.3
+     },
+     "speed": 2.3
+    },
+    {
+     "slot": "AMMO",
+     "weaponDps": null,
+     "subclass": "Bullet",
+     "weapon": {
+      "min": 7,
+      "speed": null
+     },
+     "speed": null
+    }
+   ],
+   "talents": [],
+   "refusal": null,
+   "expected": 76.37,
+   "expectedBuffed": 156.11,
+   "withoutSheet": 76.37,
+   "pageShowed": "76.4 DPS",
+   "pageShowedBuffed": "156.1 DPS"
+  },
+  {
+   "id": "C10",
+   "level": 54,
+   "race": "Undead",
+   "class": "Rogue",
+   "spec": "Subtlety",
+   "role": "p",
+   "stats": {
+    "strength": 138,
+    "agility": 295,
+    "attackPower": 563,
+    "rangedAttackPower": 666,
+    "meleeCrit": 17.44,
+    "rangedCrit": 16.04,
+    "meleeHit": 0,
+    "rangedHit": 0,
+    "offHandHit": 0,
+    "expertise": 0,
+    "offHandExpertise": 0,
+    "meleeHaste": 0,
+    "rangedHaste": 0,
+    "mainHand": {
+     "min": 111.4,
+     "max": 149.4,
+     "speed": 1.7,
+     "dps": 76.7
+    },
+    "offHand": {
+     "min": 53.7,
+     "max": 71.2,
+     "speed": 1.7,
+     "dps": 36.7
+    },
+    "ranged": {
+     "min": 118.6,
+     "max": 148.6
+    }
+   },
+   "gear": [
+    {
+     "slot": "MAIN_HAND",
+     "weaponDps": 36.5,
+     "subclass": "Dagger",
+     "weapon": {
+      "min": 43,
+      "speed": 1.7
+     },
+     "speed": 1.7
+    },
+    {
+     "slot": "OFF_HAND",
+     "weaponDps": 33.2,
+     "subclass": "Dagger",
+     "weapon": {
+      "min": 39,
+      "speed": 1.7
+     },
+     "speed": 1.7
+    },
+    {
+     "slot": "RANGED",
+     "weaponDps": 26.7,
+     "subclass": "Thrown",
+     "weapon": {
+      "min": 33,
+      "speed": 1.8
+     },
+     "speed": 1.8
+    },
+    {
+     "slot": "AMMO",
+     "weaponDps": null,
+     "subclass": "Bullet",
+     "weapon": {
+      "min": 17,
+      "speed": null
+     },
+     "speed": null
+    }
+   ],
+   "talents": [],
+   "refusal": null,
+   "expected": 73.87,
+   "expectedBuffed": 153.74,
+   "withoutSheet": 73.88,
+   "pageShowed": "73.9 DPS",
+   "pageShowedBuffed": "153.7 DPS"
+  },
+  {
+   "id": "C11",
+   "level": 60,
+   "race": "Windshaper Skyborne",
+   "class": "Shaman",
+   "spec": "Restoration",
+   "role": "h",
+   "stats": {
+    "strength": 84,
+    "agility": 55,
+    "attackPower": 268,
+    "rangedAttackPower": 0,
+    "meleeCrit": 7.93,
+    "rangedCrit": 5,
+    "meleeHit": 5,
+    "rangedHit": 5,
+    "offHandHit": 5,
+    "expertise": 0,
+    "offHandExpertise": 0,
+    "meleeHaste": 2,
+    "rangedHaste": 2,
+    "mainHand": {
+     "min": 57.7,
+     "max": 82.7,
+     "speed": 1.47,
+     "dps": 47.7
+    },
+    "offHand": {
+     "min": 0,
+     "max": 0,
+     "speed": 1.96,
+     "dps": 0
+    },
+    "ranged": {
+     "min": 1,
+     "max": 1
+    }
+   },
+   "gear": [
+    {
+     "slot": "MAIN_HAND",
+     "weaponDps": 27.7,
+     "subclass": "Dagger",
+     "weapon": {
+      "min": 29,
+      "speed": 1.5
+     },
+     "speed": 1.5
+    },
+    {
+     "slot": "OFF_HAND",
+     "weaponDps": null,
+     "subclass": "Shield",
+     "weapon": null,
+     "speed": null
+    },
+    {
+     "slot": "RANGED",
+     "weaponDps": null,
+     "subclass": "Totem",
+     "weapon": null,
+     "speed": null
+    }
+   ],
+   "talents": [],
+   "refusal": "Healing depends on your spells, so the armory can\u2019t give it.",
+   "expected": null,
+   "expectedBuffed": null,
+   "withoutSheet": null,
+   "pageShowed": "\u2014",
+   "pageShowedBuffed": "\u2014"
+  },
+  {
+   "id": "C12",
+   "level": 60,
+   "race": "Windshaper Skyborne",
+   "class": "Shaman",
+   "spec": "Enhancement",
+   "role": "p",
+   "stats": {
+    "strength": 151,
+    "agility": 82,
+    "attackPower": 674,
+    "rangedAttackPower": 102,
+    "meleeCrit": 13.83,
+    "rangedCrit": 8,
+    "meleeHit": 5,
+    "rangedHit": 5,
+    "offHandHit": 5,
+    "expertise": 0,
+    "offHandExpertise": 0,
+    "meleeHaste": 2,
+    "rangedHaste": 2,
+    "mainHand": {
+     "min": 273.4,
+     "max": 338.4,
+     "speed": 2.94,
+     "dps": 104
+    },
+    "offHand": {
+     "min": 48.6,
+     "max": 48.6,
+     "speed": 1.96,
+     "dps": 24.8
+    },
+    "ranged": {
+     "min": 22.9,
+     "max": 22.9
+    }
+   },
+   "gear": [
+    {
+     "slot": "MAIN_HAND",
+     "weaponDps": 53.8,
+     "subclass": "Mace",
+     "weapon": {
+      "min": 129,
+      "speed": 3
+     },
+     "speed": 3
+    },
+    {
+     "slot": "RANGED",
+     "weaponDps": null,
+     "subclass": "Totem",
+     "weapon": null,
+     "speed": null
+    }
+   ],
+   "talents": [
+    {
+     "name": "Flurry",
+     "rank": 5,
+     "text": "Increases your attack speed by 30% for your next 3 swings after dealing a melee critical strike."
+    }
+   ],
+   "refusal": null,
+   "expected": 93.23,
+   "expectedBuffed": 176.28,
+   "withoutSheet": 91.38,
+   "pageShowed": "93.2 DPS",
+   "pageShowedBuffed": "176.3 DPS"
+  },
+  {
+   "id": "C13",
+   "level": 60,
+   "race": "Tauren",
+   "class": "Shaman",
+   "spec": "Enhancement",
+   "role": "p",
+   "stats": {
+    "strength": 145,
+    "agility": 85,
+    "attackPower": 674,
+    "rangedAttackPower": 130,
+    "meleeCrit": 15.02,
+    "rangedCrit": 9,
+    "meleeHit": 10,
+    "rangedHit": 10,
+    "offHandHit": 10,
+    "expertise": 0,
+    "offHandExpertise": 0,
+    "meleeHaste": 0,
+    "rangedHaste": 0,
+    "mainHand": {
+     "min": 325.3,
+     "max": 428.3,
+     "speed": 3.6,
+     "dps": 104.7
+    },
+    "offHand": {
+     "min": 48.6,
+     "max": 48.6,
+     "speed": 2,
+     "dps": 24.3
+    },
+    "ranged": {
+     "min": 34.4,
+     "max": 34.4
+    }
+   },
+   "gear": [
+    {
+     "slot": "MAIN_HAND",
+     "weaponDps": 56.5,
+     "subclass": "Mace",
+     "weapon": {
+      "min": 152,
+      "speed": 3.6
+     },
+     "speed": 3.6
+    },
+    {
+     "slot": "RANGED",
+     "weaponDps": null,
+     "subclass": "Totem",
+     "weapon": null,
+     "speed": null
+    },
+    {
+     "slot": "AMMO",
+     "weaponDps": null,
+     "subclass": "Arrow",
+     "weapon": {
+      "min": 20,
+      "speed": null
+     },
+     "speed": null
+    }
+   ],
+   "talents": [
+    {
+     "name": "Flurry",
+     "rank": 5,
+     "text": "Increases your attack speed by 30% for your next 3 swings after dealing a melee critical strike."
+    }
+   ],
+   "refusal": null,
+   "expected": 100.34,
+   "expectedBuffed": 186.94,
+   "withoutSheet": 100.28,
+   "pageShowed": "100.3 DPS",
+   "pageShowedBuffed": "186.9 DPS"
+  },
+  {
+   "id": "C14",
+   "level": 60,
+   "race": "Undead",
+   "class": "Paladin",
+   "spec": "Holy",
+   "role": "h",
+   "stats": {
+    "strength": 104,
+    "agility": 63,
+    "attackPower": 368,
+    "rangedAttackPower": 0,
+    "meleeCrit": 9.89,
+    "rangedCrit": 6,
+    "meleeHit": 0,
+    "rangedHit": 0,
+    "offHandHit": 0,
+    "expertise": 0,
+    "offHandExpertise": 0,
+    "meleeHaste": 0,
+    "rangedHaste": 0,
+    "mainHand": {
+     "min": 107.1,
+     "max": 145.1,
+     "speed": 2.4,
+     "dps": 52.5
+    },
+    "offHand": {
+     "min": 0,
+     "max": 0,
+     "speed": 2,
+     "dps": 0
+    },
+    "ranged": {
+     "min": 1,
+     "max": 1
+    }
+   },
+   "gear": [
+    {
+     "slot": "MAIN_HAND",
+     "weaponDps": 26.2,
+     "subclass": "Mace",
+     "weapon": {
+      "min": 44,
+      "speed": 2.4
+     },
+     "speed": 2.4
+    },
+    {
+     "slot": "OFF_HAND",
+     "weaponDps": null,
+     "subclass": "Miscellaneous",
+     "weapon": null,
+     "speed": null
+    },
+    {
+     "slot": "RANGED",
+     "weaponDps": null,
+     "subclass": "Libram",
+     "weapon": null,
+     "speed": null
+    }
+   ],
+   "talents": [],
+   "refusal": "Healing depends on your spells, so the armory can\u2019t give it.",
+   "expected": null,
+   "expectedBuffed": null,
+   "withoutSheet": null,
+   "pageShowed": "\u2014",
+   "pageShowedBuffed": "\u2014"
+  },
+  {
+   "id": "C15",
+   "level": 60,
+   "race": "Undead",
+   "class": "Paladin",
+   "spec": "Protection",
+   "role": "t",
+   "stats": {
+    "strength": 170,
+    "agility": 89,
+    "attackPower": 500,
+    "rangedAttackPower": 0,
+    "meleeCrit": 12.7,
+    "rangedCrit": 8.94,
+    "meleeHit": 6.1,
+    "rangedHit": 6.1,
+    "offHandHit": 6.1,
+    "expertise": 0,
+    "offHandExpertise": 0,
+    "meleeHaste": 0,
+    "rangedHaste": 0,
+    "mainHand": {
+     "min": 114.6,
+     "max": 145.6,
+     "speed": 2.2,
+     "dps": 59.1
+    },
+    "offHand": {
+     "min": 0,
+     "max": 0,
+     "speed": 2,
+     "dps": 0
+    },
+    "ranged": {
+     "min": 1,
+     "max": 1
+    }
+   },
+   "gear": [
+    {
+     "slot": "MAIN_HAND",
+     "weaponDps": 23.4,
+     "subclass": "Sword",
+     "weapon": {
+      "min": 36,
+      "speed": 2.2
+     },
+     "speed": 2.2
+    },
+    {
+     "slot": "OFF_HAND",
+     "weaponDps": null,
+     "subclass": "Shield",
+     "weapon": null,
+     "speed": null
+    },
+    {
+     "slot": "RANGED",
+     "weaponDps": null,
+     "subclass": "Libram",
+     "weapon": null,
+     "speed": null
+    }
+   ],
+   "talents": [],
+   "refusal": null,
+   "expected": 41.67,
+   "expectedBuffed": 92.35,
+   "withoutSheet": 41.68,
+   "pageShowed": "41.7 DPS",
+   "pageShowedBuffed": "92.3 DPS"
+  },
+  {
+   "id": "C16",
+   "level": 60,
+   "race": "Tauren",
+   "class": "Druid",
+   "spec": "Feral",
+   "role": "p",
+   "stats": {
+    "strength": 165,
+    "agility": 187,
+    "attackPower": 408,
+    "rangedAttackPower": 98,
+    "meleeCrit": 4.5,
+    "rangedCrit": 4.5,
+    "meleeHit": 5.3,
+    "rangedHit": 5.3,
+    "offHandHit": 5.3,
+    "expertise": 0,
+    "offHandExpertise": 0,
+    "meleeHaste": 0,
+    "rangedHaste": 0,
+    "mainHand": {
+     "min": 232.1,
+     "max": 299.1,
+     "speed": 3.4,
+     "dps": 78.1
+    },
+    "offHand": {
+     "min": 29.6,
+     "max": 29.6,
+     "speed": 2,
+     "dps": 14.8
+    },
+    "ranged": {
+     "min": 24.8,
+     "max": 24.8
+    }
+   },
+   "gear": [
+    {
+     "slot": "MAIN_HAND",
+     "weaponDps": 49,
+     "subclass": "Polearm",
+     "weapon": {
+      "min": 133,
+      "speed": 3.4
+     },
+     "speed": 3.4
+    },
+    {
+     "slot": "RANGED",
+     "weaponDps": null,
+     "subclass": "Idol",
+     "weapon": null,
+     "speed": null
+    }
+   ],
+   "talents": [],
+   "refusal": "Cat and Bear Form damage doesn\u2019t come from your weapon, so the armory can\u2019t give it.",
+   "expected": null,
+   "expectedBuffed": null,
+   "withoutSheet": null,
+   "pageShowed": "\u2014",
+   "pageShowedBuffed": "\u2014"
+  },
+  {
+   "id": "C17",
+   "level": 60,
+   "race": "Tauren",
+   "class": "Druid",
+   "spec": "Restoration",
+   "role": "h",
+   "stats": {
+    "strength": 70,
+    "agility": 55,
+    "attackPower": 120,
+    "rangedAttackPower": 0,
+    "meleeCrit": 7.13,
+    "rangedCrit": 5,
+    "meleeHit": 0,
+    "rangedHit": 0,
+    "offHandHit": 0,
+    "expertise": 0,
+    "offHandExpertise": 0,
+    "meleeHaste": 0,
+    "rangedHaste": 0,
+    "mainHand": {
+     "min": 46,
+     "max": 73.5,
+     "speed": 1.5,
+     "dps": 39.9
+    },
+    "offHand": {
+     "min": 0,
+     "max": 0,
+     "speed": 2,
+     "dps": 0
+    },
+    "ranged": {
+     "min": 1.1,
+     "max": 1.1
+    }
+   },
+   "gear": [
+    {
+     "slot": "MAIN_HAND",
+     "weaponDps": 27.7,
+     "subclass": "Dagger",
+     "weapon": {
+      "min": 29,
+      "speed": 1.5
+     },
+     "speed": 1.5
+    },
+    {
+     "slot": "OFF_HAND",
+     "weaponDps": null,
+     "subclass": "Miscellaneous",
+     "weapon": null,
+     "speed": null
+    },
+    {
+     "slot": "RANGED",
+     "weaponDps": null,
+     "subclass": "Idol",
+     "weapon": null,
+     "speed": null
+    }
+   ],
+   "talents": [],
+   "refusal": "Healing depends on your spells, so the armory can\u2019t give it.",
+   "expected": null,
+   "expectedBuffed": null,
+   "withoutSheet": null,
+   "pageShowed": "\u2014",
+   "pageShowedBuffed": "\u2014"
+  },
+  {
+   "id": "C18",
+   "level": 53,
+   "race": "Undead",
+   "class": "Priest",
+   "spec": "Holy",
+   "role": "h",
+   "stats": {
+    "strength": 33,
+    "agility": 36,
+    "attackPower": 23,
+    "rangedAttackPower": 0,
+    "meleeCrit": 0,
+    "rangedCrit": 4.87,
+    "meleeHit": 0,
+    "rangedHit": 0,
+    "offHandHit": 0,
+    "expertise": 0,
+    "offHandExpertise": 0,
+    "meleeHaste": 0,
+    "rangedHaste": 0,
+    "mainHand": {
+     "min": 109.2,
+     "max": 162.2,
+     "speed": 3.8,
+     "dps": 35.7
+    },
+    "offHand": {
+     "min": 2.1,
+     "max": 2.1,
+     "speed": 2,
+     "dps": 1.1
+    },
+    "ranged": {
+     "min": 35,
+     "max": 66
+    }
+   },
+   "gear": [
+    {
+     "slot": "MAIN_HAND",
+     "weaponDps": 34.1,
+     "subclass": "Staff",
+     "weapon": {
+      "min": 103,
+      "speed": 3.8
+     },
+     "speed": 3.8
+    },
+    {
+     "slot": "RANGED",
+     "weaponDps": 33.7,
+     "subclass": "Wand",
+     "weapon": {
+      "min": 35,
+      "speed": 1.5
+     },
+     "speed": 1.5
+    }
+   ],
+   "talents": [],
+   "refusal": "Healing depends on your spells, so the armory can\u2019t give it.",
+   "expected": null,
+   "expectedBuffed": null,
+   "withoutSheet": null,
+   "pageShowed": "\u2014",
+   "pageShowedBuffed": "\u2014"
+  },
+  {
+   "id": "C19",
+   "level": 60,
+   "race": "Orc",
+   "class": "Mage",
+   "spec": "Frost",
+   "role": "c",
+   "stats": {
+    "strength": 33,
+    "agility": 32,
+    "attackPower": 23,
+    "rangedAttackPower": 0,
+    "meleeCrit": 1.5,
+    "rangedCrit": 6.3,
+    "meleeHit": 3,
+    "rangedHit": 3,
+    "offHandHit": 3,
+    "expertise": 0,
+    "offHandExpertise": 0,
+    "meleeHaste": 0,
+    "rangedHaste": 0,
+    "mainHand": {
+     "min": 41.3,
+     "max": 74.3,
+     "speed": 2,
+     "dps": 28.9
+    },
+    "offHand": {
+     "min": 0,
+     "max": 0,
+     "speed": 2,
+     "dps": 0
+    },
+    "ranged": {
+     "min": 83.8,
+     "max": 156.3
+    }
+   },
+   "gear": [
+    {
+     "slot": "MAIN_HAND",
+     "weaponDps": 27.3,
+     "subclass": "Sword",
+     "weapon": {
+      "min": 38,
+      "speed": 2
+     },
+     "speed": 2
+    },
+    {
+     "slot": "OFF_HAND",
+     "weaponDps": null,
+     "subclass": "Miscellaneous",
+     "weapon": null,
+     "speed": null
+    },
+    {
+     "slot": "RANGED",
+     "weaponDps": 64,
+     "subclass": "Wand",
+     "weapon": {
+      "min": 67,
+      "speed": 1.5
+     },
+     "speed": 1.5
+    }
+   ],
+   "talents": [],
+   "refusal": "Spell damage depends on your spells, so the armory can\u2019t give it.",
+   "expected": null,
+   "expectedBuffed": null,
+   "withoutSheet": null,
+   "pageShowed": "\u2014",
+   "pageShowedBuffed": "\u2014"
+  },
+  {
+   "id": "C20",
+   "level": 60,
+   "race": "Undead",
+   "class": "Warlock",
+   "spec": "Affliction",
+   "role": "c",
+   "stats": {
+    "strength": 44,
+    "agility": 48,
+    "attackPower": 34,
+    "rangedAttackPower": 0,
+    "meleeCrit": 1,
+    "rangedCrit": 3,
+    "meleeHit": 5,
+    "rangedHit": 5,
+    "offHandHit": 5,
+    "expertise": 0,
+    "offHandExpertise": 0,
+    "meleeHaste": 0,
+    "rangedHaste": 0,
+    "mainHand": {
+     "min": 29.4,
+     "max": 53.4,
+     "speed": 1.4,
+     "dps": 29.6
+    },
+    "offHand": {
+     "min": 0,
+     "max": 0,
+     "speed": 2,
+     "dps": 0
+    },
+    "ranged": {
+     "min": 86,
+     "max": 160
+    }
+   },
+   "gear": [
+    {
+     "slot": "MAIN_HAND",
+     "weaponDps": 27.1,
+     "subclass": "Dagger",
+     "weapon": {
+      "min": 26,
+      "speed": 1.4
+     },
+     "speed": 1.4
+    },
+    {
+     "slot": "OFF_HAND",
+     "weaponDps": null,
+     "subclass": "Miscellaneous",
+     "weapon": null,
+     "speed": null
+    },
+    {
+     "slot": "RANGED",
+     "weaponDps": 51.2,
+     "subclass": "Wand",
+     "weapon": {
+      "min": 86,
+      "speed": 2.4
+     },
+     "speed": 2.4
+    }
+   ],
+   "talents": [],
+   "refusal": "Spell damage depends on your spells, so the armory can\u2019t give it.",
+   "expected": null,
+   "expectedBuffed": null,
+   "withoutSheet": null,
+   "pageShowed": "\u2014",
+   "pageShowedBuffed": "\u2014"
+  }
+ ]
+}

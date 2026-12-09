@@ -1,5 +1,5 @@
 {
-  "version": "4.9",
+  "version": "5.0",
   "updated": "2026-12-09",
   "game": {
     "patch": "1.60.1",
@@ -15,8 +15,12 @@
     "armorCapPct": 75,
     "healthPerStamina": 15,
     "manaPerIntellect": 15,
-    "armorPerAgility": 2
+    "armorPerAgility": 2,
+    "hitRatingPerPct": 10,
+    "critRatingPerPct": 14,
+    "dodgeRatingPerPct": 12
   },
+  "boss": {"miss": 8, "dwMiss": 19, "dodge": 6.5, "parry": 14, "glanceChance": 40, "glanceDamage": 65, "critLoss": 4.8, "hitLoss": 1},
   "classes": {
     "Warrior": {
       "str": 2,

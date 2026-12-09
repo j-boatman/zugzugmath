@@ -45,6 +45,8 @@ def page_block(d):
         "/* role: p = physical damage, c = caster damage, h = healer, t = tank */\n"
         f"const SP={js(sp)};\n"
         f"const RACES={js(races)};\n"
+        "/* level 63 boss, auto-attacks: mythicsim-forever-engine's table, unconfirmed for Forever */\n"
+        f"const BOSS={js(d['boss'])};\n"
         "/* buffs: Classic values, unconfirmed for Forever; same group = don't stack */\n"
         f"const BUFFS={js(d.get('buffs', []))};\n"
         f"{END}\n"

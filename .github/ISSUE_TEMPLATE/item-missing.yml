@@ -1,0 +1,24 @@
+name: Item is missing
+description: An item you own or can see in game can't be found on the page.
+title: "Missing item: "
+labels: ["item-data"]
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Item name (and ID if you know it)
+      description: The ID is the number in a Wowhead or in-game link, for example item:12640.
+    validations:
+      required: true
+  - type: textarea
+    id: game
+    attributes:
+      label: What the item tooltip says in game
+      description: Paste the tooltip text or attach a screenshot. Include where it drops or who sells it, if you know.
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Class, spec and page version
+      description: Prefilled when you come from the page.

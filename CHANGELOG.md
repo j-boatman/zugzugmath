@@ -2,6 +2,14 @@
 
 Newest first. A change before the dot means the project grew a lot; after the dot means fixes and small additions.
 
+## 5.0 · December 9, 2026
+- Auto-attack DPS uses a level 63 attack table: boss dodge 6.5% and, for tank specs, parry 14% (both less Expertise), 40% glancing blows at 65% damage, 4.8% less crit, first 1% of hit ignored. Values are from mythicsim-forever-engine and unconfirmed for Forever.
+- Counts passive talent damage, off-hand talents, enchants, scopes and melee haste by scaling to Blizzard's character-sheet damage; adds ammo and ranged (quiver) haste; works out Flurry and extra-attack talents from their text; uses ranged and off-hand hit. The scale is fixed when you look a character up, so a gear swap keeps your talents counted.
+- Everything read from the character sheet needs the Worker on main to be deployed; until then the page says what isn't counted.
+- Compare items: a line under each picked item says where its numbers came from (Blizzard's data, gaps filled from another list, not in Blizzard's data, or edited by hand). Two links report wrong item data or a missing item as a pre-filled GitHub issue (forms in `.github/ISSUE_TEMPLATE/`).
+- Addon converts item hit, crit and dodge ratings (10, 14 and 12 per 1%) before working out DPS. Lua not run; CI checks syntax.
+- DPS test cases in `tests/dps/` (20 anonymized characters, `node tests/dps/run.js`).
+
 ## 4.9 · December 9, 2026
 - Item search list merged from three sources (`tools/merge_items.py`): Blizzard's static data, Marantle/ForeverGearDatabase and ForeverbotDev/Foreverbot (both MIT, credited in `NOTICE.md`). 14,587 items, up from 7,337; all 15 of Oro's previously missing items are now found.
 - Rating conversions measured on items present in both Blizzard's list and Marantle's percents: hit 10, crit 14, dodge 12, parry 15, block 5, expertise 10 rating per 1%; defense rating is 1 per Defense point. This settles the "item hit looks like a rating" question: +4 Hit is 0.4%.
