@@ -62,7 +62,7 @@ html{scroll-padding-top:64px}
     <span><b>Agility</b> 2 Armor, every class</span>
     <span><b>Spirit</b> out-of-combat regen</span>
   </div>
-  <p class="ver"><span class="key">Version 4.6</span> Updated December 8, 2026 · <a href="#changes" class="go">See what changed</a></p>
+  <p class="ver"><span class="key">Version 4.7</span> Updated December 9, 2026 · <a href="#changes" class="go">See what changed</a></p>
 </header>
 <div class="navwrap">
   <nav class="nav" id="tabs" aria-label="Pages">
@@ -178,7 +178,11 @@ h3.mini{font-size:16px;font-weight:600;margin:16px 0 0}
 </style>
 <section class="band panel" id="compare" tabindex="-1" style="padding-top:0">
   <h2>Compare two items</h2>
-  <p class="sub">Type in the stats, or drop, paste or pick a screenshot of the item's tooltip and Claude reads it for you. Results use your build above.</p>
+  <p class="sub">Type in the stats, or drop, paste or pick a screenshot of the item's tooltip and Claude reads it for you. Results use your build above. After an armory lookup, a swap is worked out on your whole gear set: your Attack Power, crit, hit and weapons, with the same math as Your damage.</p>
+  <div class="card pad" id="gearBar" hidden style="margin-bottom:16px">
+    <label class="f">Swap out one of my equipped items<select id="cmpSlot"></select></label>
+    <p class="note" id="cmpNote"></p>
+  </div>
   <div class="items">
     <div class="card pad item" data-item="a"><h3>Equipped</h3></div>
     <div class="card pad item" data-item="b"><h3>New item</h3></div>
@@ -337,6 +341,7 @@ td div{line-height:1.5}
   <h2>Changes</h2>
   <p class="sub">Newest first. A bigger number before the dot means the page grew a lot; after the dot means fixes and additions.</p>
   <ol class="log">
+    <li><div><b>4.7</b><div class="dt">Dec 9, 2026</div></div><ul><li>Compare items now uses your gear after an armory lookup: your Attack Power, crit, hit and weapons are all counted, the same way as Your damage.</li><li>New picker to fill the equipped item from your armory gear.</li></ul></li>
     <li><div><b>4.6</b><div class="dt">Dec 8, 2026</div></div><ul><li>Each section is now its own page: use the tab bar at the top or the Back and Next buttons at the bottom. Your build stays as you left it when you switch.</li></ul></li>
     <li><div><b>4.5</b><div class="dt">Dec 8, 2026</div></div><ul><li>Fix: 1 Stamina is 15 Health again. Blizzard raised it from 10 in the Dec 1, 2026 hotfixes; one guide still says 10.</li></ul></li>
     <li><div><b>4.4</b><div class="dt">Dec 8, 2026</div></div><ul><li>Key stats now come from whichever guide was updated most recently for each spec, shown under each spec with its date.</li><li>Feral Cat: Strength = Agility. Bear: Stamina, Strength, Agility, and the Bear tank list now follows Method's stat weights.</li><li>Stamina is 10 Health per point (Method, Dec 2), not 15.</li></ul></li>
@@ -540,7 +545,7 @@ $('btnLink').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(url);$('linkNote').textContent='Link copied: '+url}
   catch(e){$('linkNote').textContent='Copy this link: '+url}
 });
-$('btnReset').addEventListener('click',()=>{S=JSON.parse(JSON.stringify(DEF));syncInputs();renderItems();calc();$('linkNote').textContent='Reset to the default build.'});
+$('btnReset').addEventListener('click',()=>{S=JSON.parse(JSON.stringify(DEF));syncInputs();renderItems();renderGearBar();calc();$('linkNote').textContent='Reset to the default build.'});
 window.addEventListener('hashchange',()=>{if(fromHash()){syncInputs();calc()}});
 
 /* ---------- item compare ---------- */
@@ -592,6 +597,56 @@ async function readShot(k,f){
   }finally{box.querySelectorAll('button').forEach(b=>b.disabled=false)}
 }
 
+/* ---------- gear-aware swap: same model as Your damage, run on your whole set ---------- */
+const GEAR_MAP={STRENGTH:'str',AGILITY:'agi',STAMINA:'sta',INTELLECT:'int',SPIRIT:'spi',ATTACK_POWER:'ap',SPELL_POWER:'sp',EXTRA_ARMOR:'armor'};
+const SLOT_NAME={HEAD:'Head',NECK:'Neck',SHOULDER:'Shoulders',BACK:'Back',CHEST:'Chest',SHIRT:'Shirt',TABARD:'Tabard',WRIST:'Wrists',HANDS:'Hands',WAIST:'Waist',LEGS:'Legs',FEET:'Feet',FINGER_1:'Ring 1',FINGER_2:'Ring 2',TRINKET_1:'Trinket 1',TRINKET_2:'Trinket 2',MAIN_HAND:'Main hand',OFF_HAND:'Off hand',RANGED:'Ranged',AMMO:'Ammo'};
+function gearToItem(g){
+  const it={name:g.name||''},skip=[];
+  for(const x of g.stats||[]){const k=GEAR_MAP[x.type];if(k)it[k]=String((Number(it[k])||0)+x.value);else skip.push(x.type)}
+  if(g.armor>0)it.armor=String((Number(it.armor)||0)+g.armor);
+  if(g.weaponDps>0)it.wdps=String(g.weaponDps);
+  return {it,skip};
+}
+function renderGearBar(){
+  const A=S.arm,gear=A&&A.gear&&A.gear.filter(g=>g.name);
+  $('gearBar').hidden=!(gear&&gear.length);
+  if(!(gear&&gear.length))return;
+  $('cmpSlot').innerHTML='<option value="">None: type or screenshot the equipped item</option>'+gear.map(g=>`<option value="${esc(g.slot)}"${S.cmpSlot===g.slot?' selected':''}>${esc(SLOT_NAME[g.slot]||g.slot)}: ${esc(g.name)}</option>`).join('');
+}
+$('cmpSlot').addEventListener('change',e=>{
+  S.cmpSlot=e.target.value;const g=((S.arm&&S.arm.gear)||[]).find(x=>x.slot===S.cmpSlot);
+  if(g){const {it,skip}=gearToItem(g);S.items.a=it;
+    $('cmpNote').textContent='Equipped item filled in from the armory.'+(skip.length?' Left out, because their units are unconfirmed or not used: '+[...new Set(skip)].join(', ').toLowerCase().replace(/_/g,' ')+'.':'')}
+  else $('cmpNote').textContent='';
+  renderItems();compare();save();
+});
+/* Apply item B minus item A to armory stats, then rerun the damage model. */
+function withItem(d,cls,a,b,slot){
+  const c=CL[cls]||{},st=Object.assign({},d.stats||{}),dd={};
+  for(const [k] of ST)dd[k]=n(b[k])-n(a[k]);
+  st.strength=n(st.strength)+dd.str;st.agility=n(st.agility)+dd.agi;
+  st.attackPower=n(st.attackPower)+dd.str*(c.str||0)+dd.agi*(c.agiAP||0)+dd.ap;
+  st.rangedAttackPower=n(st.rangedAttackPower)+dd.agi*(cls==='Hunter'?2:0)+dd.ap;
+  const dc=(c.agiCrit?dd.agi/c.agiCrit:0)+dd.crit;
+  st.meleeCrit=n(st.meleeCrit)+dc;st.rangedCrit=n(st.rangedCrit)+dc;st.meleeHit=n(st.meleeHit)+dd.hit;
+  let gear=(d.gear||[]).map(g=>Object.assign({},g));
+  if(n(a.wdps)||n(b.wdps)){
+    const sl=['MAIN_HAND','OFF_HAND','RANGED'].includes(slot)?slot:(cls==='Hunter'?'RANGED':'MAIN_HAND');
+    const g=gear.find(x=>x.slot===sl),cur=g?n(g.weaponDps):0;
+    const w=n(b.wdps)>0?n(b.wdps):Math.max(0,cur-n(a.wdps)); // new weapon replaces the old one
+    if(g)g.weaponDps=w;else gear.push({slot:sl,weaponDps:w});
+  }
+  return Object.assign({},d,{stats:st,gear});
+}
+function gearSwap(sp,a,b){
+  const A=S.arm;if(!A||A.cls!==S.cls||sp.role==='c'||sp.role==='h')return null;
+  const ids=BUFFS.filter(x=>S.buffs[x.id]).map(x=>x.id),m0=dmgModel(A,sp,A.cls,ids);
+  if(!(m0.base.dps>0))return null;
+  const m1=dmgModel(withItem(A,A.cls,a,b,S.cmpSlot),sp,A.cls,ids);
+  if(!(m1.base&&m1.base.dps>0))return null;
+  return {before:m0.total,after:m1.total,diff:m1.total-m0.total,hit0:m0.base.miss,hit1:m1.base.miss};
+}
+
 function compare(){
   const sp=specOf(),D=n(S.D),A=n(S.A),a=S.items.a||{},b=S.items.b||{};
   const dd={};for(const [s] of ST)dd[s]=n(b[s])-n(a[s]);
@@ -606,8 +661,12 @@ function compare(){
   if(sp.role==='p'){
     const apD=dd.str*sp.str+dd.agi*sp.agiAP+dd.ap;
     const crit=critD+(sp.agiCrit?dd.agi/sp.agiCrit:0);
-    const dps=apD/14+dd.wdps+D*0.01*crit+D*0.01*dd.hit;
-    verdict=Math.abs(dps)<0.05?`About the same damage as your ${nameA}.`:`${dps>0?'Upgrade':'Downgrade'}: ${sg(dps)} DPS (${sg(D?dps/D*100:0,1)}%)`;
+    const gs=gearSwap(sp,a,b);
+    const dps=gs?gs.diff:apD/14+dd.wdps+D*0.01*crit+D*0.01*dd.hit,base=gs?gs.before:D;
+    verdict=Math.abs(dps)<0.05?`About the same damage as your ${nameA}.`:`${dps>0?'Upgrade':'Downgrade'}: ${sg(dps)} DPS (${sg(base?dps/base*100:0,1)}%)`;
+    if(gs){L.push(`<li><span>Auto-attack DPS on your gear</span><span>${r(gs.before,1)} \u2192 ${r(gs.after,1)}</span></li>`);
+      if(Math.abs(gs.hit1-gs.hit0)>1e-9)L.push(`<li><span>Miss chance vs a level 63 boss</span><span>${r(gs.hit0,1)}% \u2192 ${r(gs.hit1,1)}%</span></li>`)}
+    else L.push(`<li><span>Worked out from</span><span class="dim">your DPS number, not your gear</span></li>`);
     li('Attack Power',apD,1);li('Weapon DPS',dd.wdps,1);li('Crit',crit,2,'%');li('Hit',dd.hit,2,'%');li('Health',dd.sta*15*tau,0);li('Armor',dd.armor+2*dd.agi,0);
     if(dd.sp||dd.hp||dd.mp5)L.push(`<li><span>Spell stats</span><span class="dim">not counted</span></li>`);
   }else if(sp.role==='c'||sp.role==='h'){
@@ -625,6 +684,7 @@ function compare(){
     const dodge=dd.dodge+dd.agi/sp.agiDodge+dd.def*0.04;
     li('Health',dd.sta*15*tau,0);li('Armor',arm,0);li('Physical damage cut',dr,2,' pts');li('Dodge',dodge,2,'%');li('Defense',dd.def,0);li('Chance to be crit',-dd.def*0.04,2,'%',false);
     li('Block Value',dd.block+(sp.block?dd.str/20:0),1);li('Attack Power (threat)',dd.str*sp.str+dd.ap,0);li('Hit',dd.hit,2,'%');
+    const gs=gearSwap(sp,a,b);if(gs&&Math.abs(gs.diff)>=0.05)L.push(`<li><span>Auto-attack DPS on your gear (threat)</span><span class="${gs.diff>0?'up':'down'}">${r(gs.before,1)} \u2192 ${r(gs.after,1)} (${sg(gs.diff,1)})</span></li>`);
     const surv=[dd.sta>0||dr>0||dodge>0,dd.sta<0||dr<0||dodge<0];
     verdict=surv[0]&&!surv[1]?'Upgrade for survival':surv[1]&&!surv[0]?'Downgrade for survival':'Mixed: see the changes below, or ask Claude to weigh them';
   }
@@ -687,6 +747,7 @@ function renderDamage(){
     else{
       tot=r(M.total,1)+' DPS';
       rows.push(['Auto-attack from gear',r(M.base.dps,1)]);
+      for(const [a,b] of M.base.parts)rows.push(['\u2013 '+a+' ('+r(M.base.gear[a]||0,1)+' weapon DPS)',r(b,1)]);
       for(const [id,v] of M.each)rows.push([BUFFS.find(b=>b.id===id).name,sg(v,1)]);
       if(ids.length)rows.push(['Buffs together',sg(M.total-M.base.dps,1)]);
       note='Auto-attack only: abilities and talents come next. Each buff shows what removing it would cost, so the lines can add to a little less than the total.';
@@ -713,14 +774,14 @@ function armoryDps(d,sp,cls){
     const rg=w('RANGED');if(!rg)return {why:'No ranged weapon on the armory.'};
     const ap=n(st.rangedAttackPower),base=rg.weaponDps+ap/14;
     const hit=1-Math.max(0,MISS/100-pct(st.meleeHit)),crit=1+pct(st.rangedCrit);
-    return {dps:base*crit*hit,parts:[['Ranged',base*crit*hit]],ap,crit:n(st.rangedCrit),hitPct:n(st.meleeHit),miss:Math.max(0,MISS-n(st.meleeHit))};
+    return {dps:base*crit*hit,parts:[['Ranged',base*crit*hit]],gear:{Ranged:rg.weaponDps},ap,crit:n(st.rangedCrit),hitPct:n(st.meleeHit),miss:Math.max(0,MISS-n(st.meleeHit))};
   }
   const mh=w('MAIN_HAND');if(!mh)return {why:'No weapon on the armory.'};
   const oh=w('OFF_HAND'),ap=n(st.attackPower),hitPct=n(st.meleeHit);
   const miss=Math.max(0,MISS+(oh?DW_MISS:0)-hitPct),crit=1+pct(st.meleeCrit),f=crit*(1-miss/100);
   const parts=[['Main hand',(mh.weaponDps+ap/14)*f]];
   if(oh)parts.push(['Off hand',0.5*(oh.weaponDps+ap/14)*f]); // off hand does half damage
-  return {dps:parts.reduce((t,x)=>t+x[1],0),parts,ap,crit:n(st.meleeCrit),hitPct,miss};
+  return {dps:parts.reduce((t,x)=>t+x[1],0),parts,gear:{'Main hand':mh.weaponDps,'Off hand':oh?oh.weaponDps:0},ap,crit:n(st.meleeCrit),hitPct,miss};
 }
 $('armName').value=S.armName||'';$('armReg').value=S.armReg||'us';
 function armSay(t,bad){const el=$('armNote');el.textContent=t;el.classList.toggle('bad',!!bad)}
@@ -752,7 +813,7 @@ $('arm').addEventListener('submit',async e=>{
     if(String(st.powerType).toLowerCase()==='mana'&&st.power>0)S.M=st.power;
     if(st.armor>0)S.A=st.armor;
     if(st.defense>0)S.Def=st.defense;
-    S.arm={cls,stats:d.stats||{},gear:(d.gear||[]).filter(g=>g.weaponDps>0).map(g=>({slot:g.slot,weaponDps:g.weaponDps}))};
+    S.arm={cls,stats:d.stats||{},gear:(d.gear||[]).map(g=>({slot:g.slot,name:g.name,weaponDps:g.weaponDps>0?g.weaponDps:0,armor:g.armor,stats:(g.stats||[]).map(x=>({type:x.type,value:x.value}))}))};S.cmpSlot='';
     const est=armoryDps(d,specOf(),cls);let dpsMsg;
     if(est.dps>0){
       const v=Math.round(est.dps),own=S.Dsrc==='you'&&n(S.D)>0;
@@ -761,7 +822,7 @@ $('arm').addEventListener('submit',async e=>{
       dpsMsg=' Auto-attack DPS from your gear: about '+v+' ('+how+'). Abilities, talents and buffs add more, so '
         +(own?'your own DPS of '+r(n(S.D),0)+' is kept.':'use your meter\u2019s number if you have one.');
     }else{if(S.Dsrc==='armory'){S.D=DEF.D;S.Dsrc=''}dpsMsg=' '+est.why+' Enter your '+(specOf().role==='h'?'HPS':'DPS')+' yourself.'}
-    syncInputs();calc();save();
+    syncInputs();calc();renderGearBar();compare();save();
     const who=[d.name,d.surname].filter(Boolean).join(' ');
     const missing=[!sp&&'spec',!race&&'race'].filter(Boolean);
     armSay('Filled in from the armory: '+who+', level '+d.level+' '+(race||d.race)+' '+(sp||d.spec||'')+' '+cls+'.'
@@ -773,7 +834,7 @@ $('arm').addEventListener('submit',async e=>{
 
 /* ---------- start ---------- */
 fromHash();
-syncInputs();renderItems();renderBuffs();calc();
+syncInputs();renderItems();renderBuffs();renderGearBar();calc();
 (async()=>{try{sample=window.claude&&typeof window.claude.use==='function'?await window.claude.use('sample'):null}catch(e){sample=null}
   if(sample){try{const l=await sample.limits();canImg=!!(l&&l.images)}catch(e){canImg=false}}
   shotState=sample&&canImg?'ok':'none';renderItems();compare();})();

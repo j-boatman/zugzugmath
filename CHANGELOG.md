@@ -2,6 +2,12 @@
 
 Newest first. A change before the dot means the project grew a lot; after the dot means fixes and small additions.
 
+## 4.7 · December 9, 2026
+- Compare items now uses your gear. After an armory lookup, a swap is worked out on your whole set (Attack Power, crit, hit and each weapon) with the same model as Your damage, so hit past the cap and a weapon that replaces yours are counted properly. Tanks get the auto-attack DPS (threat) line too.
+- New "Swap out one of my equipped items" picker fills the Equipped item from your armory gear. Hit, crit, dodge and defense on armory items are left out of the fill because their units are unconfirmed (item hit looks like a rating).
+- Your damage lists each weapon's weapon DPS and share.
+- Not gear-aware yet: casters, healers and Druid forms (still use your DPS number).
+
 ## 4.6 · December 8, 2026
 - Layout: each section is now its own page, chosen from a sticky tab bar (scrolls sideways on phones) or Back/Next buttons at the bottom. Your build stays as you left it when you switch tabs.
 
