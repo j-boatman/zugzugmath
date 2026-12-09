@@ -2,6 +2,11 @@
 
 Newest first. A change before the dot means the project grew a lot; after the dot means fixes and small additions.
 
+## 4.8 · December 9, 2026
+- Compare items: item search box. `web/items.json` holds 7,337 equippable items from Blizzard's Forever static data (`tools/items.py`, 1.1 MB), and picking one fills the card. On the GitHub Pages copy it also asks the Worker for items seen on armory lookups (needs the ITEMS KV binding, off until set up).
+- Gaps: Blizzard's static data lacks items real characters wear (Outlaw Sabre, Marbled Buckler, Reliquary Mantle are missing). Crit, hit, dodge and defense on items come only as ratings, so they are not filled in.
+- Worker: saves items seen on lookups and serves `/items`.
+
 ## 4.7 · December 9, 2026
 - Compare items now uses your gear. After an armory lookup, a swap is worked out on your whole set (Attack Power, crit, hit and each weapon) with the same model as Your damage, so hit past the cap and a weapon that replaces yours are counted properly. Tanks get the auto-attack DPS (threat) line too.
 - New "Swap out one of my equipped items" picker fills the Equipped item from your armory gear. Hit, crit, dodge and defense on armory items are left out of the fill because their units are unconfirmed (item hit looks like a rating).

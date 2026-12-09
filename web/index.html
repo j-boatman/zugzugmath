@@ -71,7 +71,7 @@ html{scroll-padding-top:64px}
     <span><b>Agility</b> 2 Armor, every class</span>
     <span><b>Spirit</b> out-of-combat regen</span>
   </div>
-  <p class="ver"><span class="key">Version 4.7</span> Updated December 9, 2026 · <a href="#changes" class="go">See what changed</a></p>
+  <p class="ver"><span class="key">Version 4.8</span> Updated December 9, 2026 · <a href="#changes" class="go">See what changed</a></p>
 </header>
 <div class="navwrap">
   <nav class="nav" id="tabs" aria-label="Pages">
@@ -350,6 +350,7 @@ td div{line-height:1.5}
   <h2>Changes</h2>
   <p class="sub">Newest first. A bigger number before the dot means the page grew a lot; after the dot means fixes and additions.</p>
   <ol class="log">
+    <li><div><b>4.8</b><div class="dt">Dec 9, 2026</div></div><ul><li>Compare items: type an item name and pick it to fill in its stats, from Blizzard’s list of 7,337 equippable Forever items.</li><li>Some items are missing from Blizzard’s list (Outlaw Sabre, for one). For those, enter the stats by hand or use a screenshot.</li></ul></li>
     <li><div><b>4.7</b><div class="dt">Dec 9, 2026</div></div><ul><li>Compare items now uses your gear after an armory lookup: your Attack Power, crit, hit and weapons are all counted, the same way as Your damage.</li><li>New picker to fill the equipped item from your armory gear.</li></ul></li>
     <li><div><b>4.6</b><div class="dt">Dec 8, 2026</div></div><ul><li>Each section is now its own page: use the tab bar at the top or the Back and Next buttons at the bottom. Your build stays as you left it when you switch.</li></ul></li>
     <li><div><b>4.5</b><div class="dt">Dec 8, 2026</div></div><ul><li>Fix: 1 Stamina is 15 Health again. Blizzard raised it from 10 in the Dec 1, 2026 hotfixes; one guide still says 10.</li></ul></li>
@@ -606,12 +607,12 @@ function wireSearch(box,k){
     const q=inp.value.trim().toLowerCase(),my=++seq;note.textContent='';
     if(q.length<2){show([]);return}
     await loadCat();if(my!==seq)return;
-    let list=localHits(q);show(list,catState==='none'&&!canArmory?'The item list isn\u2019t available in this view. Enter stats by hand.':'');
+    let list=localHits(q);show(list,catState==='none'&&!canArmory?'The item list isn’t available in this view. Enter stats by hand.':'');
     if(canArmory){
       const more=await remoteHits(q);if(my!==seq)return;
       const have=new Set(list.map(x=>x.id));list=list.concat(more.filter(x=>!have.has(x.id))).slice(0,16);
-      show(list,'No item by that name. It may be missing from Blizzard\u2019s list: enter its stats by hand.');
-    }else if(!list.length&&catState==='ok')show([],'No item by that name. It may be missing from Blizzard\u2019s list: enter its stats by hand.');
+      show(list,'No item by that name. It may be missing from Blizzard’s list: enter its stats by hand.');
+    }else if(!list.length&&catState==='ok')show([],'No item by that name. It may be missing from Blizzard’s list: enter its stats by hand.');
   };
   inp.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(run,180)});
   inp.addEventListener('focus',()=>{lastItem=k;loadCat()});
@@ -653,7 +654,7 @@ async function readShot(k,f){
 }
 
 /* ---------- gear-aware swap: same model as Your damage, run on your whole set ---------- */
-const GEAR_MAP={STRENGTH:'str',AGILITY:'agi',STAMINA:'sta',INTELLECT:'int',SPIRIT:'spi',ATTACK_POWER:'ap',SPELL_POWER:'sp',SPELL_DAMAGE_DONE:'sp',SPELL_HEALING_DONE:'hp',HEALING_POWER:'hp',MANA_REGENERATION:'mp5',EXTRA_ARMOR:'armor'};
+const GEAR_MAP={STRENGTH:'str',AGILITY:'agi',STAMINA:'sta',INTELLECT:'int',SPIRIT:'spi',ATTACK_POWER:'ap',SPELL_POWER:'sp',SPELL_DAMAGE_DONE:'sp',SPELL_HEALING_DONE:'hp',HEALING_POWER:'hp',MANA_REGENERATION:'mp5',BLOCK_VALUE:'block',EXTRA_ARMOR:'armor'};
 const SLOT_NAME={HEAD:'Head',NECK:'Neck',SHOULDER:'Shoulders',BACK:'Back',CHEST:'Chest',SHIRT:'Shirt',TABARD:'Tabard',WRIST:'Wrists',HANDS:'Hands',WAIST:'Waist',LEGS:'Legs',FEET:'Feet',FINGER_1:'Ring 1',FINGER_2:'Ring 2',TRINKET_1:'Trinket 1',TRINKET_2:'Trinket 2',MAIN_HAND:'Main hand',OFF_HAND:'Off hand',RANGED:'Ranged',AMMO:'Ammo'};
 /* Equip text states crit, hit and dodge as percents, which is the unit the cards use. */
 const FX=[['crit',/critical strike by ([\d.]+)%/i],['hit',/chance to hit by ([\d.]+)%/i],['dodge',/chance to dodge[^.]*? by ([\d.]+)%/i],['def',/(?:increased defense|defense rating by|defense skill by) \+?(\d+)/i],['block',/block value[^.]*? by (\d+)/i],['hp',/healing done by spells and effects by up to (\d+)/i],['mp5',/(\d+) mana per 5 sec/i],['sp',/damage and healing done by magical spells and effects by up to (\d+)/i],['ap',/\+?(\d+) attack power(?! when| in| vs)/i]];
@@ -830,8 +831,8 @@ function armoryDps(d,sp,cls){
   const st=d.stats||{},gear=d.gear||[];
   const w=slot=>gear.find(g=>g.slot===slot&&g.weaponDps>0);
   const pct=x=>Math.max(0,n(x))/100;
-  if(sp.role==='c'||sp.role==='h')return {why:(sp.role==='h'?'Healing':'Spell damage')+' depends on your spells, so the armory can\u2019t give it.'};
-  if(cls==='Druid')return {why:'Cat and Bear Form damage doesn\u2019t come from your weapon, so the armory can\u2019t give it.'};
+  if(sp.role==='c'||sp.role==='h')return {why:(sp.role==='h'?'Healing':'Spell damage')+' depends on your spells, so the armory can’t give it.'};
+  if(cls==='Druid')return {why:'Cat and Bear Form damage doesn’t come from your weapon, so the armory can’t give it.'};
   if(cls==='Hunter'){
     const rg=w('RANGED');if(!rg)return {why:'No ranged weapon on the armory.'};
     const ap=n(st.rangedAttackPower),base=rg.weaponDps+ap/14;
@@ -865,7 +866,7 @@ $('arm').addEventListener('submit',async e=>{
     const d=await res.json().catch(()=>({}));
     if(!res.ok){armSay(d.message||'The armory lookup failed. Try again in a minute.',true);return}
     const cls=Object.keys(CL).find(c=>c.toLowerCase()===String(d.class||'').toLowerCase());
-    if(!cls){armSay('Found '+d.name+', but this page doesn\u2019t know the class '+d.class+'.',true);return}
+    if(!cls){armSay('Found '+d.name+', but this page doesn’t know the class '+d.class+'.',true);return}
     S.cls=cls;
     const sp=pickSpec(cls,d.spec);if(sp)S.spec=sp;
     const race=Object.keys(RACES).find(x=>x.toLowerCase()===String(d.race||'').toLowerCase());
@@ -882,7 +883,7 @@ $('arm').addEventListener('submit',async e=>{
       const how=est.parts.map(([a,b])=>a+' '+r(b,1)).join(' + ')+', with '+r(est.ap,0)+' AP, '+r(est.crit,2)+'% crit and '+r(est.miss,1)+'% miss vs a level 63 boss';
       if(!own){S.D=v;S.Dsrc='armory'}
       dpsMsg=' Auto-attack DPS from your gear: about '+v+' ('+how+'). Abilities, talents and buffs add more, so '
-        +(own?'your own DPS of '+r(n(S.D),0)+' is kept.':'use your meter\u2019s number if you have one.');
+        +(own?'your own DPS of '+r(n(S.D),0)+' is kept.':'use your meter’s number if you have one.');
     }else{if(S.Dsrc==='armory'){S.D=DEF.D;S.Dsrc=''}dpsMsg=' '+est.why+' Enter your '+(specOf().role==='h'?'HPS':'DPS')+' yourself.'}
     syncInputs();calc();renderGearBar();compare();save();
     const who=[d.name,d.surname].filter(Boolean).join(' ');
@@ -890,7 +891,7 @@ $('arm').addEventListener('submit',async e=>{
     armSay('Filled in from the armory: '+who+', level '+d.level+' '+(race||d.race)+' '+(sp||d.spec||'')+' '+cls+'.'
       +(missing.length?' Check your '+missing.join(' and ')+' by hand.':'')
       +dpsMsg);
-  }catch(err){armSay('Couldn\u2019t reach the armory lookup. Check your connection and try again.',true)}
+  }catch(err){armSay('Couldn’t reach the armory lookup. Check your connection and try again.',true)}
   finally{btn.disabled=false}
 });
 
