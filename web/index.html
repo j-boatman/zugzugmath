@@ -49,6 +49,15 @@ html{scroll-padding-top:64px}
 .pager a:hover,.pager a:focus-visible{border-color:var(--gold);outline:none}
 .pager a:last-child:not(:first-child){margin-inline-start:auto}
 .panel:focus{outline:none}
+.srch{margin-bottom:10px}
+.hits{list-style:none;margin:6px 0 0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--panel);max-height:260px;overflow:auto}
+.hits:empty{display:none}
+.hits li button{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 12px;min-height:44px;cursor:pointer;border-bottom:1px solid var(--line);font-size:15px}
+.hits li:last-child button{border-bottom:0}
+.hits li button:hover,.hits li button:focus-visible{background:var(--bg);outline:none}
+.hits small{display:block;color:var(--muted);font-size:12px}
+.hits .none{padding:10px 12px;color:var(--muted);font-size:14px}
+.q-EPIC{color:light-dark(#7a35b8,#c78bff)}.q-RARE{color:light-dark(#0062b8,#6db3ff)}.q-UNCOMMON{color:light-dark(#1d7a37,#6fdc8c)}.q-POOR{color:var(--muted)}
 .ver{margin:14px 0 0;font-size:14px;color:var(--muted)}
 .ver a{color:var(--ink)}
 </style>
@@ -554,11 +563,12 @@ let sample=null,canImg=false,lastItem='b';
 function renderItems(){
   document.querySelectorAll('.item').forEach(box=>{
     const k=box.dataset.item,it=S.items[k]||(S.items[k]={});
-    box.querySelectorAll('.drop,.nm,.sg').forEach(e=>e.remove());
-    box.insertAdjacentHTML('beforeend',`<div class="drop" data-k="${k}"><span class="dz">Drop or paste a tooltip screenshot here</span><div class="btns" style="justify-content:center"><button type="button" class="pick">Choose screenshot</button><button type="button" class="clr">Clear</button></div><input type="file" accept="image/*" hidden><span class="st" aria-live="polite"></span></div>
+    box.querySelectorAll('.drop,.nm,.sg,.srch').forEach(e=>e.remove());
+    box.insertAdjacentHTML('beforeend',`<div class="srch"><label class="f">Find an item by name<input type="search" data-q autocomplete="off" spellcheck="false" maxlength="40" placeholder="Type at least 2 letters"></label><ul class="hits" aria-live="polite"></ul><p class="note" data-qn aria-live="polite"></p></div><div class="drop" data-k="${k}"><span class="dz">Drop or paste a tooltip screenshot here</span><div class="btns" style="justify-content:center"><button type="button" class="pick">Choose screenshot</button><button type="button" class="clr">Clear</button></div><input type="file" accept="image/*" hidden><span class="st" aria-live="polite"></span></div>
     <label class="f nm" style="margin-bottom:10px">Item name<input type="text" data-s="name" autocomplete="off"></label>
     <div class="sg">${ST.map(([s,l])=>`<label class="f">${l}<input type="number" step="any" inputmode="decimal" data-s="${s}"></label>`).join('')}</div>`);
     box.querySelectorAll('input[data-s]').forEach(inp=>{inp.value=it[inp.dataset.s]??'';inp.addEventListener('input',()=>{it[inp.dataset.s]=inp.value;lastItem=k;compare();save()});inp.addEventListener('focus',()=>lastItem=k)});
+    wireSearch(box,k);
     const drop=box.querySelector('.drop'),file=drop.querySelector('input[type=file]');
     drop.querySelector('.pick').addEventListener('click',()=>{lastItem=k;file.click()});
     drop.querySelector('.clr').addEventListener('click',()=>{S.items[k]={};renderItems();compare();save()});
@@ -567,6 +577,51 @@ function renderItems(){
     drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
     drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');const f=[...(e.dataTransfer?.files||[])].find(f=>f.type.startsWith('image/'));if(f)readShot(k,f)});
     if(sample===null&&shotState==='none')drop.querySelector('.dz').textContent='Screenshot reading isn’t available in this view. Enter stats by hand.';
+  });
+}
+/* ---------- item search: Blizzard's item list (items.json) plus items seen on armory lookups ---------- */
+const SLOT_LABEL={HEAD:'Head',NECK:'Neck',SHOULDER:'Shoulders',CLOAK:'Back',CHEST:'Chest',ROBE:'Chest',BODY:'Shirt',WRIST:'Wrists',HAND:'Hands',WAIST:'Waist',LEGS:'Legs',FEET:'Feet',FINGER:'Ring',TRINKET:'Trinket',WEAPON:'One-hand',WEAPONMAINHAND:'Main hand',WEAPONOFFHAND:'Off hand',TWOHWEAPON:'Two-hand',SHIELD:'Shield',HOLDABLE:'Held',RANGED:'Ranged',RANGEDRIGHT:'Ranged',THROWN:'Thrown',RELIC:'Relic'};
+let CAT=null,catState='idle';
+async function loadCat(){
+  if(catState!=='idle')return;catState='load';
+  try{const r=await fetch('items.json');if(!r.ok)throw 0;CAT=(await r.json()).items||[];catState='ok'}catch(e){CAT=[];catState='none'}
+}
+function localHits(q){
+  const out=[];for(const r of CAT||[]){const nm=String(r.n||'').toLowerCase(),i=nm.indexOf(q);if(i>=0)out.push([i,r])}
+  return out.sort((a,b)=>a[0]-b[0]||(b[1].lvl||0)-(a[1].lvl||0)||String(a[1].n).localeCompare(b[1].n)).slice(0,12).map(x=>x[1]);
+}
+async function remoteHits(q){
+  if(!canArmory)return [];
+  try{const r=await fetch(ARMORY+'/items?q='+encodeURIComponent(q));if(!r.ok)return [];return (await r.json()).results||[]}catch(e){return []}
+}
+function hitLi(r,i){
+  const bits=[SLOT_LABEL[r.slot]||r.slot,r.cls,r.lvl?'item level '+r.lvl:''].filter(Boolean).join(' · ');
+  return `<li><button type="button" data-i="${i}"><span class="q-${esc(r.q||'')}">${esc(r.n)}</span><small>${esc(bits)}</small></button></li>`;
+}
+function wireSearch(box,k){
+  const inp=box.querySelector('[data-q]'),ul=box.querySelector('.hits'),note=box.querySelector('[data-qn]');
+  let seq=0,timer=null,rows=[];
+  const show=(list,msg)=>{rows=list;ul.innerHTML=list.length?list.map(hitLi).join(''):(msg?`<li class="none">${esc(msg)}</li>`:'')};
+  const run=async()=>{
+    const q=inp.value.trim().toLowerCase(),my=++seq;note.textContent='';
+    if(q.length<2){show([]);return}
+    await loadCat();if(my!==seq)return;
+    let list=localHits(q);show(list,catState==='none'&&!canArmory?'The item list isn\u2019t available in this view. Enter stats by hand.':'');
+    if(canArmory){
+      const more=await remoteHits(q);if(my!==seq)return;
+      const have=new Set(list.map(x=>x.id));list=list.concat(more.filter(x=>!have.has(x.id))).slice(0,16);
+      show(list,'No item by that name. It may be missing from Blizzard\u2019s list: enter its stats by hand.');
+    }else if(!list.length&&catState==='ok')show([],'No item by that name. It may be missing from Blizzard\u2019s list: enter its stats by hand.');
+  };
+  inp.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(run,180)});
+  inp.addEventListener('focus',()=>{lastItem=k;loadCat()});
+  ul.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-i]');if(!b)return;
+    const r=rows[+b.dataset.i];if(!r)return;
+    const {it,skip}=recToItem(r);S.items[k]=it;lastItem=k;
+    renderItems();compare();save();
+    const n2=document.querySelector(`.item[data-item="${k}"] [data-qn]`);
+    if(n2)n2.textContent='Filled in from '+r.n+'.'+(skip.length?' Not filled in, because their units are unconfirmed: '+skip.join(', ').toLowerCase().replace(/_/g,' ')+'. Add them by hand if the tooltip shows them.':'')+' Check the numbers against the tooltip.';
   });
 }
 let shotState='wait';
@@ -598,15 +653,22 @@ async function readShot(k,f){
 }
 
 /* ---------- gear-aware swap: same model as Your damage, run on your whole set ---------- */
-const GEAR_MAP={STRENGTH:'str',AGILITY:'agi',STAMINA:'sta',INTELLECT:'int',SPIRIT:'spi',ATTACK_POWER:'ap',SPELL_POWER:'sp',EXTRA_ARMOR:'armor'};
+const GEAR_MAP={STRENGTH:'str',AGILITY:'agi',STAMINA:'sta',INTELLECT:'int',SPIRIT:'spi',ATTACK_POWER:'ap',SPELL_POWER:'sp',SPELL_DAMAGE_DONE:'sp',SPELL_HEALING_DONE:'hp',HEALING_POWER:'hp',MANA_REGENERATION:'mp5',EXTRA_ARMOR:'armor'};
 const SLOT_NAME={HEAD:'Head',NECK:'Neck',SHOULDER:'Shoulders',BACK:'Back',CHEST:'Chest',SHIRT:'Shirt',TABARD:'Tabard',WRIST:'Wrists',HANDS:'Hands',WAIST:'Waist',LEGS:'Legs',FEET:'Feet',FINGER_1:'Ring 1',FINGER_2:'Ring 2',TRINKET_1:'Trinket 1',TRINKET_2:'Trinket 2',MAIN_HAND:'Main hand',OFF_HAND:'Off hand',RANGED:'Ranged',AMMO:'Ammo'};
-function gearToItem(g){
-  const it={name:g.name||''},skip=[];
-  for(const x of g.stats||[]){const k=GEAR_MAP[x.type];if(k)it[k]=String((Number(it[k])||0)+x.value);else skip.push(x.type)}
-  if(g.armor>0)it.armor=String((Number(it.armor)||0)+g.armor);
-  if(g.weaponDps>0)it.wdps=String(g.weaponDps);
-  return {it,skip};
+/* Equip text states crit, hit and dodge as percents, which is the unit the cards use. */
+const FX=[['crit',/critical strike by ([\d.]+)%/i],['hit',/chance to hit by ([\d.]+)%/i],['dodge',/chance to dodge[^.]*? by ([\d.]+)%/i],['def',/(?:increased defense|defense rating by|defense skill by) \+?(\d+)/i],['block',/block value[^.]*? by (\d+)/i],['hp',/healing done by spells and effects by up to (\d+)/i],['mp5',/(\d+) mana per 5 sec/i],['sp',/damage and healing done by magical spells and effects by up to (\d+)/i],['ap',/\+?(\d+) attack power(?! when| in| vs)/i]];
+function toCard(name,stats,armor,wdps,fx){
+  const it={name:name||''},skip=[];
+  for(const x of stats||[]){const k=GEAR_MAP[x.type];if(k)it[k]=String((Number(it[k])||0)+x.value);else skip.push(x.type)}
+  if(armor>0)it.armor=String((Number(it.armor)||0)+armor);
+  if(wdps>0)it.wdps=String(wdps);
+  for(const t of fx||[]){const tx=String(t||'');if(!/^equip/i.test(tx))continue;
+    for(const [k,re] of FX){const m=tx.match(re);if(m&&!it[k]){it[k]=m[1];break}}}
+  const left=[...new Set(skip)].filter(t=>!/RESIST|BONUS_STAT/.test(t));
+  return {it,skip:left};
 }
+function gearToItem(g){return toCard(g.name,g.stats,g.armor,g.weaponDps,(g.effects||[]).map(e=>e.text))}
+function recToItem(r){return toCard(r.n,Object.entries(r.stats||{}).map(([type,value])=>({type,value})),r.armor,r.wdps,r.fx)}
 function renderGearBar(){
   const A=S.arm,gear=A&&A.gear&&A.gear.filter(g=>g.name);
   $('gearBar').hidden=!(gear&&gear.length);
